@@ -1,39 +1,37 @@
-# [Team Name]
-This following is a very simple team meeting template. You should expand it based on the scope and nature of your discussion.
+# [Avengers]
 
-## Team Meeting [number] - Week [number] - [date] (start-end time)
-**Absent:**
-<br>
-**Lead/scribe:**
+## Team Meeting [0] - Week [1] - [03/09/2022] (start-end time)
+**Absent:** None
+<br> 
+**Lead/scribe:** Yuan 
 
 ## Agreed Procedure
-Stand up Procedure: ...
+Stand up Procedure: Warm up
 
 ## Agenda Items
-| Number | Item |
-| :--- | ---: |
-| [number] | [item name] |
-| [number] | [item name] |
-| [number] | [item name] |
-| [number] | [item name] |
+| Number |                                  Item |
+|:-------|--------------------------------------:|
+| [0]    |             [Get to know each others] |
+| [1]    | [Talk about the software we will use] |
+| [2]    |    [Things to know after the meeting] |
+| [3]    |       [Things to do during the break] |
 
 ## Meeting Minutes
-- ...
-- ...
+- 9:30pm - 10:30pm
 
 ## TODO Items
-| Task | Assignee |
-| :--- | ---: |
-| [task] | [assignee] |
-| [task] | [assignee] |
-| [task] | [assignee] |
-| [task] | [assignee] |
+| Task                                                                         |   Assignee |
+|:-----------------------------------------------------------------------------|-----------:|
+| [Get to know each others]                                                    | [Everyone] |
+| [Compose learning]                                                           | [Everyone] |
+| [Breakdown tasks to Notion completely (cover everything in the PDF file)]    | [Everyone] |
+| [Design UI and logic of the app - prototype]                                 | [Everyone] |
 
 ## Scribe Rotation
 The following dictates who will be scribe in this and the next meeting.
-| Name |
-| :---: |
-| [Member name] |
-| [Member name] |
-| [Member name] |
-| [Member name] |
+
+|     Name      |
+|:-------------:|
+| [Yuan Cheng]  |
+|  [Rui Wang]   |
+| [Hongzhe Zhu] |
