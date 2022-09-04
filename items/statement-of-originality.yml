@@ -33,11 +33,9 @@ assets:
 # for each member, write your name and uid here
 # remove any empty "name+uid" entries
 members:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
-  - name:
-    uid:
+  - name: Hongzhe Zhu
+    uid: u7338066
+  - name: Yuan Cheng
+    uid: u7365505
+  - name: Rui Wang
+    uid: u7413370
