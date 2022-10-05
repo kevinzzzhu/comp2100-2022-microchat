@@ -1,6 +1,6 @@
 # [Avengers]
 
-## Team Meeting [0] - Week [1] - [03/09/2022] (start-end time)
+## Team Meeting [1] - Week [7] - [03/09/2022] (start-end time)
 **Absent:** None
 <br> 
 **Lead/scribe:** Yuan 
@@ -33,5 +33,5 @@ The following dictates who will be scribe in this and the next meeting.
 |     Name      |
 |:-------------:|
 | [Yuan Cheng]  |
-|  [Rui Wang]   |
 | [Hongzhe Zhu] |
+| [Rui Wang]    |
