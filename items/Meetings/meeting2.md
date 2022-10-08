@@ -22,10 +22,10 @@ Stand up Procedure: None
 ## TODO Items
 | Task                                                                         |   Assignee |
 |:-----------------------------------------------------------------------------|-----------:|
-| []                                                    | [Everyone] |
-| []                                                           | [Everyone] |
-| []    | [Everyone] |
-| []                                 | [Everyone] |
+| [Design UI]                                                    | [Everyone] |
+| [Home page]                                                           | [Everyone] |
+| [Cart page]    | [Everyone] |
+| [My page]                                 | [Everyone] |
 
 ## Scribe Rotation
 The following dictates who will be scribe in this and the next meeting.
