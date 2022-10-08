@@ -4,13 +4,14 @@
     <option name="filePathToZoomLevelMap">
       <map>
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.2425" />
+        <entry key="app/src/main/res/drawable/anu_background.xml" value="0.1875" />
         <entry key="app/src/main/res/drawable/button_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/edit_text_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/fb_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/google_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/twitter_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/layout/activity_login.xml" value="0.3182291666666667" />
+        <entry key="app/src/main/res/layout/activity_login.xml" value="0.32221221923828125" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3182291666666667" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/white">
@@ -10,9 +11,11 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:text="Login to account"
+        android:text="Login"
+        android:textStyle="bold"
         android:textColor="@android:color/black"
-        android:textSize="20sp"
+        android:textSize="30sp"
+
         app:layout_constraintBottom_toTopOf="@id/user_email_label"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -23,10 +26,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="36dp"
+        android:layout_marginTop="0dp"
         android:layout_marginEnd="32dp"
-        android:text="Username / Email"
-        android:textColor="@android:color/black"
+        android:text="Username"
+        android:textColor="@color/black"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/username_email"
@@ -54,7 +57,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
         android:text="Password"
         android:textColor="@android:color/black"
@@ -69,9 +71,8 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
-        android:text="Forgot Password?"
+        android:text="Forgot Password / Sign up?"
         android:textColor="#2196F3"
         android:textSize="14sp"
         android:textStyle="bold"
@@ -84,7 +85,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="8dp"
         android:layout_marginEnd="32dp"
         android:background="@drawable/edit_text_bg"
         android:padding="12dp"
@@ -99,11 +99,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
         android:buttonTint="#D2D2D2"
         android:text="Remember Me"
-        android:textColor="@android:color/black"
+        android:textColor="#F44336"
         android:textSize="16sp"
         android:textStyle="bold"
         app:layout_constraintBottom_toTopOf="@id/sign_in_button"
@@ -116,12 +115,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
         android:background="@drawable/button_bg"
-        android:stateListAnimator="@null"
         android:text="Sign In"
-        android:textAllCaps="false"
         android:textColor="@android:color/white"
         android:textSize="16sp"
         android:textStyle="bold"
@@ -146,12 +142,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:text="OR"
         android:textColor="@android:color/black"
         android:textSize="16sp"
-        app:layout_constraintBottom_toTopOf="@id/social_login_parent"
+        app:layout_constraintBottom_toTopOf="@id/thirdParty_login_parent"
         app:layout_constraintLeft_toRightOf="@id/separator1"
         app:layout_constraintRight_toLeftOf="@id/separator2"
         app:layout_constraintTop_toBottomOf="@id/sign_in_button" />
@@ -168,84 +163,43 @@
         app:layout_constraintTop_toTopOf="@id/or_text_label" />
 
     <LinearLayout
-        android:id="@+id/social_login_parent"
+        android:id="@+id/thirdParty_login_parent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="32dp"
         android:layout_marginTop="16dp"
         android:layout_marginEnd="32dp"
         android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@id/sign_up_parent"
+        app:layout_constraintBottom_toTopOf="@id/navigation_parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toBottomOf="@id/or_text_label">
 
         <ImageView
-            android:id="@+id/facebook_login"
+            android:id="@+id/anu_login"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@drawable/fb_bg"
+            android:background="@drawable/anu_background"
             android:padding="6dp"
-            android:src="@drawable/facebook_logo" />
-
-        <ImageView
-            android:id="@+id/twitter_login"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:background="@drawable/twitter_bg"
-            android:padding="6dp"
-            android:src="@drawable/twitter_logo" />
-
-        <ImageView
-            android:id="@+id/google_login"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:background="@drawable/google_bg"
-            android:padding="6dp"
-            android:src="@drawable/google_logo" />
+            android:src="@drawable/anu_logo" />
 
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/sign_up_parent"
+        android:id="@+id/navigation_parent"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center_horizontal"
-        android:orientation="horizontal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/social_login_parent">
+        app:layout_constraintRight_toRightOf="parent">
 
-        <TextView
-            android:id="@+id/sign_up_label"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="32dp"
-            android:layout_marginEnd="4dp"
-            android:gravity="end"
-            android:text="Don't have an account yet?"
-            android:textColor="@android:color/black"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/sign_up"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="32dp"
-            android:gravity="start"
-            android:text="Sign Up"
-            android:textColor="#2196F3"
-            android:textSize="14sp"
-            android:textStyle="bold" />
-
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            tools:layout_editor_absoluteX="1dp" />
     </LinearLayout>
+
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
