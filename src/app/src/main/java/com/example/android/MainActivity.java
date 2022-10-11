@@ -8,6 +8,9 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
+import com.example.android.Fragment.CartFragment;
+import com.example.android.Fragment.HomeFragment;
+import com.example.android.Fragment.MyFragment;
 import com.example.android.databinding.ActivityMainBinding;
 
 
