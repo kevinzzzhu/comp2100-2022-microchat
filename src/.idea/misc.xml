@@ -9,12 +9,20 @@
         <entry key="app/src/main/res/drawable/edit_text_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/fb_bg.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/google_bg.xml" value="0.2425" />
+        <entry key="app/src/main/res/drawable/ic_baseline_home_24.xml" value="0.171" />
+        <entry key="app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.171" />
+        <entry key="app/src/main/res/drawable/ic_baseline_shopping_cart_24.xml" value="0.171" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.2425" />
         <entry key="app/src/main/res/drawable/twitter_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/layout/activity_login.xml" value="0.32221221923828125" />
+        <entry key="app/src/main/res/layout/activity_login.xml" value="0.22422332763671876" />
+        <entry key="app/src/main/res/layout/activity_login2.xml" value="0.3182291666666667" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3182291666666667" />
+        <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.1" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />
+        <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.3182291666666667" />
       </map>
     </option>
   </component>
