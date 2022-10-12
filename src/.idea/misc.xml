@@ -20,8 +20,10 @@
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.3182291666666667" />
         <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.28214721679687504" />
+        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.1910828025477707" />
+        <entry key="app/src/main/res/layout/list_item_board.xml" value="0.3182291666666667" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/my_purchase.xml" value="0.15520833333333334" />
         <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.3182291666666667" />
       </map>
     </option>
