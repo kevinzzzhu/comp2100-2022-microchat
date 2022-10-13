@@ -24,13 +24,13 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <ImageView
+            <ImageButton
                 android:id="@+id/image_user"
                 android:layout_width="80dp"
                 android:layout_height="80dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/text_user_name"
-                app:srcCompat="@drawable/ic_baseline_emoji_emotions_24" />
+                app:srcCompat="@drawable/default_avatar" />
 
             <TextView
                 android:id="@+id/text_followers_following_count"
