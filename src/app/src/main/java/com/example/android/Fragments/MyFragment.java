@@ -1,14 +1,21 @@
-package com.example.android.Fragment;
+package com.example.android.Fragments;
 
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
+import com.example.android.Adapters.Purchase_RecyclerViewAdapter;
+import com.example.android.Models.PurchaseModel;
 import com.example.android.R;
+import com.example.android.databinding.FragmentHomeBinding;
+
+import java.util.ArrayList;
 
 /**
  * A simple {@link Fragment} subclass.
@@ -16,6 +23,10 @@ import com.example.android.R;
  * create an instance of this fragment.
  */
 public class MyFragment extends Fragment {
+
+    ArrayList<PurchaseModel> purchaseModels = new ArrayList<>();
+    int[] purchaseModelImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
+            R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -61,6 +72,24 @@ public class MyFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_my, container, false);
+        View view = inflater.inflate(R.layout.fragment_my, container, false);
+        RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
+        setUpPurchaseModels();
+        Purchase_RecyclerViewAdapter adapter = new Purchase_RecyclerViewAdapter(view.getContext(),
+                purchaseModels);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext()));
+        return view;
+    }
+
+    private void setUpPurchaseModels(){
+        String[] purchaseTitles = getResources().getStringArray(R.array.my_sample_purchase_title);
+        String[] purchaseDates = getResources().getStringArray(R.array.my_sample_purchase_date);
+        String[] purchaseStatus = getResources().getStringArray(R.array.my_sample_purchase_status);
+
+        for (int i = 0; i < purchaseDates.length; i++){
+            purchaseModels.add(new PurchaseModel(purchaseTitles[i],
+                    purchaseDates[i], purchaseStatus[i], purchaseModelImages[i]));
+        }
     }
 }

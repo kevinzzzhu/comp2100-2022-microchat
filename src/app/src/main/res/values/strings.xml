@@ -4,4 +4,31 @@
     <string name="LoginPassword">Password</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string-array name="my_sample_purchase_title">
+        <item>IPhone14 Pro Max 512GB</item>
+        <item>MacBookPro 16 Inches 2021 M1 Pro</item>
+        <item>IPad Pro 2021 M1 (Refurbished)</item>
+        <item>IPad 7th Gen 128GB</item>
+        <item>IPhoneX 128GB</item>
+        <item>IPad Air 3 64GB</item>
+        <item>IPhone 7 32GB</item>
+    </string-array>
+    <string-array name="my_sample_purchase_date">
+        <item>10 October 2022</item>
+        <item>04 September 2022</item>
+        <item>29 July 2022</item>
+        <item>26 January 2022</item>
+        <item>18 December 2021</item>
+        <item>09 February 2020</item>
+        <item>11 June 2019</item>
+    </string-array>
+    <string-array name="my_sample_purchase_status">
+        <item>Ordered</item>
+        <item>Shipped</item>
+        <item>Arrived</item>
+        <item>Repairing</item>
+        <item>Returned</item>
+        <item>Refunded</item>
+        <item>Arrived</item>
+    </string-array>
 </resources>
