@@ -4,9 +4,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.webkit.WebView;
-import android.widget.Toast;
+import android.webkit.WebViewClient;
 
 public class WebActivity extends AppCompatActivity {
 
@@ -15,8 +14,9 @@ public class WebActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_web);
         Intent intent = getIntent();
-        String URL = intent.getStringExtra("URL");
+        String url = intent.getStringExtra("URL");
         WebView myWebView = (WebView) findViewById(R.id.my_web);
-        myWebView.loadUrl(URL);
+        myWebView.setWebViewClient(new WebViewClient());
+        myWebView.loadUrl(url);
     }
 }
