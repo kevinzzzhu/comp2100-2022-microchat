@@ -4,6 +4,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Parcelable;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -39,6 +40,9 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+
+
+
 
         EditText findUserEmail = findViewById(R.id.lg_email_input);
         EditText findPassword = findViewById(R.id.lg_password_input);
@@ -93,34 +97,34 @@ public class LoginActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String username = findUserEmail.getText().toString();
                 String password = findPassword.getText().toString();
-
-                BufferedReader bufferedReader;
-                boolean isValid = false;
-                User user = null;
-                try {
-                    bufferedReader = new BufferedReader(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
-                    String line;
-                    while ((line = bufferedReader.readLine()) != null) {
-                        String[] tokens = line.split(", ");
-                        if (username.equals(tokens[1])) {
-                            if (password.equals(tokens[2])) {
-
-                                user = new User(Integer.parseInt(tokens[0]), tokens[1], tokens[2]);
-                                isValid = true;
-                                break;
+                if (username.isEmpty()) {
+                    Toast.makeText(getApplicationContext(), "Invalid username or password", Toast.LENGTH_SHORT).show();
+                } else {
+                    BufferedReader bufferedReader;
+                    boolean isValid = false;
+//                    User user = null;
+                    try {
+                        bufferedReader = new BufferedReader(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
+                        String line;
+                        while ((line = bufferedReader.readLine()) != null) {
+                            String[] tokens = line.split(", ");
+                            if (username.equals(tokens[1])){
+                                if(password.equals(tokens[2])) {
+//                                    user = new User(Integer.parseInt(tokens[0]), tokens[1], tokens[2]);
+                                    isValid = true;
+                                }
                             }
-
                         }
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                } finally {
-                    if (isValid) {
-                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-//                        intent.putExtra("USER", user);
-                        startActivity(intent);
-                    } else {
-                        Toast.makeText(getApplicationContext(), "Please Check Username or Password", Toast.LENGTH_SHORT).show();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } finally {
+                        if(isValid) {
+                            Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+//                            intent.putExtra("USER", user);
+                            startActivity(intent);
+                        } else {
+                            Toast.makeText(getApplicationContext(), "Please Check Username or Password", Toast.LENGTH_SHORT).show();
+                        }
                     }
                 }
             }
