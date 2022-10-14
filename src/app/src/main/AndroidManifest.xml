@@ -12,7 +12,7 @@
         android:icon="@drawable/google_logo"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Android"
+        android:theme="@style/AppFullScreenTheme"
         tools:targetApi="31">
         <activity
             android:name=".WebActivity"
