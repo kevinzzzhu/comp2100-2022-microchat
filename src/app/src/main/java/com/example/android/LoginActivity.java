@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -32,6 +33,8 @@ public class LoginActivity extends AppCompatActivity {
 //    }
 
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,8 +42,8 @@ public class LoginActivity extends AppCompatActivity {
 
         EditText findUserEmail = findViewById(R.id.lg_email_input);
         EditText findPassword = findViewById(R.id.lg_password_input);
-
         TextView register = findViewById(R.id.forgot_password);
+
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -49,13 +52,47 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
 
+        ImageView findFacebook = findViewById(R.id.facebook);
+        ImageView findGoogle = findViewById(R.id.google);
+        ImageView findTwitter = findViewById(R.id.twitter);
+
+        findFacebook.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            Intent intent = new Intent(getApplicationContext(), WebActivity.class);
+            intent.putExtra("URL", "https://facebook.com/");
+            startActivity(intent);
+        }
+    });
+
+        findGoogle.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), WebActivity.class);
+                intent.putExtra("URL", "https://accounts.google.com/");
+                startActivity(intent);
+            }
+        });
+
+        findTwitter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getApplicationContext(), WebActivity.class);
+                intent.putExtra("URL", "https://twitter.com/");
+                startActivity(intent);
+            }
+        });
+
+
+
+
+
         Button LoginButton = findViewById(R.id.loginButton);
         LoginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String username = findUserEmail.getText().toString();
                 String password = findPassword.getText().toString();
-
 
                 BufferedReader bufferedReader;
                 boolean isValid = false;
@@ -64,7 +101,7 @@ public class LoginActivity extends AppCompatActivity {
                     bufferedReader = new BufferedReader(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
                     String line;
                     while ((line = bufferedReader.readLine()) != null) {
-                        String[] tokens = line.split(",");
+                        String[] tokens = line.split(", ");
                         if (username.equals(tokens[1])) {
                             if (password.equals(tokens[2])) {
 
@@ -89,6 +126,9 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
     }
+
+
+
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         //This is used to hide/show 'Status Bar' & 'System Bar'. Swip bar to get it as visible.
