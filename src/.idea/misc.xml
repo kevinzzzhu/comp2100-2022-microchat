@@ -3,28 +3,49 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
-        <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/anu_background.xml" value="0.1875" />
-        <entry key="app/src/main/res/drawable/button_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/edit_text_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/fb_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/google_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/ic_baseline_home_24.xml" value="0.171" />
-        <entry key="app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.171" />
-        <entry key="app/src/main/res/drawable/ic_baseline_shopping_cart_24.xml" value="0.171" />
-        <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.2425" />
-        <entry key="app/src/main/res/drawable/twitter_bg.xml" value="0.2425" />
-        <entry key="app/src/main/res/layout/activity_login.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/activity_login2.xml" value="0.3182291666666667" />
+        <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/anu_background.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/bg_settlement.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/button_background_blue.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/button_bg.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/button_blue.xml" value="0.252" />
+        <entry key="app/src/main/res/drawable/color_gradient.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/edit_text_bg.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/gray_rounded_shape.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/ic_add_img.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/ic_back_img.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/ic_baseline_home_24.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_baseline_shopping_cart_24.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_check.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_checked.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_facebook.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/ic_google_plus.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_launcher_foreground.xml" value="0.252" />
+        <entry key="app/src/main/res/drawable/ic_login_hero.xml" value="0.252" />
+        <entry key="app/src/main/res/drawable/ic_register_hero.xml" value="0.161" />
+        <entry key="app/src/main/res/drawable/ic_side_bg.xml" value="0.161" />
+        <entry key="app/src/main/res/font/bariol_bold.xml" value="0.1" />
+        <entry key="app/src/main/res/layout-w1240dp/activity_login2.xml" value="0.31700680272108844" />
+        <entry key="app/src/main/res/layout-w936dp/activity_login2.xml" value="0.18203125" />
+        <entry key="app/src/main/res/layout/activity_login.xml" value="0.32880859375" />
+        <entry key="app/src/main/res/layout/activity_login2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.3182291666666667" />
-        <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.380775655978697" />
-        <entry key="app/src/main/res/layout/list_item_board.xml" value="0.3182291666666667" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.3098958333333333" />
+        <entry key="app/src/main/res/layout/activity_main2.xml" value="0.24270833333333333" />
+        <entry key="app/src/main/res/layout/activity_register.xml" value="0.30772705078125" />
+        <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.3550262451171875" />
+        <entry key="app/src/main/res/layout/fragment_first.xml" value="0.24270833333333333" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2947916666666667" />
+        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.2947916666666667" />
+        <entry key="app/src/main/res/layout/fragment_second.xml" value="0.24270833333333333" />
+        <entry key="app/src/main/res/layout/item_good.xml" value="0.47086944580078127" />
+        <entry key="app/src/main/res/layout/item_store.xml" value="0.2671875" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/my_purchase.xml" value="0.3157501220703125" />
-        <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.3182291666666667" />
+        <entry key="app/src/main/res/layout/my_purchase.xml" value="0.2942708333333333" />
+        <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.24270833333333333" />
+        <entry key="app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.161" />
       </map>
     </option>
   </component>
