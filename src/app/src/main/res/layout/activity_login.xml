@@ -179,7 +179,7 @@
             android:layout_weight="1"
             android:background="@drawable/anu_background"
             android:padding="6dp"
-            android:src="@drawable/anu_logo" />
+            android:src="@drawable/twitter_logo" />
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

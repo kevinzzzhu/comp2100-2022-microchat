@@ -1,4 +1,4 @@
-package com.example.android.Fragment;
+package com.example.android.Fragments;
 
 import android.os.Bundle;
 
