@@ -8,7 +8,7 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-import com.example.android.Fragments.CartFragment;
+import com.example.android.Fragments.WishListFragment;
 import com.example.android.Fragments.HomeFragment;
 import com.example.android.Fragments.MyFragment;
 import com.example.android.databinding.ActivityMainBinding;
@@ -31,8 +31,8 @@ public class MainActivity extends AppCompatActivity {
                 case R.id.home:
                     replaceFragment(new HomeFragment());
                     break;
-                case R.id.cart:
-                    replaceFragment(new CartFragment());
+                case R.id.WishList:
+                    replaceFragment(new WishListFragment());
                     break;
                 case R.id.my:
                     replaceFragment(new MyFragment());

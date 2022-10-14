@@ -20,7 +20,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:fontFamily="@font/bariol_bold"
-            android:text="Cart"
+            android:text="WishList"
             android:textColor="#000"
             android:textSize="18sp" />
 
