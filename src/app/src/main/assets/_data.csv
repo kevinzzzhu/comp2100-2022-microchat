@@ -1,0 +1,34 @@
+type	id	modelName	condition	color	publishDate	state	price	sizeName	styleName	memoryStorage	ram
+iphone	1	iPhone 6	New	black	25/08/2022	avaliable	600	256			
+iphone	2	iPhone 6s	Used	black	25/08/2022	avaliable	700	512			
+iphone	3	iPhone 8	Used	black	25/08/2022	avaliable	800	64			
+iphone	4	iPhone X	Used	black	25/08/2022	avaliable	900	256			
+iphone	5	iPhone X	Used	black	25/08/2022	avaliable	1000	512			
+iphone	6	iPhone 11	Used	black	26/08/2022	avaliable	1100	64			
+iphone	7	iPhone 12	New	black	26/08/2022	avaliable	1200	1024			
+iphone	8	iPhone 12 Pro	Used	black	21/08/2022	avaliable	1300	512			
+iphone	9	iPhone 13 Pro	New	black	26/08/2022	avaliable	1400	64			
+iphone	10	iPhone 13 Pro	New: Never Used	black	14/08/2022	avaliable	1500	1024			
+iphone	11	iPhone 13 Pro Max	New: Never Used	black	26/08/2022	avaliable	1600	1024			
+ipad	12	2020 iPad 	New	black	23/08/2022	avaliable	200		WiFi	32	
+ipad	13	2020 iPad 	Used	black	15/08/2022	avaliable	250		WiFi+Cellular	128	
+ipad	14	2020 iPad 	Used	black	13/08/2022	avaliable	300		WiFi	256	
+ipad	15	2021 iPad 	Used	black	26/08/2022	avaliable	350		WiFi+Cellular	32	
+ipad	16	2021 iPad 	Used	black	26/08/2022	avaliable	400		WiFi	128	
+ipad	17	2021 iPad 	Used	black	14/08/2022	avaliable	450		WiFi+Cellular	256	
+ipad	18	2021 iPad Pro	New	black	26/09/2022	avaliable	500		WiFi	32	
+ipad	19	2022 iPad Pro	Used	black	26/08/2022	avaliable	550		WiFi+Cellular	128	
+ipad	20	2022 iPad Pro	New	black	26/08/2021	avaliable	600		WiFi	256	
+ipad	21	2022 iPad Pro	New: Never Used	black	30/08/2022	avaliable	650		WiFi+Cellular	32	
+ipad	22	2022 iPad Pro	New: Never Used	black	26/08/2022	avaliable	700		WiFi	128	
+macbook	23	2019 Mac Book Air	New	black	26/08/2022	avaliable	950			512	4
+macbook	24	2019 Mac Book	Used	black	26/08/2022	avaliable	1000			1024	6
+macbook	25	2019 Mac Book Pro	Used	black	26/08/2022	avaliable	1050			512	8
+macbook	26	2019 Mac Book	Used	black	26/08/2022	avaliable	1100			1024	16
+macbook	27	2020 Mac Book	Used	black	26/08/2022	avaliable	1150			1024	32
+macbook	28	2021 Mac Book	Used	black	26/08/2022	avaliable	1200			512	8
+macbook	29	2021 Mac Book	New	black	26/08/2022	avaliable	1250			1024	16
+macbook	30	2021 Mac Book	Used	black	26/08/2022	avaliable	1300			1024	32
+macbook	31	2022 Mac Book Pro	New	black	26/08/2022	avaliable	1350			512	8
+macbook	32	2022 Mac Book Air	New: Never Used	black	26/08/2022	avaliable	1400			1024	16
+macbook	33	2022 Mac Book Air	New: Never Used	black	26/08/2022	avaliable	1450			512	32
