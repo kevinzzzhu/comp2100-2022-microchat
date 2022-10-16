@@ -1,6 +1,6 @@
 # [Spy x Android]
 
-## Team Meeting [3] - Week [9] - [15/10/2022] (start-end time)
+## Team Meeting [3] - Week [9] - [16/10/2022] (start-end time)
 **Absent:** None
 <br> 
 **Lead/scribe:** Yuan 
@@ -15,7 +15,7 @@
 | [4]    |[Discuss zbout our features]|
 
 ## Meeting Minutes
-- 3:00pm - 7:30pm
+- 9:00pm - 3:00am
 
 ## TODO Items
 | Task                                                                         |   Assignee |
