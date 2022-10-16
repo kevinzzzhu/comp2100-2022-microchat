@@ -5,39 +5,39 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
-    <ImageView
-        android:id="@+id/iv_checked_goods2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:src="@drawable/ic_check"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/cardView"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="48dp"
         android:layout_marginTop="15dp"
-        android:layout_marginEnd="8dp"
         android:layout_marginBottom="5dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
         app:cardCornerRadius="20dp"
         app:cardElevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toTopOf="parent" >
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
             <ImageView
-                android:id="@+id/purchase_image"
+                android:id="@+id/wishList_tickBox"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/ic_check"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageView
+                android:id="@+id/wishList_image"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
+                android:layout_marginStart="32dp"
                 android:padding="5dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -45,44 +45,27 @@
                 app:srcCompat="@drawable/macbook" />
 
             <TextView
-                android:id="@+id/tv_goods_price"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentBottom="true"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="8dp"
-                android:layout_toRightOf="@+id/"
-                android:lines="1"
-                android:text="$100000.00"
-                android:textColor="#00BCD4"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/purchase_image"
-                app:layout_constraintTop_toBottomOf="@+id/purchase_date" />
-
-            <TextView
-                android:id="@+id/purchase_title"
+                android:id="@+id/wishList_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="24dp"
                 android:text="MacBookPro 2022 1TB M2 Pro"
-                app:layout_constraintStart_toEndOf="@+id/purchase_image"
+                app:layout_constraintStart_toEndOf="@+id/wishList_image"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:id="@+id/purchase_date"
+                android:id="@+id/wishList_store"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_marginTop="8dp"
                 android:text="14 October 2022"
-                app:layout_constraintStart_toEndOf="@+id/purchase_image"
-                app:layout_constraintTop_toBottomOf="@+id/purchase_title" />
+                app:layout_constraintStart_toEndOf="@+id/wishList_image"
+                app:layout_constraintTop_toBottomOf="@+id/wishList_title" />
 
             <TextView
-                android:id="@+id/purchase_status"
+                android:id="@+id/wishList_price"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"

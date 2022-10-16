@@ -1,7 +1,6 @@
 package com.example.android.Adapters;
 
 import android.content.Context;
-import android.net.wifi.aware.PublishConfig;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -29,7 +28,7 @@ public class Purchase_RecyclerViewAdapter extends RecyclerView.Adapter<Purchase_
     @Override
     public Purchase_RecyclerViewAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater inflater = LayoutInflater.from(context);
-        View view = inflater.inflate(R.layout.my_purchase, parent, false);
+        View view = inflater.inflate(R.layout.item_purchase, parent, false);
         return new Purchase_RecyclerViewAdapter.MyViewHolder(view);
     }
 
