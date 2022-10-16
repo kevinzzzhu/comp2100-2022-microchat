@@ -56,16 +56,12 @@
         <entry key="app/src/main/res/layout/content_main.xml" value="1.0" />
         <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.3550262451171875" />
         <entry key="app/src/main/res/layout/fragment_first.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2947916666666667" />
-        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.5058532714843751" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.25362454927884615" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.30772705078125" />
         <entry key="app/src/main/res/layout/fragment_list.xml" value="0.288458251953125" />
         <entry key="app/src/main/res/layout/fragment_my.xml" value="0.27271423339843753" />
         <entry key="app/src/main/res/layout/fragment_second.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.3063339233398437" />
-        <entry key="app/src/main/res/layout/fragment_wishlist2.xml" value="0.26986338297526036" />
-        <entry key="app/src/main/res/layout/item_good.xml" value="0.37365010799136067" />
         <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.4798538208007813" />
+        <entry key="app/src/main/res/layout/fragment_wishlist2.xml" value="0.26986338297526036" />
         <entry key="app/src/main/res/layout/item_good.xml" value="0.47086944580078127" />
         <entry key="app/src/main/res/layout/item_store.xml" value="0.2671875" />
         <entry key="app/src/main/res/layout/item_wishlist.xml" value="0.4138755980861244" />
