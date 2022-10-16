@@ -18,7 +18,7 @@
             android:name=".ItemActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".SearchActivity"
             android:exported="false" />
         <activity
             android:name=".WebActivity"
@@ -30,7 +30,7 @@
             android:name=".RegisterActivity"
             android:exported="false" />
         <activity
-            android:name=".SearchActivity"
+            android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
