@@ -6,15 +6,31 @@
     android:layout_height="match_parent">
 
 
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/bariol_bold"
+        android:text="Explore"
+        android:textColor="#717587"
+        android:textSize="18sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="48dp"
+        android:layout_marginTop="16dp"
         android:orientation="horizontal"
         android:weightSum="100"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/textView">
 
         <EditText
             android:layout_width="0dp"
@@ -24,7 +40,7 @@
             android:drawableLeft="@drawable/search_foreground"
             android:drawablePadding="8dp"
             android:fontFamily="@font/calibri"
-            android:hint=" What transport do you need?"
+            android:hint=" What device do you need?"
             android:padding="12dp"
             android:textColorHint="#9ea1b0" />
 
@@ -36,23 +52,6 @@
             android:src="@drawable/filter_icon" />
 
     </LinearLayout>
-
-    <androidx.appcompat.widget.Toolbar
-        android:id="@+id/home_toolbar"
-        android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:background="#FFF">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:fontFamily="@font/bariol_bold"
-            android:text="Home"
-            android:textColor="#000"
-            android:textSize="18sp" />
-
-    </androidx.appcompat.widget.Toolbar>
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
