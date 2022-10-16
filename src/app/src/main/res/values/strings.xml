@@ -2,7 +2,10 @@
     <string name="app_name">Android Spy</string>
     <string name="LoginUsername">Username</string>
     <string name="LoginPassword">Password</string>
-    <!-- TODO: Remove or change this placeholder text -->
+    <string name="wish_list_text">WishList</string>
+    <string name="facebook_link">https://facebook.com/</string>
+    <string name="google_link">https://accounts.google.com/</string>
+    <string name="twitter_link">https://accounts.google.com/</string>
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="title_activity_login2">LoginActivity2</string>
     <string name="prompt_email">Email</string>
