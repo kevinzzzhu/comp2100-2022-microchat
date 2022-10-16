@@ -52,4 +52,22 @@
         <item>Refunded</item>
         <item>Arrived</item>
     </string-array>
+    <string-array name="sample_wishlist_title">
+        <item>IPhone14 Pro Max 512GB</item>
+        <item>MacBookAir 2022 512GB</item>
+        <item>IPad Pro 2021 1TB (Refurbished)</item>
+        <item>IPad 7th Gen 128GB</item>
+        <item>IPhoneX 128GB</item>
+        <item>IPad Air 3 64GB</item>
+        <item>IPhone 7 32GB</item>
+    </string-array>
+    <string-array name="sample_wishlist_price">
+        <item>AU$ 1899</item>
+        <item>AU$ 2299</item>
+        <item>AU$ 1399</item>
+        <item>AU$ 699</item>
+        <item>AU$ 1099</item>
+        <item>AU$ 349</item>
+        <item>AU$ 1199</item>
+    </string-array>
 </resources>

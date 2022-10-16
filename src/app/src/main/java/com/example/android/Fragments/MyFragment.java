@@ -30,9 +30,6 @@ public class MyFragment extends Fragment {
         }
     };
 
-
-
-
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,7 +41,7 @@ public class MyFragment extends Fragment {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_my, container, false);
         // Part for change avatar
-        button= (ImageButton)view.findViewById(R.id.image_user);
+        button = (ImageButton)view.findViewById(R.id.image_user);
         button.setOnClickListener(imgButtonHandler);
         // Part for recycler view
         RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
@@ -53,7 +50,6 @@ public class MyFragment extends Fragment {
                 purchaseModels);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext()));
-        //
         return view;
     }
 

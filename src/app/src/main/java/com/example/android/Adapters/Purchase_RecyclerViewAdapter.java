@@ -1,6 +1,7 @@
 package com.example.android.Adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -8,8 +9,10 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.android.ItemActivity;
 import com.example.android.Models.PurchaseModel;
 import com.example.android.R;
 
@@ -38,6 +41,17 @@ public class Purchase_RecyclerViewAdapter extends RecyclerView.Adapter<Purchase_
         holder.textViewDate.setText(purchaseModels.get(position).getDate());
         holder.textViewStatus.setText(purchaseModels.get(position).getStatus());
         holder.imageView.setImageResource(purchaseModels.get(position).getImage());
+
+        holder.cardView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                //implement onClick
+                Intent intent = new Intent(context.getApplicationContext(), ItemActivity.class);
+                // put extra details for the item
+                intent.putExtra("ITEM", 1);
+                context.startActivity(intent);
+            }
+        });
     }
 
     @Override
@@ -47,8 +61,9 @@ public class Purchase_RecyclerViewAdapter extends RecyclerView.Adapter<Purchase_
 
     public static class MyViewHolder extends RecyclerView.ViewHolder{
 
-        ImageView imageView;
-        TextView textViewTitle, textViewDate, textViewStatus;
+        private ImageView imageView;
+        private TextView textViewTitle, textViewDate, textViewStatus;
+        private CardView cardView;
 
 
         public MyViewHolder(@NonNull View itemView) {
@@ -58,6 +73,7 @@ public class Purchase_RecyclerViewAdapter extends RecyclerView.Adapter<Purchase_
             textViewTitle = itemView.findViewById(R.id.purchase_title);
             textViewDate = itemView.findViewById(R.id.purchase_date);
             textViewStatus = itemView.findViewById(R.id.purchase_status);
+            cardView = (CardView) itemView.findViewById(R.id.cardView_purchase);
         }
     }
 }
