@@ -31,7 +31,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "https://facebook.com/");
+                intent.putExtra("URL", "@strings/facebook_link");
                 startActivity(intent);
             }
         });
@@ -40,7 +40,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "https://accounts.google.com/");
+                intent.putExtra("URL", "@strings/google_link");
                 startActivity(intent);
             }
         });
@@ -49,7 +49,7 @@ public class RegisterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "https://twitter.com/");
+                intent.putExtra("URL", "@strings/twitter_link");
                 startActivity(intent);
             }
         });

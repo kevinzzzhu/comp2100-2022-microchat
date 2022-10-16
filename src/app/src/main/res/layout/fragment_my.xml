@@ -33,7 +33,7 @@
                 app:srcCompat="@drawable/default_avatar" />
 
             <TextView
-                android:id="@+id/text_followers_following_count"
+                android:id="@+id/text_purchase"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
@@ -42,6 +42,16 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/text_user_name" />
 
+            <View
+                android:id="@+id/puchase_divider"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="8dp"
+                android:background="?android:attr/listDivider"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/text_purchase" />
+
             <HorizontalScrollView
                 android:id="@+id/horizontalScrollView"
                 android:layout_width="match_parent"
@@ -49,28 +59,19 @@
                 android:layout_marginTop="16dp"
                 android:scrollbars="none"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_followers_following_count"/>
+                app:layout_constraintTop_toBottomOf="@+id/text_purchase"/>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_view"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:paddingBottom="32dp"
                 app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_followers_following_count"
+                app:layout_constraintTop_toBottomOf="@+id/text_purchase"
                 tools:listitem="@layout/my_purchase" />
-
-            <View
-                android:id="@+id/puchase_divider"
-                android:layout_width="409dp"
-                android:layout_height="1dp"
-                android:layout_marginTop="8dp"
-                android:background="?android:attr/listDivider"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/text_followers_following_count" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
