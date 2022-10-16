@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,11 +18,11 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-//        TextView Email = findViewById(R.id.email_input);
-//        Username = findViewById(R.id.usernameInput);
-//        Password = findViewById(R.id.password_input);
-//        registerButton = findViewById(R.id.);
-//        registerButton.setOnClickListener(ButtonListener);
+        EditText Email = findViewById(R.id.rg_email_input);
+        EditText username = findViewById(R.id.rg_username_input);
+        EditText password = findViewById(R.id.rg_password_input);
+        Button register = findViewById(R.id.registerButton);
+
 
         ImageView findFacebook = findViewById(R.id.facebook_r);
         ImageView findGoogle = findViewById(R.id.google_r);

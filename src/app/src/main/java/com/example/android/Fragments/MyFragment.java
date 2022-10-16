@@ -14,7 +14,6 @@ import android.widget.ImageButton;
 import com.example.android.Adapters.Purchase_RecyclerViewAdapter;
 import com.example.android.Models.PurchaseModel;
 import com.example.android.R;
-import com.example.android.databinding.FragmentHomeBinding;
 
 import java.util.ArrayList;
 
