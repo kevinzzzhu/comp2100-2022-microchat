@@ -40,7 +40,7 @@
             android:drawableLeft="@drawable/search_foreground"
             android:drawablePadding="8dp"
             android:fontFamily="@font/calibri"
-            android:hint=" What device do you need?"
+            android:hint="@string/search_hint"
             android:padding="12dp"
             android:textColorHint="#9ea1b0" />
 
