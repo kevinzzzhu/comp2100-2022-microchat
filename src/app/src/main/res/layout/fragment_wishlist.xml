@@ -30,7 +30,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
                     android:fontFamily="@font/bariol_bold"
-                    android:text="@strings/wish_list_text"
+                    android:text="@string/wish_list_text"
                     android:textColor="#000"
                     android:textSize="18sp" />
 
