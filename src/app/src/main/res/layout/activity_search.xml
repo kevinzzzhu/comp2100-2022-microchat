@@ -68,7 +68,7 @@
                 app:layout_constraintHorizontal_bias="1.0"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/search_plate"
-                tools:listitem="@layout/item_purchase" />
+                tools:listitem="@layout/item_search" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
