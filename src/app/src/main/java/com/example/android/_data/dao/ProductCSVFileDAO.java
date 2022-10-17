@@ -17,23 +17,24 @@ public class ProductCSVFileDAO implements ProductDaoInterface {
     @Override
     public List<Product> findAllProducts() {
 //        List<Product> products = new ArrayList<>(0);
-//
-//        BufferedReader reader = null;
-//        AssetManager assetManager = ((Context) source).getAssets();
-//        try {
-//            reader = new BufferedReader(new InputStreamReader(assetManager.open("_data.csv"), StandardCharsets.UTF_8));
-//            String line;
-//            reader.readLine();
-//            while ((line = reader.readLine()) != null) {
-//                String[] list = line.split(",",2);
-//                products.add(createProduct(list[0],list[1]));
-//            }
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        } finally {
-//
-//        }
-//        return products;
+////
+////        BufferedReader reader = null;
+////        AssetManager assetManager = ((Context) source).getAssets();
+////        try {
+////            reader = new BufferedReader(new InputStreamReader(assetManager.open("_data.csv"), StandardCharsets.UTF_8));
+////            String line;
+////            reader.readLine();
+////            while ((line = reader.readLine()) != null) {
+////                String[] list = line.split(",",2);
+////                products.add(createProduct(list[0],list[1]));
+////            }
+////        } catch (IOException e) {
+////            e.printStackTrace();
+////        } finally {
+////
+////        }
+////        return products;
+        return null;
     }
 
     @Override
