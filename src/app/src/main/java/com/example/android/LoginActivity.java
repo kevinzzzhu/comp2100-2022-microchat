@@ -64,7 +64,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "@strings/facebook_link");
+                intent.putExtra("URL", getResources().getString(R.string.facebook_link));
                 startActivity(intent);
             }
         });
@@ -73,7 +73,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "@strings/google_link");
+                intent.putExtra("URL",  getResources().getString(R.string.google_link));
                 startActivity(intent);
             }
         });
@@ -82,7 +82,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), WebActivity.class);
-                intent.putExtra("URL", "@strings/twitter_link");
+                intent.putExtra("URL",  getResources().getString(R.string.twitter_link));
                 startActivity(intent);
             }
         });
