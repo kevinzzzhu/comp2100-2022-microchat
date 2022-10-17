@@ -12,4 +12,9 @@ public class IPhone extends AppleProduct {
         super(id, modelName, condition, color, publishDate, state, price);
         this.sizeName = sizeName;
     }
+
+    @Override
+    public String toString() {
+        return ", sizeName='" + sizeName + '\'';
+    }
 }

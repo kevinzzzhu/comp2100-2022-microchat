@@ -13,4 +13,11 @@ public class MacBook extends AppleProduct {
         this.memoryStorage = memoryStorage;
         this.ram = ram;
     }
+
+    @Override
+    public String toString() {
+        return super.toString() +
+                ", memoryStorage=" + memoryStorage +
+                ", ram=" + ram;
+    }
 }

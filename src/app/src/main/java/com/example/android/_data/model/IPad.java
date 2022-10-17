@@ -14,4 +14,10 @@ public class IPad extends AppleProduct {
         this.styleName = styleName;
         this.memoryStorage = memoryStorage;
     }
+
+    @Override
+    public String toString() {
+        return ", styleName='" + styleName + '\'' +
+                ", memoryStorage=" + memoryStorage;
+    }
 }
