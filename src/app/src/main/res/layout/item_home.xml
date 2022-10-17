@@ -6,8 +6,7 @@
     android:layout_height="280dp"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
-
-    >
+    android:clickable="true">
 
     <androidx.cardview.widget.CardView
         android:id="@+id/cardView_purchase"
