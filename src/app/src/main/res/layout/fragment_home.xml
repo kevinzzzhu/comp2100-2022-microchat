@@ -57,6 +57,8 @@
         android:id="@+id/tabLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/linearLayout"
         app:tabGravity="fill"
         app:tabSelectedTextColor="#000000"
@@ -86,7 +88,31 @@
 
     </android.support.design.widget.TabLayout>
 
+<!--    <androidx.gridlayout.widget.GridLayout-->
+<!--        android:layout_width="409dp"-->
+<!--        android:layout_height="577dp"-->
+<!--        android:layout_marginTop="8dp"-->
+<!--        app:layout_constraintBottom_toBottomOf="parent"-->
+<!--        app:layout_constraintEnd_toEndOf="parent"-->
+<!--        app:layout_constraintStart_toStartOf="parent"-->
+<!--        app:layout_constraintTop_toBottomOf="@+id/tabLayout">-->
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/Explore_recycler_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingBottom="32dp"
+            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+            app:spanCount="2"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tabLayout"
+            tools:listitem="@layout/item_home" />
+
+
+
+<!--    </androidx.gridlayout.widget.GridLayout>-->
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
