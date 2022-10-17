@@ -1,0 +1,25 @@
+package com.example.android._data.dao;
+
+import com.example.android._data.model.IPad;
+import com.example.android._data.model.IPhone;
+import com.example.android._data.model.MacBook;
+import com.example.android._data.model.Product;
+
+public class ProductFactory {
+    private final static String DELI = ",";
+
+    public static Product createProduct(String type, String productInfo){
+        String[] pl = productInfo.split(DELI);
+
+        if (type == null || type.isEmpty()) {
+            return null;
+        } else if ("iphone".equalsIgnoreCase(type)) {
+            return new IPhone(pl[0],pl[1],pl[2],pl[3],pl[4],pl[5],Double.parseDouble(pl[6]),pl[7]);
+        } else if ("ipad".equalsIgnoreCase(type)) {
+            return new IPad(pl[0],pl[1],pl[2],pl[3],pl[4],pl[5],Double.parseDouble(pl[6]),pl[8],Integer.parseInt(pl[9]));
+        } else if ("macbook".equalsIgnoreCase(type)){
+            return new MacBook(pl[0],pl[1],pl[2],pl[3],pl[4],pl[5],Double.parseDouble(pl[6]),Integer.parseInt(pl[9]),Integer.parseInt(pl[10]));
+        }
+        return null;
+    }
+}
