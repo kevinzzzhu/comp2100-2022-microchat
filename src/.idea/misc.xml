@@ -27,7 +27,6 @@
         <entry key="app/src/main/res/drawable/ic_facebook.xml" value="0.161" />
         <entry key="app/src/main/res/drawable/ic_google_plus.xml" value="0.161" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.135" />
-        <entry key="app/src/main/res/drawable/ic_launcher_foreground 2.xml" value="0.1525" />
         <entry key="app/src/main/res/drawable/ic_launcher_foreground.xml" value="0.252" />
         <entry key="app/src/main/res/drawable/ic_login_hero.xml" value="0.252" />
         <entry key="app/src/main/res/drawable/ic_register_hero.xml" value="0.161" />
@@ -39,6 +38,7 @@
         <entry key="app/src/main/res/drawable/wishlist_foreground.xml" value="0.1915" />
         <entry key="app/src/main/res/font/bariol_bold.xml" value="0.1" />
         <entry key="app/src/main/res/layout-sw600dp/fragment_home.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout-w1240dp/activity_1.xml" value="0.44747619628906254" />
         <entry key="app/src/main/res/layout-w1240dp/activity_login2.xml" value="0.31700680272108844" />
         <entry key="app/src/main/res/layout-w1240dp/fragment_wishlist.xml" value="0.3953125" />
         <entry key="app/src/main/res/layout-w1240dp/fragment_wishlist_.xml" value="0.3953125" />
@@ -47,31 +47,31 @@
         <entry key="app/src/main/res/layout-w1240dp/my_wishlist.xml" value="0.353125" />
         <entry key="app/src/main/res/layout-w936dp/activity_login2.xml" value="0.18203125" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/activity_item.xml" value="0.5760416666666667" />
+        <entry key="app/src/main/res/layout/activity_item.xml" value="0.26666666666666666" />
         <entry key="app/src/main/res/layout/activity_login.xml" value="0.29690093994140626" />
         <entry key="app/src/main/res/layout/activity_login2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.27291564941406254" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_register.xml" value="0.30772705078125" />
-        <entry key="app/src/main/res/layout/activity_search.xml" value="0.23870479793509736" />
+        <entry key="app/src/main/res/layout/activity_search.xml" value="0.28229166666666666" />
         <entry key="app/src/main/res/layout/activity_web.xml" value="0.3098958333333333" />
         <entry key="app/src/main/res/layout/content_main.xml" value="1.0" />
         <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.3550262451171875" />
         <entry key="app/src/main/res/layout/fragment_first.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.24844360351562503" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.2929782082324455" />
         <entry key="app/src/main/res/layout/fragment_list.xml" value="0.288458251953125" />
         <entry key="app/src/main/res/layout/fragment_my.xml" value="0.27271423339843753" />
         <entry key="app/src/main/res/layout/fragment_second.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.36254577636718754" />
+        <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.4798538208007813" />
         <entry key="app/src/main/res/layout/fragment_wishlist2.xml" value="0.26986338297526036" />
         <entry key="app/src/main/res/layout/item_good.xml" value="0.47086944580078127" />
-        <entry key="app/src/main/res/layout/item_purchase.xml" value="0.31216990152994795" />
-        <entry key="app/src/main/res/layout/item_search.xml" value="0.43417663574218746" />
+        <entry key="app/src/main/res/layout/item_purchase.xml" value="0.26666666666666666" />
         <entry key="app/src/main/res/layout/item_store.xml" value="0.2671875" />
         <entry key="app/src/main/res/layout/item_wishlist.xml" value="0.4138755980861244" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />
         <entry key="app/src/main/res/layout/my_purchase.xml" value="0.2942708333333333" />
+        <entry key="app/src/main/res/layout/r.xml" value="0.265625" />
         <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml" value="0.161" />
         <entry key="app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml" value="0.313" />
@@ -87,7 +87,7 @@
   <component name="VisualizationToolProject">
     <option name="state">
       <ProjectState>
-        <option name="scale" value="0.30772705078125" />
+        <option name="scale" value="0.4037689208984376" />
       </ProjectState>
     </option>
   </component>
