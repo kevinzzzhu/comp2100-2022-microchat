@@ -1,10 +1,10 @@
 package com.example.android.Models;
 
 public class PurchaseModel {
-    String title;
-    String date;
-    String status;
-    int image;
+    private String title;
+    private String date;
+    private String status;
+    private int image;
 
     public PurchaseModel(String title, String date, String status, int image) {
         this.title = title;
