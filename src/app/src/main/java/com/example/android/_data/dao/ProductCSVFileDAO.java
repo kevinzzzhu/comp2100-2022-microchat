@@ -34,6 +34,7 @@ public class ProductCSVFileDAO implements ProductDaoInterface {
 //
 //        }
 //        return products;
+        return null;
     }
 
     @Override
