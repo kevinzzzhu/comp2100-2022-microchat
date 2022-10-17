@@ -18,6 +18,12 @@
     <string name="login_failed">"Login failed"</string>
     <string name="title_activity_main2">MainActivity2</string>
     <string name="search_hint"> What Apple do you need?</string>
+    <string name="item_sample_title"> MacBookPro 2022</string>
+    <string name="item_price"> AU$ 1999 </string>
+    <string name="item_detail1"> Used, Condition: Good, Since 2022–04–22 </string>
+    <string name="item_detail2"> Spec: 1TB, M1 Pro chip </string>
+    <string name="item_detail3"> Battery Health: 92% </string>
+    <string name="buy_it_now"> Buy it now! </string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
@@ -89,5 +95,41 @@
         <item>128GB Brand new</item>
         <item>64GB Brand new</item>
         <item>32GB Refurbished</item>
+    </string-array>
+    <string-array name="sample_home_titles">
+        <item>IPhone14 Pro Max</item>
+        <item>MacBookAir 2022</item>
+        <item>IPad Pro 2021</item>
+        <item>IPad 7th Gen</item>
+        <item>IPhoneX</item>
+        <item>IPad Air 3</item>
+        <item>IPhone 7</item>
+        <item>MacBookAir 2022</item>
+        <item>IPad Pro 2021</item>
+        <item>IPad 7th Gen</item>
+    </string-array>
+    <string-array name="sample_home_details">
+        <item>512GB Used</item>
+        <item>512GB Brand new</item>
+        <item>1TB Refurbished</item>
+        <item>128GB Used</item>
+        <item>128GB Brand new</item>
+        <item>64GB Brand new</item>
+        <item>32GB Refurbished</item>
+        <item>512GB Brand new</item>
+        <item>1TB Refurbished</item>
+        <item>128GB Used</item>
+    </string-array>
+    <string-array name="sample_home_price">
+        <item>AU$ 1899</item>
+        <item>AU$ 2299</item>
+        <item>AU$ 1399</item>
+        <item>AU$ 699</item>
+        <item>AU$ 1099</item>
+        <item>AU$ 349</item>
+        <item>AU$ 1199</item>
+        <item>AU$ 2299</item>
+        <item>AU$ 1399</item>
+        <item>AU$ 699</item>
     </string-array>
 </resources>

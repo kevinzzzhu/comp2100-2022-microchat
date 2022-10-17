@@ -13,7 +13,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.android.ItemActivity;
-import com.example.android.Models.SearchModel;
+import com.example.android.Models.HomeSearchModel;
 import com.example.android.R;
 
 import java.util.ArrayList;
@@ -21,11 +21,11 @@ import java.util.ArrayList;
 public class Search_RecyclerViewAdapter extends RecyclerView.Adapter<Search_RecyclerViewAdapter.MyViewHolder> {
 
     Context context;
-    ArrayList<SearchModel> searchModel;
+    ArrayList<HomeSearchModel> homeSearchModel;
 
-    public Search_RecyclerViewAdapter(Context context, ArrayList<SearchModel> searchModel){
+    public Search_RecyclerViewAdapter(Context context, ArrayList<HomeSearchModel> homeSearchModel){
         this.context = context;
-        this.searchModel = searchModel;
+        this.homeSearchModel = homeSearchModel;
     }
     @NonNull
     @Override
@@ -37,10 +37,10 @@ public class Search_RecyclerViewAdapter extends RecyclerView.Adapter<Search_Recy
 
     @Override
     public void onBindViewHolder(@NonNull Search_RecyclerViewAdapter.MyViewHolder holder, int position) {
-        holder.textViewTitle.setText(searchModel.get(position).getTitle());
-        holder.textViewDetails.setText(searchModel.get(position).getDetails());
-        holder.textViewPrice.setText(searchModel.get(position).getPrice());
-        holder.imageView.setImageResource(searchModel.get(position).getImage());
+        holder.textViewTitle.setText(homeSearchModel.get(position).getTitle());
+        holder.textViewDetails.setText(homeSearchModel.get(position).getDetails());
+        holder.textViewPrice.setText(homeSearchModel.get(position).getPrice());
+        holder.imageView.setImageResource(homeSearchModel.get(position).getImage());
 
         holder.cardView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -56,7 +56,7 @@ public class Search_RecyclerViewAdapter extends RecyclerView.Adapter<Search_Recy
 
     @Override
     public int getItemCount() {
-        return searchModel.size();
+        return homeSearchModel.size();
     }
 
     public static class MyViewHolder extends RecyclerView.ViewHolder{

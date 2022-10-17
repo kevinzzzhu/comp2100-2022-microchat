@@ -1,12 +1,12 @@
 package com.example.android.Models;
 
-public class SearchModel {
+public class HomeSearchModel {
     private String title;
     private String details;
     private String price;
     private int image;
 
-    public SearchModel(String title, String details, String price, int image) {
+    public HomeSearchModel(String title, String details, String price, int image) {
         this.title = title;
         this.details = details;
         this.price = price;

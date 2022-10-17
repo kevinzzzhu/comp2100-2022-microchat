@@ -2,20 +2,16 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_width="190dp"
+    android:layout_height="280dp"
     app:layout_constraintStart_toStartOf="parent"
     app:layout_constraintEnd_toEndOf="parent"
-
-    >
+    android:clickable="true">
 
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardView_purchase"
-        android:layout_width="189dp"
-        android:layout_height="264dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="20dp"
+        android:id="@+id/cardView_home"
+        android:layout_width="150dp"
+        android:layout_height="250dp"
         app:cardCornerRadius="20dp"
         app:cardElevation="8dp"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -28,27 +24,27 @@
             android:layout_height="match_parent">
 
             <TextView
-                android:id="@+id/wishList_price3"
+                android:id="@+id/home_detail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="gold"
+                android:text="Gold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/version" />
+                app:layout_constraintTop_toBottomOf="@+id/home_title" />
 
             <TextView
-                android:id="@+id/wishList_price2"
+                android:id="@+id/home_price"
                 android:layout_width="wrap_content"
                 android:layout_height="19dp"
                 android:layout_marginTop="8dp"
                 android:text="AU$ 2000"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/wishList_price3" />
+                app:layout_constraintTop_toBottomOf="@+id/home_detail" />
 
             <ImageView
-                android:id="@+id/purchase_image"
+                android:id="@+id/home_image"
                 android:layout_width="100dp"
                 android:layout_height="100dp"
                 android:layout_marginTop="16dp"
@@ -59,23 +55,14 @@
                 app:srcCompat="@drawable/macbook" />
 
             <TextView
-                android:id="@+id/device"
+                android:id="@+id/home_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="MacBookPro"
+                android:text="MacBookPro 2022"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/purchase_image" />
-
-            <TextView
-                android:id="@+id/version"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="2022 1TB M2 Pro"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/device" />
+                app:layout_constraintTop_toBottomOf="@+id/home_image" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
