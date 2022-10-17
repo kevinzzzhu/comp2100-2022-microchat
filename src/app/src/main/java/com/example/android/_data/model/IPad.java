@@ -17,7 +17,7 @@ public class IPad extends AppleProduct {
 
     @Override
     public String toString() {
-        return ", styleName='" + styleName + '\'' +
+        return super.toString()+", styleName='" + styleName + '\'' +
                 ", memoryStorage=" + memoryStorage;
     }
 }

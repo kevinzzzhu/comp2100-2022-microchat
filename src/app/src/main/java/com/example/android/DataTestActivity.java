@@ -3,8 +3,15 @@ package com.example.android;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
+import android.widget.TextView;
 
-import com.example.android.ui.main.DataTestFragment;
+import com.example.android._data.dao.ProductCSVFileDAO;
+import com.example.android._data.model.Product;
+
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 public class DataTestActivity extends AppCompatActivity {
 
@@ -12,10 +19,21 @@ public class DataTestActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_data_test);
-        if (savedInstanceState == null) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.container, DataTestFragment.newInstance())
-                    .commitNow();
-        }
+
+//        TextView dataTestView = findViewById(R.id.dataTextView);
+//
+//        try {
+//            ProductCSVFileDAO dao = new ProductCSVFileDAO();
+//            List<Product> products = dao.findAllProducts(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
+//
+//            String res = "";
+//
+//            for (Product p:products) {
+//                res+=p.toString()+"\n\n";
+//            }
+//
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
     }
 }

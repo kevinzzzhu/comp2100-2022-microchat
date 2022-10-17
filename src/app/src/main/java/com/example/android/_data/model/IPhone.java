@@ -15,6 +15,6 @@ public class IPhone extends AppleProduct {
 
     @Override
     public String toString() {
-        return ", sizeName='" + sizeName + '\'';
+        return super.toString()+", sizeName='" + sizeName + '\'';
     }
 }

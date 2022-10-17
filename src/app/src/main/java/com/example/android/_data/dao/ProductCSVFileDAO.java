@@ -12,24 +12,18 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductCSVFileDAO implements ProductDaoInterface {
-    public static void main(String[] args) {
-        System.out.println("hello");
-    }
+public class ProductCSVFileDAO{
 
-    @Override
     public Product createProduct(String type, String productInfo) {
         return ProductFactory.createProduct(type, productInfo);
     }
 
-    @Override
-    public List<Product> findAllProducts() {
+    public List<Product> findAllProducts(InputStreamReader inputStream) {
         List<Product> products = new ArrayList<>(0);
 
         BufferedReader reader = null;
-        AssetManager assetManager = ((Context) source).getAssets();
         try {
-            reader = new BufferedReader(new InputStreamReader(assetManager.open("_data.csv"), StandardCharsets.UTF_8));
+            reader = new BufferedReader(inputStream);
             String line;
             reader.readLine();
             while ((line = reader.readLine()) != null) {
@@ -44,7 +38,6 @@ public class ProductCSVFileDAO implements ProductDaoInterface {
         return products;
     }
 
-    @Override
     public void deleteAll() {
 
     }
