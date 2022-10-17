@@ -36,7 +36,7 @@ public class WishListFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_wishlist2, container, false);
+        View view = inflater.inflate(R.layout.fragment_wishlist, container, false);
         // Select all tick box
         tickBox = view.findViewById(R.id.iv_checked_all);
         tickBox.setOnClickListener(new View.OnClickListener() {

@@ -5,17 +5,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.os.Bundle;
-import android.widget.ImageButton;
 
-import com.example.android.Adapters.Purchase_RecyclerViewAdapter;
 import com.example.android.Adapters.Search_RecyclerViewAdapter;
-import com.example.android.Models.PurchaseModel;
-import com.example.android.Models.SearchModel;
+import com.example.android.Models.HomeSearchModel;
 
 import java.util.ArrayList;
 
 public class SearchActivity extends AppCompatActivity {
-    ArrayList<SearchModel> searchModels = new ArrayList<>();
+    ArrayList<HomeSearchModel> homeSearchModels = new ArrayList<>();
     int[] searchModelsImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
             R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
     @Override
@@ -26,7 +23,7 @@ public class SearchActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
         setUpSearcbModels();
         Search_RecyclerViewAdapter adapter = new Search_RecyclerViewAdapter(this,
-                searchModels);
+                homeSearchModels);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
     }
@@ -37,7 +34,7 @@ public class SearchActivity extends AppCompatActivity {
         String[] searchPrice = getResources().getStringArray(R.array.sample_wishlist_price);
 
         for (int i = 0; i < searchTitles.length; i++){
-            searchModels.add(new SearchModel(searchTitles[i],
+            homeSearchModels.add(new HomeSearchModel(searchTitles[i],
                     searchDetails[i], searchPrice[i], searchModelsImages[i]));
         }
     }

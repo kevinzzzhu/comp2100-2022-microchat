@@ -95,4 +95,40 @@
         <item>64GB Brand new</item>
         <item>32GB Refurbished</item>
     </string-array>
+    <string-array name="sample_home_titles">
+        <item>IPhone14 Pro Max</item>
+        <item>MacBookAir 2022</item>
+        <item>IPad Pro 2021</item>
+        <item>IPad 7th Gen</item>
+        <item>IPhoneX</item>
+        <item>IPad Air 3</item>
+        <item>IPhone 7</item>
+        <item>MacBookAir 2022</item>
+        <item>IPad Pro 2021</item>
+        <item>IPad 7th Gen</item>
+    </string-array>
+    <string-array name="sample_home_details">
+        <item>512GB Used</item>
+        <item>512GB Brand new</item>
+        <item>1TB Refurbished</item>
+        <item>128GB Used</item>
+        <item>128GB Brand new</item>
+        <item>64GB Brand new</item>
+        <item>32GB Refurbished</item>
+        <item>512GB Brand new</item>
+        <item>1TB Refurbished</item>
+        <item>128GB Used</item>
+    </string-array>
+    <string-array name="sample_home_price">
+        <item>AU$ 1899</item>
+        <item>AU$ 2299</item>
+        <item>AU$ 1399</item>
+        <item>AU$ 699</item>
+        <item>AU$ 1099</item>
+        <item>AU$ 349</item>
+        <item>AU$ 1199</item>
+        <item>AU$ 2299</item>
+        <item>AU$ 1399</item>
+        <item>AU$ 699</item>
+    </string-array>
 </resources>
