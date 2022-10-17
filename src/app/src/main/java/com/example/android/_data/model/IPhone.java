@@ -1,7 +1,11 @@
 package com.example.android._data.model;
 
-import com.example.android._data.model.AppleProduct;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.database.IgnoreExtraProperties;
 
+import java.util.Map;
+
+@IgnoreExtraProperties
 public class IPhone extends AppleProduct {
     private String sizeName;
 
@@ -16,5 +20,12 @@ public class IPhone extends AppleProduct {
     @Override
     public String toString() {
         return super.toString()+", sizeName='" + sizeName + '\'';
+    }
+
+    @Exclude
+    public Map<String, Object> toMap() {
+        Map<String, Object> result = super.toMap();
+        result.put("sizeName", sizeName);
+        return result;
     }
 }

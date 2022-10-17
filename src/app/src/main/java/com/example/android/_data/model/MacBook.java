@@ -1,7 +1,11 @@
 package com.example.android._data.model;
 
-import com.example.android._data.model.AppleProduct;
+import com.google.firebase.database.Exclude;
+import com.google.firebase.database.IgnoreExtraProperties;
 
+import java.util.Map;
+
+@IgnoreExtraProperties
 public class MacBook extends AppleProduct {
     private int memoryStorage,ram;
 
@@ -19,5 +23,13 @@ public class MacBook extends AppleProduct {
         return super.toString() +
                 ", memoryStorage=" + memoryStorage +
                 ", ram=" + ram;
+    }
+
+    @Exclude
+    public Map<String, Object> toMap() {
+        Map<String, Object> result = super.toMap();
+        result.put("memoryStorage", memoryStorage);
+        result.put("ram", ram);
+        return result;
     }
 }

@@ -15,7 +15,7 @@ public class ProductCSVFileDAO implements ProductDAOInterface{
         this.inputStream = inputStream;
     }
 
-    public void saveProduct(Product product) {
+    public void saveProducts(List<Product> products) {
 
     }
 
@@ -40,7 +40,7 @@ public class ProductCSVFileDAO implements ProductDAOInterface{
         return products;
     }
 
-    public void deleteAll() {
+    public void deleteAllProducts() {
 
     }
 }

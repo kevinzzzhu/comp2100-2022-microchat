@@ -5,7 +5,7 @@ import com.example.android._data.model.Product;
 import java.util.List;
 
 public interface ProductDAOInterface {
-    void saveProduct(Product product);
+    void saveProducts(List<Product> products);
     List<Product> findAllProducts();
-    void deleteAll();
+    void deleteAllProducts();
 }
