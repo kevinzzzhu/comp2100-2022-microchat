@@ -13,9 +13,15 @@ public class MacBook extends AppleProduct {
     }
 
     public MacBook(String id, String modelName, String condition, String color, String publishDate, String state, double price, int memoryStorage, int ram) {
-        super(id, modelName, condition, color, publishDate, state, price);
+        super(id, "macbook", modelName, condition, color, publishDate, state, price);
         this.memoryStorage = memoryStorage;
         this.ram = ram;
+    }
+
+    public MacBook(Map<String, Object> map) {
+        super("macbook", map);
+        this.memoryStorage = Integer.parseInt(String.valueOf(map.get("memoryStorage")));
+        this.ram = Integer.parseInt(String.valueOf(map.get("ram")));
     }
 
     @Override

@@ -14,9 +14,15 @@ public class IPad extends AppleProduct {
     }
 
     public IPad(String id, String modelName, String condition, String color, String publishDate, String state, double price, String styleName, int memoryStorage) {
-        super(id, modelName, condition, color, publishDate, state, price);
+        super(id, "ipad", modelName, condition, color, publishDate, state, price);
         this.styleName = styleName;
         this.memoryStorage = memoryStorage;
+    }
+
+    public IPad(Map<String, Object> map) {
+        super("ipad", map);
+        this.styleName = String.valueOf(map.get("styleName"));
+        this.memoryStorage = Integer.parseInt(String.valueOf(map.get("memoryStorage")));
     }
 
     @Override

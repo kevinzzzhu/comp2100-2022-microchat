@@ -13,8 +13,13 @@ public class IPhone extends AppleProduct {
     }
 
     public IPhone(String id, String modelName, String condition, String color, String publishDate, String state, double price, String sizeName) {
-        super(id, modelName, condition, color, publishDate, state, price);
+        super(id, "iphone", modelName, condition, color, publishDate, state, price);
         this.sizeName = sizeName;
+    }
+
+    public IPhone(Map<String, Object> map) {
+        super("iphone", map);
+        this.sizeName = String.valueOf(map.get("sizeName"));
     }
 
     @Override
