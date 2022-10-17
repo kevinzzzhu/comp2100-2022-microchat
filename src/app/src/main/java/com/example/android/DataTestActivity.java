@@ -23,8 +23,9 @@ public class DataTestActivity extends AppCompatActivity {
         TextView dataTestView = findViewById(R.id.dataTextView);
 
         try {
-            ProductCSVFileDAO dao = new ProductCSVFileDAO();
-            List<Product> products = dao.findAllProducts(new InputStreamReader(getAssets().open("_data.csv"), StandardCharsets.UTF_8));
+            InputStreamReader inputStream = new InputStreamReader(getAssets().open("_data.csv"), StandardCharsets.UTF_8);
+            ProductCSVFileDAO dao = new ProductCSVFileDAO(inputStream);
+            List<Product> products = dao.findAllProducts();
 
             String res = "";
 

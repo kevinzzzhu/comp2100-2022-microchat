@@ -8,13 +8,18 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductCSVFileDAO{
+public class ProductCSVFileDAO implements ProductDAOInterface{
+    private InputStreamReader inputStream;
 
-    public Product createProduct(String type, String productInfo) {
-        return ProductFactory.createProduct(type, productInfo);
+    public ProductCSVFileDAO(InputStreamReader inputStream){
+        this.inputStream = inputStream;
     }
 
-    public List<Product> findAllProducts(InputStreamReader inputStream) {
+    public void saveProduct(Product product) {
+
+    }
+
+    public List<Product> findAllProducts() {
         List<Product> products = new ArrayList<>(0);
 
         BufferedReader reader = null;
@@ -25,7 +30,7 @@ public class ProductCSVFileDAO{
             while ((line = reader.readLine()) != null) {
                 String[] list = line.split("\t",2);
 
-                products.add(createProduct(list[0],list[1]));
+                products.add(ProductFactory.createProduct(list[0], list[1]));
             }
         } catch (IOException e) {
             e.printStackTrace();

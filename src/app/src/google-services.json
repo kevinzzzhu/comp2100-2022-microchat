@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "259645259152",
+    "project_id": "my-marketplace-app-database",
+    "storage_bucket": "my-marketplace-app-database.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259645259152:android:46e2221cb073697c42c715",
+        "android_client_info": {
+          "package_name": "com.example.android"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "259645259152-ppha6i1tf6fbb36pqeleuddm892619cc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAsMtVDRsZJg0mkOuuYQDH1oHpSbKb1U7E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "259645259152-ppha6i1tf6fbb36pqeleuddm892619cc.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
