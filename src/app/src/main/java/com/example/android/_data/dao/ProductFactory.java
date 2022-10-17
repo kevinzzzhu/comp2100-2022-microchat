@@ -6,11 +6,10 @@ import com.example.android._data.model.MacBook;
 import com.example.android._data.model.Product;
 
 public class ProductFactory {
-    private final static String DELI = ",";
+    private final static String DELI = "\t";
 
     public static Product createProduct(String type, String productInfo){
         String[] pl = productInfo.split(DELI);
-
         if (type == null || type.isEmpty()) {
             return null;
         } else if ("iphone".equalsIgnoreCase(type)) {

@@ -1,14 +1,10 @@
 package com.example.android._data.dao;
 
-import android.content.Context;
-import android.content.res.AssetManager;
-
 import com.example.android._data.model.Product;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,7 +23,8 @@ public class ProductCSVFileDAO{
             String line;
             reader.readLine();
             while ((line = reader.readLine()) != null) {
-                String[] list = line.split(",",2);
+                String[] list = line.split("\t",2);
+
                 products.add(createProduct(list[0],list[1]));
             }
         } catch (IOException e) {

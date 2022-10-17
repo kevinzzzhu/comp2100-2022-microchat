@@ -20,20 +20,22 @@ public class DataTestActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_data_test);
 
-//        TextView dataTestView = findViewById(R.id.dataTextView);
-//
-//        try {
-//            ProductCSVFileDAO dao = new ProductCSVFileDAO();
-//            List<Product> products = dao.findAllProducts(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
-//
-//            String res = "";
-//
-//            for (Product p:products) {
-//                res+=p.toString()+"\n\n";
-//            }
-//
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
+        TextView dataTestView = findViewById(R.id.dataTextView);
+
+        try {
+            ProductCSVFileDAO dao = new ProductCSVFileDAO();
+            List<Product> products = dao.findAllProducts(new InputStreamReader(getAssets().open("_data.csv"), StandardCharsets.UTF_8));
+
+            String res = "";
+
+            for (Product p:products) {
+                res+=(p.toString()+"\n\n");
+            }
+
+            dataTestView.setText(res);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
