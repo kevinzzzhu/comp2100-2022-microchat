@@ -7,44 +7,120 @@
     tools:context=".Fragments.filterFragment">
 
 
-    <RadioButton
-        android:id="@+id/radioButton4"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
-        android:text="Black"
-        app:layout_constraintStart_toEndOf="@+id/radioButton5"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="245dp" />
+    <Button
+        android:id="@+id/button11"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:background="@drawable/button"
+        android:text="$1000-2000"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toEndOf="@+id/button9"
+        app:layout_constraintTop_toTopOf="@+id/button9" />
 
-    <RadioButton
-        android:id="@+id/radioButton6"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
-        android:text="Silver"
-        app:layout_constraintStart_toEndOf="@+id/radioButton4"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteY="245dp" />
+    <Button
+        android:id="@+id/button10"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/button"
+        android:text="$0-500"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toStartOf="@+id/textView2"
+        app:layout_constraintTop_toBottomOf="@+id/textView2"
+        tools:ignore="MissingConstraints" />
 
-    <RadioButton
-        android:id="@+id/radioButton5"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
-        android:layout_marginTop="28dp"
+    <Button
+        android:id="@+id/button9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:background="@drawable/button"
+        android:text="$500-1000"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toEndOf="@+id/button10"
+        app:layout_constraintTop_toTopOf="@+id/button10" />
+
+    <Button
+        android:id="@+id/button8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/button"
+        android:text="New"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toStartOf="@+id/textView"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <Button
+        android:id="@+id/button5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:background="@drawable/button"
+        android:text="used"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toEndOf="@+id/button4"
+        app:layout_constraintTop_toTopOf="@+id/button4" />
+
+    <Button
+        android:id="@+id/button4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/button"
+        android:text="New"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toStartOf="@+id/textView"
+        app:layout_constraintTop_toBottomOf="@+id/textView" />
+
+    <Button
+        android:id="@+id/button3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:background="@drawable/button"
         android:text="Gold"
-        app:layout_constraintTop_toBottomOf="@+id/textView3"
-        tools:ignore="MissingConstraints"
-        tools:layout_editor_absoluteX="28dp" />
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toEndOf="@+id/button2"
+        app:layout_constraintTop_toTopOf="@+id/button2" />
+
+    <Button
+        android:id="@+id/button2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:background="@drawable/button"
+        android:text="black"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toEndOf="@+id/button"
+        app:layout_constraintTop_toTopOf="@+id/button" />
 
     <TextView
-        android:id="@+id/textView3"
+        android:id="@+id/textView2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="28dp"
-        android:layout_marginTop="176dp"
-        android:text="Model"
+        android:fontFamily="@font/bariol_bold"
+        android:text="Price"
+        android:textColor="@android:color/black"
         android:textSize="30dp"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/date_picker"
+        tools:ignore="MissingConstraints" />
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/bariol_bold"
+        android:text="Condition"
+        android:textColor="@android:color/black"
+        android:textSize="30dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button"
         tools:ignore="MissingConstraints" />
 
     <TextView
@@ -55,36 +131,50 @@
         android:layout_marginTop="40dp"
         android:text="Colour"
         android:textSize="30dp"
+        android:fontFamily="@font/bariol_bold"
+        android:textColor="@android:color/black"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         tools:ignore="MissingConstraints" />
 
-    <RadioButton
-        android:id="@+id/radioButton"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
         android:layout_marginTop="16dp"
-        android:text="Gold"
+        android:fontFamily="@font/bariol_bold"
+        android:text="Date"
+        android:textColor="@android:color/black"
+        android:textSize="30dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/button8"
+        tools:ignore="MissingConstraints" />
+
+
+    <DatePicker
+        android:id="@+id/date_picker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="28dp"
+        android:calendarViewShown="false"
+        android:datePickerMode="spinner"
+        android:scaleX=".7"
+        android:scaleY=".7"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <Button
+        android:id="@+id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/button"
+        android:text="white"
+        app:backgroundTint="#0A1033"
+        app:layout_constraintStart_toStartOf="@+id/textView4"
         app:layout_constraintTop_toBottomOf="@+id/textView4"
-        tools:layout_editor_absoluteX="28dp"
-        tools:ignore="MissingConstraints" />
-
-    <RadioButton
-        android:id="@+id/radioButton3"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
-        android:text="Black"
-        app:layout_constraintStart_toEndOf="@+id/radioButton"
-        tools:layout_editor_absoluteY="96dp"
-        tools:ignore="MissingConstraints" />
-
-    <RadioButton
-        android:id="@+id/radioButton2"
-        android:layout_width="107dp"
-        android:layout_height="42dp"
-        android:text="Silver"
-        app:layout_constraintStart_toEndOf="@+id/radioButton3"
-        tools:layout_editor_absoluteY="96dp"
         tools:ignore="MissingConstraints" />
 
 
