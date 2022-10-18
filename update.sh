@@ -9,8 +9,8 @@ cm="$GIT_COMMITTER_EMAIL"
 
 if [ "$GIT_COMMITTER_EMAIL" = "[981209xnx@gmail.com]" ]
 then
-    cn="[Your New Author Name]"
-    cm="[Your New Email]"
+    cn="[Rui Wang]"
+    cm="[u7413370@anu.edu.au]"
 fi
 if [ "$GIT_AUTHOR_EMAIL" = "[981209xnx@gmail.com]" ]
 then
