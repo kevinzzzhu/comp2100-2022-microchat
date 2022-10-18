@@ -6,4 +6,172 @@
     android:layout_height="match_parent"
     tools:context=".SelectPaymentMethodActivity">
 
+    <ImageView
+        android:id="@+id/imageGoogle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        app:layout_constraintStart_toEndOf="@+id/buttonGooglePay"
+        app:layout_constraintTop_toBottomOf="@+id/divider"
+        app:srcCompat="@drawable/googlepay_large" />
+
+    <ImageView
+        android:id="@+id/imageMastercard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="-32dp"
+        app:layout_constraintStart_toStartOf="@+id/imageGoogle"
+        app:layout_constraintTop_toBottomOf="@+id/imageGoogle"
+        app:srcCompat="@drawable/mastercard_large" />
+
+    <ImageView
+        android:id="@+id/imagePaypal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        app:layout_constraintStart_toStartOf="@+id/imageMastercard"
+        app:layout_constraintTop_toBottomOf="@+id/imageMastercard"
+        app:srcCompat="@drawable/paypal_large" />
+
+    <ImageView
+        android:id="@+id/imageBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        app:layout_constraintEnd_toEndOf="@+id/imagePaypal"
+        app:layout_constraintStart_toStartOf="@+id/imagePaypal"
+        app:layout_constraintTop_toBottomOf="@+id/imagePaypal"
+        app:srcCompat="@drawable/balance_large" />
+
+    <ImageView
+        android:id="@+id/buttonGooglePay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:clickable="true"
+        app:layout_constraintBottom_toBottomOf="@+id/imageGoogle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/imageGoogle"
+        app:srcCompat="@drawable/ic_check" />
+
+    <ImageView
+        android:id="@+id/buttonMastercard"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:layout_marginStart="16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageMastercard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/imageGoogle"
+        app:srcCompat="@drawable/ic_check" />
+
+    <ImageView
+        android:id="@+id/buttonPaypal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:layout_marginStart="16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/imagePaypal"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/imagePaypal"
+        app:srcCompat="@drawable/ic_check" />
+
+    <ImageView
+        android:id="@+id/buttonBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:layout_marginStart="16dp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageBalance"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/imageBalance"
+        app:srcCompat="@drawable/ic_check" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:text="Pay with"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <View
+        android:id="@+id/divider"
+        android:layout_width="409dp"
+        android:layout_height="1dp"
+        android:layout_marginTop="16dp"
+        android:background="?android:attr/listDivider"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView3" />
+
+    <TextView
+        android:id="@+id/textView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Google Pay"
+        app:layout_constraintBottom_toBottomOf="@+id/imageGoogle"
+        app:layout_constraintStart_toEndOf="@+id/imageGoogle"
+        app:layout_constraintTop_toTopOf="@+id/imageGoogle" />
+
+    <TextView
+        android:id="@+id/textView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Mastercard"
+        app:layout_constraintBottom_toBottomOf="@+id/imageMastercard"
+        app:layout_constraintStart_toEndOf="@+id/imageMastercard"
+        app:layout_constraintTop_toTopOf="@+id/imageMastercard" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Mastercard"
+        app:layout_constraintBottom_toBottomOf="@+id/imagePaypal"
+        app:layout_constraintStart_toEndOf="@+id/imagePaypal"
+        app:layout_constraintTop_toTopOf="@+id/imagePaypal" />
+
+    <TextView
+        android:id="@+id/textView8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="Balance:"
+        app:layout_constraintBottom_toBottomOf="@+id/imageBalance"
+        app:layout_constraintStart_toEndOf="@+id/imagePaypal"
+        app:layout_constraintTop_toTopOf="@+id/imageBalance" />
+
+    <TextView
+        android:id="@+id/textView9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="$9999"
+        app:layout_constraintBottom_toBottomOf="@+id/textView8"
+        app:layout_constraintStart_toEndOf="@+id/textView8"
+        app:layout_constraintTop_toTopOf="@+id/textView8" />
+
+    <Button
+        android:id="@+id/buttonConfirm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:backgroundTint="@color/black"
+        android:padding="16dp"
+        android:text="Confirm"
+        android:textAllCaps="false"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:translationY="-8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
 </androidx.constraintlayout.widget.ConstraintLayout>
