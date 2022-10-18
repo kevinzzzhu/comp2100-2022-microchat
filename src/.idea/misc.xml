@@ -5,6 +5,7 @@
       <map>
         <entry key="app/src/main/res/drawable-v24/ic_launcher_foreground.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/anu_background.xml" value="0.1" />
+        <entry key="app/src/main/res/drawable/bg_checkout.xml" value="0.134" />
         <entry key="app/src/main/res/drawable/bg_goods_num.xml" value="0.1595" />
         <entry key="app/src/main/res/drawable/bg_increase_goods_num.xml" value="0.1595" />
         <entry key="app/src/main/res/drawable/bg_reduce_goods_num.xml" value="0.221" />
@@ -20,6 +21,7 @@
         <entry key="app/src/main/res/drawable/ic_back_img.xml" value="0.161" />
         <entry key="app/src/main/res/drawable/ic_baseline_add_wishlist_clicked_24.xml" value="0.37" />
         <entry key="app/src/main/res/drawable/ic_baseline_add_wishlist_unclicked_24.xml" value="0.37" />
+        <entry key="app/src/main/res/drawable/ic_baseline_add_wishlist_unclicked_white_24.xml" value="0.123" />
         <entry key="app/src/main/res/drawable/ic_baseline_home_24.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/ic_baseline_shopping_cart_24.xml" value="0.135" />
@@ -48,23 +50,23 @@
         <entry key="app/src/main/res/layout-w1240dp/my_purchase.xml" value="0.3640625" />
         <entry key="app/src/main/res/layout-w1240dp/my_wishlist.xml" value="0.353125" />
         <entry key="app/src/main/res/layout-w936dp/activity_login2.xml" value="0.18203125" />
-        <entry key="app/src/main/res/layout/activity_checkout.xml" value="0.3067708333333333" />
+        <entry key="app/src/main/res/layout/activity_checkout.xml" value="0.19213104248046883" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/activity_item.xml" value="0.5543223063151042" />
+        <entry key="app/src/main/res/layout/activity_item.xml" value="0.21665344238281253" />
         <entry key="app/src/main/res/layout/activity_login.xml" value="0.29690093994140626" />
         <entry key="app/src/main/res/layout/activity_login2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_register.xml" value="0.30772705078125" />
-        <entry key="app/src/main/res/layout/activity_search.xml" value="0.28229166666666666" />
+        <entry key="app/src/main/res/layout/activity_search.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_web.xml" value="0.3098958333333333" />
         <entry key="app/src/main/res/layout/content_main.xml" value="1.0" />
         <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.3550262451171875" />
         <entry key="app/src/main/res/layout/fragment_first.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.31138610839843756" />
         <entry key="app/src/main/res/layout/fragment_list.xml" value="0.288458251953125" />
-        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.3057052785306831" />
+        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.22020417989787056" />
         <entry key="app/src/main/res/layout/fragment_second.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.4798538208007813" />
         <entry key="app/src/main/res/layout/fragment_wishlist2.xml" value="0.22336730957031253" />
@@ -92,7 +94,7 @@
   <component name="VisualizationToolProject">
     <option name="state">
       <ProjectState>
-        <option name="scale" value="0.4037689208984376" />
+        <option name="scale" value="0.1" />
       </ProjectState>
     </option>
   </component>

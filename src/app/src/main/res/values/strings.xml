@@ -24,6 +24,7 @@
     <string name="item_detail2"> Spec: 1TB, M1 Pro chip </string>
     <string name="item_detail3"> Battery Health: 92% </string>
     <string name="buy_it_now"> Buy it now! </string>
+    <string name="pay"> PAY! </string>
     <!-- Strings used for fragments for navigation -->
     <string name="first_fragment_label">First Fragment</string>
     <string name="second_fragment_label">Second Fragment</string>
