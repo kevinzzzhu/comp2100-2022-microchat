@@ -57,6 +57,7 @@ public class DataTestActivity extends AppCompatActivity {
 //            fireBaseDAO.saveProducts(products);
 //            res+="\n\nsave all products to firebase completed.";
 
+            // bind product data
             ValueEventListener productsListener = new ValueEventListener() {
                 @Override
                 public void onDataChange(DataSnapshot dataSnapshot) {
@@ -68,11 +69,11 @@ public class DataTestActivity extends AppCompatActivity {
                         Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
                         for (Map.Entry<String,Object> e:m.entrySet()) {
                             Product p = ProductFactory.createProduct(type,(Map<String, Object>)e.getValue());
-                            res+=("\n\n"+p.toString());
+                            res+=("\n\n"+p.toString()); // for test
                         }
                     }
 
-                    dataTestView.setText(res);
+                    dataTestView.setText(res); // for test
                 }
 
                 @Override

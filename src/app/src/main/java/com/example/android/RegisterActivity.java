@@ -41,6 +41,17 @@ public class RegisterActivity extends AppCompatActivity {
                 FirebaseAuth mAuth = FirebaseAuth.getInstance();
                 String emailStr=email.getText().toString();
                 String passwordStr=password.getText().toString();
+
+                if (!checkEmail(emailStr)) {
+                    Toast.makeText(RegisterActivity.this, "Email is invalid", Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                if (!checkPassword(passwordStr)) {
+                    Toast.makeText(RegisterActivity.this, "Password is invalid", Toast.LENGTH_LONG).show();
+                    return;
+                }
+
                 mAuth.createUserWithEmailAndPassword(emailStr, passwordStr)
                         .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                             @Override
@@ -93,5 +104,13 @@ public class RegisterActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    public boolean checkEmail(String email) {
+        return email!=null&&!email.isEmpty();
+    }
+
+    public boolean checkPassword(String password) {
+        return password!=null&&!password.isEmpty();
     }
 }
