@@ -26,7 +26,7 @@ import java.util.Map;
 public class DataTestActivity extends AppCompatActivity {
     private List<Product> products;
     private String res;
-    private  TextView dataTestView;
+    private TextView dataTestView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
