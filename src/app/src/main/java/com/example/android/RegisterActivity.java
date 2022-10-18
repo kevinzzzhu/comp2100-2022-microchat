@@ -40,7 +40,7 @@ public class RegisterActivity extends AppCompatActivity {
             public void onClick(View v) {
                 FirebaseAuth mAuth = FirebaseAuth.getInstance();
                 String emailStr=email.getText().toString();
-                String passwordStr=email.getText().toString();
+                String passwordStr=password.getText().toString();
                 mAuth.createUserWithEmailAndPassword(emailStr, passwordStr)
                         .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
                             @Override
