@@ -71,6 +71,7 @@ public class DataTestActivity extends AppCompatActivity {
                             res+=("\n\n"+p.toString());
                         }
                     }
+
                     dataTestView.setText(res);
                 }
 
