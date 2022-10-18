@@ -24,6 +24,22 @@ public class MacBook extends AppleProduct {
         this.ram = Integer.parseInt(String.valueOf(map.get("ram")));
     }
 
+    public int getMemoryStorage() {
+        return memoryStorage;
+    }
+
+    public void setMemoryStorage(int memoryStorage) {
+        this.memoryStorage = memoryStorage;
+    }
+
+    public int getRam() {
+        return ram;
+    }
+
+    public void setRam(int ram) {
+        this.ram = ram;
+    }
+
     @Override
     public String toString() {
         return super.toString() +

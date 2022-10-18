@@ -22,6 +22,14 @@ public class IPhone extends AppleProduct {
         this.sizeName = String.valueOf(map.get("sizeName"));
     }
 
+    public String getSizeName() {
+        return sizeName;
+    }
+
+    public void setSizeName(String sizeName) {
+        this.sizeName = sizeName;
+    }
+
     @Override
     public String toString() {
         return super.toString()+", sizeName='" + sizeName + '\'';

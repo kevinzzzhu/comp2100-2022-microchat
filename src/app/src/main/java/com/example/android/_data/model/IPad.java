@@ -25,6 +25,22 @@ public class IPad extends AppleProduct {
         this.memoryStorage = Integer.parseInt(String.valueOf(map.get("memoryStorage")));
     }
 
+    public String getStyleName() {
+        return styleName;
+    }
+
+    public void setStyleName(String styleName) {
+        this.styleName = styleName;
+    }
+
+    public int getMemoryStorage() {
+        return memoryStorage;
+    }
+
+    public void setMemoryStorage(int memoryStorage) {
+        this.memoryStorage = memoryStorage;
+    }
+
     @Override
     public String toString() {
         return super.toString()+", styleName='" + styleName + '\'' +
