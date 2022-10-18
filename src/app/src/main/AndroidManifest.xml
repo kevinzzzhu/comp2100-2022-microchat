@@ -44,6 +44,12 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".filterFragment"
+            android:exported="false" />
+        <activity
+            android:name=".checkoutFragment"
+            android:exported="false" />
+        <activity
             android:name=".CheckoutActivity"
             android:exported="true">
             <intent-filter>

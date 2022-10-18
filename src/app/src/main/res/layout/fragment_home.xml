@@ -54,10 +54,12 @@
                     android:textColorHint="#9ea1b0" />
 
                 <ImageView
+                    android:id="@+id/filter_image"
                     android:layout_width="0dp"
                     android:layout_height="28dp"
                     android:layout_gravity="center"
                     android:layout_weight="20"
+                    android:clickable="true"
                     android:src="@drawable/filter_icon" />
 
             </LinearLayout>

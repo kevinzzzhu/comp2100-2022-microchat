@@ -21,11 +21,11 @@ import java.util.Map;
 public class ProductFireBaseDAO implements ProductDAOInterface {
     private DatabaseReference mDatabase;
 
-    public ProductFireBaseDAO(DatabaseReference mDatabase){
+    public ProductFireBaseDAO(DatabaseReference mDatabase) {
         this.mDatabase=mDatabase;
     }
 
-    public void addValueEventListener(ValueEventListener productsListener ){
+    public void addValueEventListener(ValueEventListener productsListener) {
         mDatabase.child("products").addValueEventListener(productsListener);
     }
 
