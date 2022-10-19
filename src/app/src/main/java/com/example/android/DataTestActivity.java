@@ -8,6 +8,7 @@ import android.widget.TextView;
 import com.example.android._data.dao.ProductCSVFileDAO;
 import com.example.android._data.dao.DatabaseHelper;
 import com.example.android._data.dao.UserAuth;
+import com.example.android._data.model.AppleProduct;
 import com.example.android._data.model.IPad;
 import com.example.android._data.model.IPhone;
 import com.example.android._data.model.MacBook;
@@ -16,14 +17,24 @@ import com.example.android._data.structure.AVLTree;
 import com.example.android._data.structure.DatePair;
 import com.example.android._data.structure.Pair;
 import com.example.android._data.structure.PricePair;
+import com.example.android._data.util.ColorPredicate;
+import com.example.android._data.util.ConditionPredicate;
+import com.example.android._data.util.PredicateGenerator;
+import com.example.android._data.util.StringPredicate;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class DataTestActivity extends AppCompatActivity {
     private List<Product> products;
@@ -43,59 +54,30 @@ public class DataTestActivity extends AppCompatActivity {
         databaseHelper = DatabaseHelper.getInstance();
 
 //        initFireBase();
+        readFromFile();
 
-        databaseHelper.getProducts(products->{
-            products.forEach(p->{
-                if (dateTree==null) {
-                    dateTree=new AVLTree<>(new DatePair(p));
-                }else{
-                    dateTree=dateTree.insert(new DatePair(p));
-                }
+        List<String> tags = new ArrayList<>(0);
+        tags.add("color:black");
+        tags.add("color:White");
+        tags.add("condition:Used");
 
-                if (priceTree==null) {
-                    priceTree=new AVLTree<>(new PricePair(p));
-                }else{
-                    priceTree=priceTree.insert(new PricePair(p));
-                }
-            });
-            priceTree.inOrderWithRange(new PricePair(550.0),new PricePair(600.0)).forEach(pair->{
-                    res+="\n\n"+pair.toString()+": ";
-                    PricePair.getProducts(pair).forEach(product->{
-                        if (product instanceof IPhone) {
-                            res+="\n"+((IPhone)product).toString();
-                        } else if (product instanceof IPad) {
-                            res+="\n"+((IPad)product).toString();
-                        } else if (product instanceof MacBook) {
-                            res+="\n"+((MacBook)product).toString();
-                        }
-                    });
-                }
-            );
+        PredicateGenerator pg = PredicateGenerator.getInstance();
+        Collection<StringPredicate> predicateMap = pg.getPredicate(tags,":");
 
-            try {
-                DatePair min = new DatePair(new SimpleDateFormat("dd/MM/yyyy").parse("10/08/2022"));
-                DatePair max = new DatePair(new SimpleDateFormat("dd/MM/yyyy").parse("09/08/2022"));
+        Stream<Product> productStream = products.stream();
 
-                dateTree.inOrderWithRange(min,max).forEach(pair->{
-                            res+="\n"+pair.toString()+": \n";
-                            DatePair.getProducts(pair).forEach(product->{
-                                if (product instanceof IPhone) {
-                                    res+="\n"+((IPhone)product).toString();
-                                } else if (product instanceof IPad) {
-                                    res+="\n"+((IPad)product).toString();
-                                } else if (product instanceof MacBook) {
-                                    res+="\n"+((MacBook)product).toString();
-                                }
-                            });
-                        }
-                );
-            } catch (ParseException e) {
-                e.printStackTrace();
-            }
+        for (StringPredicate sp:predicateMap) {
+            productStream.filter(sp);
+        }
 
+        List<Product> filteredProducts = productStream.collect(Collectors.toList());
 
-            dataTestView.setText(res);
+        filteredProducts.forEach(p->{
+            res+="\n\n"+p.toString();
         });
+
+        System.out.println(res);
+        dataTestView.setText(res);
 
 //        UserAuth userAuth = UserAuth.getInstance();
 
@@ -159,6 +141,10 @@ public class DataTestActivity extends AppCompatActivity {
 //        dataTestView.setText(res); // for test
     }
 
+
+
+
+
     private void initFireBase() {
         databaseHelper.DeleteUsers();
         databaseHelper.DeleteOrders();
@@ -190,4 +176,58 @@ public class DataTestActivity extends AppCompatActivity {
         }
     }
 
+    private void filterByDateOrPrice() {
+        databaseHelper.getProducts(products->{
+            products.forEach(p->{
+                if (dateTree==null) {
+                    dateTree=new AVLTree<>(new DatePair(p));
+                }else{
+                    dateTree=dateTree.insert(new DatePair(p));
+                }
+
+                if (priceTree==null) {
+                    priceTree=new AVLTree<>(new PricePair(p));
+                }else{
+                    priceTree=priceTree.insert(new PricePair(p));
+                }
+            });
+            priceTree.inOrderWithRange(new PricePair(550.0),new PricePair(600.0)).forEach(pair->{
+                        res+="\n\n"+pair.toString()+": ";
+                        PricePair.getProducts(pair).forEach(product->{
+                            if (product instanceof IPhone) {
+                                res+="\n"+((IPhone)product).toString();
+                            } else if (product instanceof IPad) {
+                                res+="\n"+((IPad)product).toString();
+                            } else if (product instanceof MacBook) {
+                                res+="\n"+((MacBook)product).toString();
+                            }
+                        });
+                    }
+            );
+
+            try {
+                DatePair min = new DatePair(new SimpleDateFormat("dd/MM/yyyy").parse("10/08/2022"));
+                DatePair max = new DatePair(new SimpleDateFormat("dd/MM/yyyy").parse("09/08/2022"));
+
+                dateTree.inOrderWithRange(min,max).forEach(pair->{
+                            res+="\n"+pair.toString()+": \n";
+                            DatePair.getProducts(pair).forEach(product->{
+                                if (product instanceof IPhone) {
+                                    res+="\n"+((IPhone)product).toString();
+                                } else if (product instanceof IPad) {
+                                    res+="\n"+((IPad)product).toString();
+                                } else if (product instanceof MacBook) {
+                                    res+="\n"+((MacBook)product).toString();
+                                }
+                            });
+                        }
+                );
+            } catch (ParseException e) {
+                e.printStackTrace();
+            }
+
+
+            dataTestView.setText(res);
+        });
+    }
 }
