@@ -21,13 +21,10 @@ import com.google.firebase.auth.AuthResult;
 
 public class LoginActivity extends AppCompatActivity {
 
-    EditText findUserEmail = findViewById(R.id.lg_email_input);
-    EditText findPassword = findViewById(R.id.lg_password_input);
-    TextView register = findViewById(R.id.forgot_password);
-    Button LoginButton = findViewById(R.id.loginButton);
-    ImageView findFacebook = findViewById(R.id.facebook);
-    ImageView findGoogle = findViewById(R.id.google);
-    ImageView findTwitter = findViewById(R.id.twitter);
+    EditText findUserEmail, findPassword;
+    TextView register;
+    Button LoginButton;
+    ImageView findFacebook, findGoogle, findTwitter;
 //    int Sign = 1 ;
 
 
@@ -36,13 +33,19 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        findUserEmail = findViewById(R.id.lg_email_input);
+        findPassword = findViewById(R.id.lg_password_input);
+        register = findViewById(R.id.forgot_password);
+        LoginButton = findViewById(R.id.loginButton);
+        findFacebook = findViewById(R.id.facebook);
+        findGoogle = findViewById(R.id.google);
+        findTwitter = findViewById(R.id.twitter);
 
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent();
-                intent.setClass(LoginActivity.this,RegisterActivity.class);
-//                startActivityForResult(intent,Sign);
+                Intent intent = new Intent(getApplicationContext(), RegisterActivity.class);
+                startActivity(intent);
             }
         });
 
@@ -92,15 +95,16 @@ public class LoginActivity extends AppCompatActivity {
                 }
 
                 userAuth.login(emailStr, passwordStr, user -> {
-//                   if (user == null) {
-//                       Toast.makeText(LoginActivity.this, "Email or Password is invalid", Toast.LENGTH_LONG).show();
-//                   }else{
+                   if (user == null) {
+                       Toast.makeText(LoginActivity.this, "Email or Password is invalid", Toast.LENGTH_LONG).show();
+                   }else{
                        String e = user.getEmail();
                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                       Toast.makeText(LoginActivity.this, "Login success", Toast.LENGTH_SHORT).show();
                        intent.putExtra("userEMAIL", e);
                        startActivity(intent);
                        // user.getIdToken(true);
-//                   }
+                   }
                 });
 
             }

@@ -12,12 +12,14 @@ import java.util.Map;
 public class User {
     private String id;
     private String email;
+    private Boolean profileStatus;
+    private String username;
+    private String description;
     private List<String> wishList;
     private List<String> orderList;
 
     public User() {
     }
-
     public User(String id, String email) {
         this.id = id;
         this.email = email;
@@ -30,6 +32,30 @@ public class User {
         this.email = email;
         this.wishList = wishList;
         this.orderList = orderList;
+    }
+
+    public Boolean getProfileStatus() {
+        return profileStatus;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setProfileStatus(Boolean profileStatus) {
+        this.profileStatus = profileStatus;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public String getId() {

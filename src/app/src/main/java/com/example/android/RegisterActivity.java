@@ -22,6 +22,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.FirebaseDatabase;
 
 import static android.content.ContentValues.TAG;
 
@@ -37,12 +38,14 @@ public class RegisterActivity extends AppCompatActivity {
         EditText username = findViewById(R.id.rg_username_input);
         EditText password = findViewById(R.id.rg_password_input);
         Button register = findViewById(R.id.registerButton);
+        User user = new User();
 
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String emailStr = email.getText().toString();
                 String passwordStr = password.getText().toString();
+                String usernameStr = username.getText().toString();
 
                 if (!checkEmail(emailStr)) {
                     Toast.makeText(RegisterActivity.this, "Email is invalid", Toast.LENGTH_LONG).show();
@@ -57,10 +60,10 @@ public class RegisterActivity extends AppCompatActivity {
                 UserAuth userAuth = UserAuth.getInstance();
 
                 userAuth.register(emailStr,passwordStr, (user) -> {
-//                    if (user == null) {
-//                        Toast.makeText(RegisterActivity.this, "Email or password is invalid", Toast.LENGTH_LONG).show();
-//                    }else{
-                        // user.getIdToken(true);
+                    if (user == null) {
+                        Toast.makeText(RegisterActivity.this, "Email or password is invalid", Toast.LENGTH_LONG).show();
+                    }else{
+                        user.getIdToken(true);
                         String id = user.getUid();
                         String e = user.getEmail();
                         DatabaseHelper dbHelper = DatabaseHelper.getInstance();
@@ -72,7 +75,7 @@ public class RegisterActivity extends AppCompatActivity {
 //                        setResult(RESULT_OK,intent);
 //                        finish();
 //                        startActivity(intent);
-//                    }
+                    }
                 });
             }
         });

@@ -17,7 +17,7 @@
         android:padding="16dp">
 
         <ImageView
-            android:layout_width="40dp"
+            android:layout_width="89dp"
             android:layout_height="40dp"
             android:padding="10dp" />
 
@@ -39,9 +39,11 @@
             android:layout_height="wrap_content"
             android:layout_weight="1" />
 
-        <RelativeLayout
-            android:layout_width="50dp"
-            android:layout_height="50dp"/>
+        <Switch
+            android:id="@+id/popSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" Public"/>
 
     </LinearLayout>
 
@@ -60,6 +62,12 @@
             android:paddingRight="20dp">
 
             <!--Top Profile Section -->
+            <View
+                android:id="@+id/divider3"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="?android:attr/listDivider" />
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

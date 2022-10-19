@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -24,14 +25,30 @@ public class ProfileActivity extends AppCompatActivity {
 
     EditText aboutMe, contact1, contact2, details1, details2;
     TextView aboutMeEdit, contactEdit, detailsEdit;
-    Boolean aboutMeState = false, contactState = false, detailsState = false;
+    Boolean aboutMeState = false, contactState = false, detailsState = false, pop = false;
     ImageView avatar;
+    Switch privateOrpublic;
     private static int RESULT_LOAD_IMAGE = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+        // Set up switch
+        privateOrpublic = findViewById(R.id.popSwitch);
+        privateOrpublic.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (pop){
+                    pop = false;
+                    privateOrpublic.setText(" Public");
+                }
+                else {
+                    pop = true;
+                    privateOrpublic.setText("Private");
+                }
+            }
+        });
         // Set up about me
         aboutMe = findViewById(R.id.about_me);
         aboutMe.setFocusable(false);
