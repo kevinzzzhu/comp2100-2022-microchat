@@ -37,9 +37,6 @@ public class MainActivity extends AppCompatActivity {
                     replaceFragment(new MyFragment());
                     break;
             }
-
-
-
             return true;
         });
     }

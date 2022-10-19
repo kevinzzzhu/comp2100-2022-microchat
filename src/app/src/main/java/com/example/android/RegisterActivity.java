@@ -66,12 +66,12 @@ public class RegisterActivity extends AppCompatActivity {
                         DatabaseHelper dbHelper = DatabaseHelper.getInstance();
                         dbHelper.AddUser(new User(id,e));
 
-                        Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
-
+                        Intent intent = new Intent();
                         intent.putExtra("EMAIL", emailStr);
                         intent.putExtra("PASSWORD", passwordStr);
-
-                        startActivity(intent);
+//                        setResult(RESULT_OK,intent);
+//                        finish();
+//                        startActivity(intent);
 //                    }
                 });
             }

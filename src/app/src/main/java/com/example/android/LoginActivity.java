@@ -2,6 +2,7 @@ package com.example.android;
 
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -20,28 +21,30 @@ import com.google.firebase.auth.AuthResult;
 
 public class LoginActivity extends AppCompatActivity {
 
+    EditText findUserEmail = findViewById(R.id.lg_email_input);
+    EditText findPassword = findViewById(R.id.lg_password_input);
+    TextView register = findViewById(R.id.forgot_password);
+    Button LoginButton = findViewById(R.id.loginButton);
+    ImageView findFacebook = findViewById(R.id.facebook);
+    ImageView findGoogle = findViewById(R.id.google);
+    ImageView findTwitter = findViewById(R.id.twitter);
+//    int Sign = 1 ;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
 
-        EditText findUserEmail = findViewById(R.id.lg_email_input);
-        EditText findPassword = findViewById(R.id.lg_password_input);
-        TextView register = findViewById(R.id.forgot_password);
-        Button LoginButton = findViewById(R.id.loginButton);
-        ImageView findFacebook = findViewById(R.id.facebook);
-        ImageView findGoogle = findViewById(R.id.google);
-        ImageView findTwitter = findViewById(R.id.twitter);
-
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), RegisterActivity.class);
-                startActivity(intent);
+                Intent intent = new Intent();
+                intent.setClass(LoginActivity.this,RegisterActivity.class);
+//                startActivityForResult(intent,Sign);
             }
         });
-
 
 
         findFacebook.setOnClickListener(new View.OnClickListener() {
@@ -70,14 +73,6 @@ public class LoginActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-
-
-        Intent intent = getIntent();
-        String EMAIL = intent.getStringExtra("EMAIL");
-        String PASSWORD = intent.getStringExtra("PASSWORD");
-        findUserEmail.setText(EMAIL);
-        findPassword.setText(PASSWORD);
-
 
         LoginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -111,6 +106,21 @@ public class LoginActivity extends AppCompatActivity {
             }
         });
     }
+
+//    @Override
+//    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+//        super.onActivityResult(requestCode, resultCode, data);
+//        if (requestCode == Sign) {
+//            if (requestCode == RESULT_OK) {
+//                String email = data.getStringExtra("EMAIL");
+//                String password = data.getStringExtra("PASSWORD");
+//                findUserEmail.setText(email);
+//                findPassword.setText(password);
+//            }
+//        }
+//    }
+
+
 
     public boolean checkEmail(String email) {
         return email != null && !email.isEmpty();
