@@ -6,6 +6,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.android.Adapters.Search_RecyclerViewAdapter;
@@ -19,6 +22,7 @@ public class SearchActivity extends AppCompatActivity {
             R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
 
     TextView search;
+    ImageView findFilter;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -28,6 +32,28 @@ public class SearchActivity extends AppCompatActivity {
         String search_content = intent.getStringExtra("SEARCH");
         search = findViewById(R.id.search_bar);
         search.setText(search_content);
+        search.setOnKeyListener(new View.OnKeyListener() {
+            public boolean onKey(View v, int keyCode, KeyEvent event) {
+                // If the event is a key-down event on the "enter" button
+                if ((event.getAction() == KeyEvent.ACTION_DOWN) &&
+                        (keyCode == KeyEvent.KEYCODE_ENTER)) {
+                    Intent intent = new Intent(getApplicationContext(), SearchActivity.class);
+                    // put extra details for the item
+                    intent.putExtra("SEARCH", search.getText().toString());
+                    startActivity(intent);
+                    return true;
+                }
+                return false;
+            }
+        });
+        findFilter = findViewById(R.id.home_filter);
+        findFilter.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), ChooseActivity.class);
+                startActivity(intent);
+            }
+        });
         // Part for recycler view
         RecyclerView recyclerView = findViewById(R.id.recycler_view);
         setUpSearcbModels();

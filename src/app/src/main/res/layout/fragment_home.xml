@@ -54,7 +54,7 @@
                     android:textColorHint="#9ea1b0" />
 
                 <ImageView
-                    android:id="@+id/filter_image"
+                    android:id="@+id/home_filter"
                     android:layout_width="0dp"
                     android:layout_height="23dp"
                     android:layout_gravity="center"
