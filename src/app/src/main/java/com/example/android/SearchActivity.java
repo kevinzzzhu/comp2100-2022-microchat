@@ -46,7 +46,7 @@ public class SearchActivity extends AppCompatActivity {
                 return false;
             }
         });
-        findFilter = findViewById(R.id.home_filter);
+        findFilter = findViewById(R.id.filter_image);
         findFilter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
