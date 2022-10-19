@@ -61,23 +61,7 @@ public class DataTestActivity extends AppCompatActivity {
         tags.add("color:White");
         tags.add("condition:Used");
 
-        PredicateGenerator pg = PredicateGenerator.getInstance();
-        Collection<StringPredicate> predicateMap = pg.getPredicate(tags,":");
-
-        Stream<Product> productStream = products.stream();
-
-        for (StringPredicate sp:predicateMap) {
-            productStream.filter(sp);
-        }
-
-        List<Product> filteredProducts = productStream.collect(Collectors.toList());
-
-        filteredProducts.forEach(p->{
-            res+="\n\n"+p.toString();
-        });
-
-        System.out.println(res);
-        dataTestView.setText(res);
+        filter(tags, products);
 
 //        UserAuth userAuth = UserAuth.getInstance();
 
@@ -142,7 +126,27 @@ public class DataTestActivity extends AppCompatActivity {
     }
 
 
+    private List<Product> filter(List<String> tags, List<Product> products){
+        PredicateGenerator pg = PredicateGenerator.getInstance();
+        Collection<StringPredicate> predicateCollection = pg.getPredicate(tags,":");
 
+        Stream<Product> productStream = products.stream();
+
+        for (StringPredicate sp:predicateCollection) {
+            productStream = productStream.filter(sp);
+        }
+
+        List<Product> filteredProducts = productStream.collect(Collectors.toList());
+
+        filteredProducts.forEach(p->{
+            res+="\n\n"+p.toString();
+        });
+
+        System.out.println(res);
+        dataTestView.setText(res);
+
+        return filteredProducts;
+    }
 
 
     private void initFireBase() {

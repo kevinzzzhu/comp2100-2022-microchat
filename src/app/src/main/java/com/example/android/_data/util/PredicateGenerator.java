@@ -24,7 +24,7 @@ public class PredicateGenerator {
     // regex: ":"
     public Collection<StringPredicate> getPredicate (List<String> tags, String regex) {
         Map<String, StringPredicate> predicateMap = new HashMap<>(0);
-        predicateMap.put("conditions",new ConditionPredicate());
+        predicateMap.put("condition",new ConditionPredicate());
         predicateMap.put("color",new ColorPredicate());
         tags.forEach(tag->{
             String[] pair = tag.split(regex);

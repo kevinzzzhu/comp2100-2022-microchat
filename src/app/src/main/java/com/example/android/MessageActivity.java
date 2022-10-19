@@ -52,8 +52,8 @@ public class MessageActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String m = message.getEditText().getText().toString();
                 String time = "1000";
-                db.child("messages").push().setValue(new Message()).addOnCanceledListener(new OnCompleteListener<>(
-                ));
+//                db.child("messages").push().setValue(new Message()).addOnCanceledListener(new OnCompleteListener<>(
+//                ));
             }
         });
     }

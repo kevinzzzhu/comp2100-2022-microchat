@@ -28,7 +28,7 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
 
     @Override
     public void onBindViewHolder(@NonNull Message_RecyclerViewAdapter.MyViewHolder holder, int position) {
-        holder.username.setText(list.get(position).getUserEmail);
+//        holder.username.setText(list.get(position).getUserEmail);
     }
 
     @Override
