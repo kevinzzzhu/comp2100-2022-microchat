@@ -51,7 +51,7 @@ public class MessageActivity extends AppCompatActivity {
 
         String uid = user.getUid();
         String email = user.getEmail();
-        String time = new SimpleDateFormat("DD-MM-YY HH:MMA").format(Calendar.getInstance().getTime());
+        String time = new SimpleDateFormat("DD-MM-YY HH:MM").format(Calendar.getInstance().getTime());
 
 
         db = FirebaseDatabase.getInstance().getReference();
