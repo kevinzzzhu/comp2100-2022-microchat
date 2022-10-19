@@ -14,6 +14,7 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 
+import com.example.android._data.dao.UserAuth;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -38,7 +39,6 @@ public class RegisterActivity extends AppCompatActivity {
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                FirebaseAuth mAuth = FirebaseAuth.getInstance();
                 String emailStr=email.getText().toString();
                 String passwordStr=password.getText().toString();
 
@@ -52,25 +52,17 @@ public class RegisterActivity extends AppCompatActivity {
                     return;
                 }
 
-                mAuth.createUserWithEmailAndPassword(emailStr, passwordStr)
-                        .addOnCompleteListener(new OnCompleteListener<AuthResult>() {
-                            @Override
-                            public void onComplete(@NonNull Task<AuthResult> task) {
-                                if (task.isSuccessful()) {
-                                    // Sign in success, update UI with the signed-in user's information
-                                    Log.d(TAG, "createUserWithEmail:success");
-                                    Toast.makeText(RegisterActivity.this, "Authentication successful.",
-                                            Toast.LENGTH_SHORT).show();
-                                    FirebaseUser user = mAuth.getCurrentUser();
-                                    Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
-                                    startActivity(intent);
-                                } else {
-                                    // If sign in fails, display a message to the user.
-                                    Log.w(TAG, "createUserWithEmail:failure", task.getException());
-                                    Toast.makeText(RegisterActivity.this, "Authentication failed.", Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                        });
+                UserAuth userAuth = UserAuth.getInstance();
+
+                userAuth.register(emailStr,passwordStr, (user) -> {
+                    if (user == null) {
+                        // TODO 注册失败
+                    }else{
+                        // TODO 注册成功
+                        // user.getIdToken(true);
+                        String e = user.getEmail();
+                    }
+                });
             }
         });
 

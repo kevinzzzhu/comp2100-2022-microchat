@@ -4,6 +4,7 @@ import com.example.android._data.model.IPad;
 import com.example.android._data.model.IPhone;
 import com.example.android._data.model.MacBook;
 import com.example.android._data.model.Product;
+import com.google.firebase.database.DataSnapshot;
 
 import java.util.Map;
 
@@ -23,7 +24,8 @@ public class ProductFactory {
         return null;
     }
 
-    public static Product createProduct(String type, Map<String, Object> map){
+    public static Product createProduct(String type, DataSnapshot snapshot){
+        Map<String, Object> map = (Map<String, Object>) snapshot;
         if (type == null || type.isEmpty()) {
             return null;
         } else if ("iphone".equalsIgnoreCase(type)) {
