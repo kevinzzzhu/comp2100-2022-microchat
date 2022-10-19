@@ -17,7 +17,6 @@ import com.google.firebase.database.ValueEventListener;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
@@ -27,6 +26,8 @@ public class DataTestActivity extends AppCompatActivity {
     private List<Product> products;
     private String res;
     private TextView dataTestView;
+    private DatabaseReference mDatabase;
+    private ProductFireBaseDAO fireBaseDAO;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,62 +36,76 @@ public class DataTestActivity extends AppCompatActivity {
 
         dataTestView = findViewById(R.id.dataTextView);
 
-        String fileName = "comp2100data.csv";
+        mDatabase = FirebaseDatabase.getInstance().getReference();
+        fireBaseDAO = new ProductFireBaseDAO(mDatabase);
 
+        readFromFile();
+        deleteAllProductsFireBase();
+//        saveAllProductsFireBase();
+        addAllProductsFireBase();
+        bindAllProductsFireBase();
+    }
+
+    public void readFromFile() {
         try {
+            String fileName = "comp2100data.csv";
             InputStreamReader inputStream = new InputStreamReader(getAssets().open(fileName), StandardCharsets.UTF_8);
             ProductCSVFileDAO fileDAO = new ProductCSVFileDAO(inputStream);
             products = fileDAO.findAllProducts();
-
             res = "read " + products.size() + " products from "+fileName;
-
-            DatabaseReference mDatabase = FirebaseDatabase.getInstance().getReference();
-            ProductFireBaseDAO fireBaseDAO = new ProductFireBaseDAO(mDatabase);
-
-            fireBaseDAO.deleteAllProducts();
-            res+="\n\ndeleted all products from firebase completed.";
-
             dataTestView.setText(res);
-
-            for (Product p:products) {
-                fireBaseDAO.addProduct(p);
-            }
-
-//            fireBaseDAO.saveProducts(products);
-//            res+="\n\nsave all products to firebase completed.";
-
-            // bind product data
-            ValueEventListener productsListener = new ValueEventListener() {
-                @Override
-                public void onDataChange(DataSnapshot dataSnapshot) {
-                    Map<String, Object> map = (Map<String, Object>)(dataSnapshot.getValue());
-                    res="product updated.";
-                    for (Map.Entry<String,Object> entry:map.entrySet()) {
-                        String type = entry.getKey();
-                        System.out.println(entry.getValue());
-                        Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
-                        for (Map.Entry<String,Object> e:m.entrySet()) {
-                            Product p = ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue()));
-                            res+=("\n\n"+p.toString()); // for test
-                        }
-                    }
-
-//                    dataTestView.setText(res); // for test
-                }
-
-                @Override
-                public void onCancelled(DatabaseError databaseError) {}
-            };
-
-            fireBaseDAO.addValueEventListener(productsListener);
-
-//            products = fireBaseDAO.findAllProducts();
-//            for (Product p:products) {
-//                res+=(p.toString()+"\n\n");
-//            }
-
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
+
+    public void deleteAllProductsFireBase() {
+        fireBaseDAO.deleteAllProducts();
+        res+="\n\ndeleted all products from firebase completed.";
+    }
+
+    public void saveAllProductsFireBase() {
+        fireBaseDAO.saveProducts(products);
+        res+="\n\nsave all products from firebase completed.";
+    }
+
+    public void findAllProductsFireBase() {
+        products = fireBaseDAO.findAllProducts();
+        res+="\n\nfind all products from firebase completed.";
+    }
+
+    public void addAllProductsFireBase() {
+        for (Product p:products) {
+            fireBaseDAO.addProduct(p);
+        }
+        res+="\n\nadd all products from firebase completed.";
+    }
+
+    public void bindAllProductsFireBase() {
+        // bind product data
+        ValueEventListener productsListener = new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                Map<String, Object> map = (Map<String, Object>)(dataSnapshot.getValue());
+                res="product updated.";
+                for (Map.Entry<String,Object> entry:map.entrySet()) {
+                    String type = entry.getKey();
+                    System.out.println(entry.getValue());
+                    Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
+                    for (Map.Entry<String,Object> e:m.entrySet()) {
+                        Product p = ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue()));
+                        res+=("\n\n"+p.toString()); // for test
+                    }
+                }
+
+                dataTestView.setText(res); // for test
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {}
+        };
+
+        fireBaseDAO.addValueEventListener(productsListener);
+    }
+
 }
