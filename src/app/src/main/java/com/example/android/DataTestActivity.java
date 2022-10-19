@@ -125,6 +125,11 @@ public class DataTestActivity extends AppCompatActivity {
 //        dataTestView.setText(res); // for test
     }
 
+    private List<Product> filterByType(String type, List<Product> products){
+        return products.stream()
+                .filter(p->p.getType().equalsIgnoreCase(type))
+                .collect(Collectors.toList());
+    }
 
     private List<Product> filter(List<String> tags, List<Product> products){
         PredicateGenerator pg = PredicateGenerator.getInstance();
