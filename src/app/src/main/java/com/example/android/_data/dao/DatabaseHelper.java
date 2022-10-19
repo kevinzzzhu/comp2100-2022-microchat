@@ -195,48 +195,4 @@ public class DatabaseHelper {
         childUpdates.put(path, null);
         return db.updateChildren(childUpdates);
     }
-
-
-//    private static DatabaseReference mDatabase = FirebaseDatabase.getInstance().getReference();
-//    private static List<Product> products = new ArrayList<>(0);
-
-//    public ProductFireBaseDAO(DatabaseReference mDatabase) {
-//        this.mDatabase=mDatabase;
-//    }
-
-//    public void addValueEventListener(ValueEventListener productsListener) {
-//        mDatabase.child("products").addValueEventListener(productsListener);
-//    }
-//
-//    public void saveProducts(List<Product> products) {
-//        for (Product p:products) {
-//            Map<String, Object> childUpdates = new HashMap<>();
-//            childUpdates.put("/products/" + p.getType() + "/" + p.getId(), p.toMap());
-//            mDatabase.updateChildren(childUpdates);
-//        }
-//    }
-//
-//    public void addProduct(Product p) {
-//        String key = mDatabase.child("products").push().getKey();
-//        p.setId(key);
-//        Map<String, Object> childUpdates = new HashMap<>();
-//        childUpdates.put("/products/" + p.getType() + "/" + p.getId(), p.toMap());
-//        mDatabase.updateChildren(childUpdates);
-//    }
-//
-//    public List<Product> findAllProducts(RunListener listener) {
-//        mDatabase.child("products").get().addOnCompleteListener(new OnCompleteListener<DataSnapshot>() {
-//            @Override
-//            public void onComplete(@NonNull Task<DataSnapshot> task) {
-//                listener.run(task);
-//            }
-//        });
-//        return products;
-//    }
-//
-//    public void deleteAllProducts() {
-//        Map<String, Object> childUpdates = new HashMap<>();
-//        childUpdates.put("/products", null);
-//        mDatabase.updateChildren(childUpdates);
-//    }
 }
