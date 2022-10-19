@@ -6,28 +6,14 @@ import android.os.Bundle;
 import android.widget.TextView;
 
 import com.example.android._data.dao.ProductCSVFileDAO;
-import com.example.android._data.dao.ProductFactory;
 import com.example.android._data.dao.DatabaseHelper;
-import com.example.android._data.dao.RunListener;
-import com.example.android._data.model.IPhone;
-import com.example.android._data.model.Order;
+import com.example.android._data.dao.UserAuth;
 import com.example.android._data.model.Product;
-import com.example.android._data.model.User;
-import com.example.android._data.structure.AVLTree;
-import com.example.android._data.structure.DatePair;
-import com.example.android._data.structure.Pair;
-import com.example.android._data.structure.PricePair;
-import com.google.android.gms.tasks.Task;
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.ValueEventListener;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class DataTestActivity extends AppCompatActivity {
     private List<Product> products;
@@ -51,28 +37,56 @@ public class DataTestActivity extends AppCompatActivity {
 //        databaseHelper.DeleteProducts();
 //        databaseHelper.DeleteOrders();
 
-        User newUser = new User("newUser@gmail.com");
-        Order newOrder = new Order(newUser.getId());
-        Product iphone = ProductFactory.createProduct("iphone",",iPhone X,Used,Black,15/08/22,Battery Health 99%,700,512,,,",",");
-        Product ipad = ProductFactory.createProduct("ipad",",2022 iPad Pro,Used,Black,19/08/22,Battery Health 99%,550,,WiFi+Cellular,128,",",");
-        Product macbook = ProductFactory.createProduct("macbook",",2019 MacBook Pro,New: Never Used,Black,15/08/22,Battery Health 100%,1450,,,512,8",",");
+        UserAuth userAuth = UserAuth.getInstance();
 
-        newUser.addWishProduct(iphone);
-        newOrder.addProduct(ipad);
-        newOrder.addProduct(macbook);
-        newUser.addOrder(newOrder);
+//        userAuth.login("newUser@gmail.com","123456",user->{
+//            User newUser = new User(user.getUid(),user.getEmail());
+//
+//            Order newOrder = new Order(newUser.getId());
+//            Product iphone = ProductFactory.createProduct("iphone",",iPhone X,Used,Black,15/08/22,Battery Health 99%,700,512,,,",",");
+//            Product ipad = ProductFactory.createProduct("ipad",",2022 iPad Pro,Used,Black,19/08/22,Battery Health 99%,550,,WiFi+Cellular,128,",",");
+//            Product macbook = ProductFactory.createProduct("macbook",",2019 MacBook Pro,New: Never Used,Black,15/08/22,Battery Health 100%,1450,,,512,8",",");
+//
+//            databaseHelper.AddProduct(iphone).addOnCompleteListener(t1->{
+//                databaseHelper.AddProduct(ipad).addOnCompleteListener(t2->{
+//                    databaseHelper.AddProduct(macbook).addOnCompleteListener(t3->{
+//                        newOrder.addProduct(ipad);
+//                        newOrder.addProduct(macbook);
+//                        databaseHelper.AddOrder(newOrder).addOnCompleteListener(t4->{
+//                            newUser.addWishProduct(iphone);
+//                            newUser.addOrder(newOrder);
+//                            databaseHelper.AddUser(newUser).addOnCompleteListener(t6->{
+//                                dataTestView.setText("Finished");
+//                            });
+//                        });
+//                    });
+//                });
+//            });
+//        });
 
-        System.out.println(newUser);
-        System.out.println(newOrder);
-        System.out.println(iphone);
-        System.out.println(ipad);
-        System.out.println(macbook);
-
-        databaseHelper.AddUser(newUser);
-//        databaseHelper.AddOrder(newOrder);
-//        databaseHelper.AddProduct(iphone);
-//        databaseHelper.AddProduct(ipad);
-//        databaseHelper.AddProduct(macbook);
+        userAuth.login("newUser@gmail.com","123456",user->{
+            databaseHelper.getUser(user.getUid(),userData->{
+                res+="\n\n"+userData.toString();
+                databaseHelper.getOrders(userData.getId(),orders->{
+                    orders.forEach(o1->{
+                        res+="\n\n"+o1.toString();
+                        databaseHelper.getOrder(userData.getId(),o1.getId(),o2->{
+                            res+="\n\n"+o2.toString();
+                            dataTestView.setText(res);
+                        });
+                    });
+                });
+                databaseHelper.getProducts(products -> {
+                    products.forEach(p1->{
+                        res+="\n\n"+p1.toString();
+                        databaseHelper.getProduct(p1.getId(),p2->{
+                            res+="\n\n"+p2.toString();
+                            dataTestView.setText(res);
+                        });
+                    });
+                });
+            });
+        });
 
 
 //        readFromFile();

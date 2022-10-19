@@ -15,6 +15,9 @@ public class Order {
     private String state;
     private List<String> orderedProducts;
 
+    public Order() {
+    }
+
     public Order(String userId) {
         this.id = "";
         this.userId = userId;
@@ -73,5 +76,15 @@ public class Order {
         result.put("state", state);
         result.put("orderedProducts", orderedProducts);
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "Order{" +
+                "id='" + id + '\'' +
+                ", userId='" + userId + '\'' +
+                ", state='" + state + '\'' +
+                ", orderedProducts=" + orderedProducts +
+                '}';
     }
 }

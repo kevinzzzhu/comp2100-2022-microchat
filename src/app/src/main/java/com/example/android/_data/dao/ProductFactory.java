@@ -25,7 +25,7 @@ public class ProductFactory {
     }
 
     public static Product createProduct(String type, DataSnapshot snapshot){
-        Map<String, Object> map = (Map<String, Object>) snapshot;
+        Map<String, Object> map = (Map<String, Object>) snapshot.getValue();
         if (type == null || type.isEmpty()) {
             return null;
         } else if ("iphone".equalsIgnoreCase(type)) {

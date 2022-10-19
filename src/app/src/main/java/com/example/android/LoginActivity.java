@@ -97,6 +97,8 @@ public class LoginActivity extends AppCompatActivity {
                        // TODO 登录失败
                    }else{
                        // TODO 登录成功
+                       // user.getIdToken(true);
+                       String e = user.getEmail();
                    }
                 });
 

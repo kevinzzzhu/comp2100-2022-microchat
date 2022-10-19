@@ -14,7 +14,9 @@ import android.widget.ImageView;
 import android.widget.Toast;
 
 
+import com.example.android._data.dao.DatabaseHelper;
 import com.example.android._data.dao.UserAuth;
+import com.example.android._data.model.User;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
@@ -60,7 +62,10 @@ public class RegisterActivity extends AppCompatActivity {
                     }else{
                         // TODO 注册成功
                         // user.getIdToken(true);
+                        String id = user.getUid();
                         String e = user.getEmail();
+                        DatabaseHelper dbHelper = DatabaseHelper.getInstance();
+                        dbHelper.AddUser(new User(id,e));
                     }
                 });
             }

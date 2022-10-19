@@ -18,8 +18,8 @@ public class User {
     public User() {
     }
 
-    public User(String email) {
-        this.id = "";
+    public User(String id, String email) {
+        this.id = id;
         this.email = email;
         this.wishList = new ArrayList<>(0);
         this.orderList = new ArrayList<>(0);
@@ -81,5 +81,15 @@ public class User {
         result.put("wishList", wishList);
         result.put("orderList", orderList);
         return result;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "id='" + id + '\'' +
+                ", email='" + email + '\'' +
+                ", wishList=" + wishList +
+                ", orderList=" + orderList +
+                '}';
     }
 }

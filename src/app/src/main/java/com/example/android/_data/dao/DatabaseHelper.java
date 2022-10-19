@@ -39,9 +39,7 @@ public class DatabaseHelper {
 
     // Add methods
     public Task<Void> AddUser(User user) {
-        String key = db.child(COLLECTION_USERS_PATH).push().getKey();
-        user.setId(key);
-        return db.child(COLLECTION_USERS_PATH).child(user.getEmail()).setValue(user);
+        return db.child(COLLECTION_USERS_PATH).child(user.getId()).setValue(user);
     }
 
     public Task<Void> AddProduct(Product product) {
@@ -55,7 +53,6 @@ public class DatabaseHelper {
 
     public Task<Void> AddOrder(Order order) {
         String userId = order.getUserId();
-        System.out.println(userId);
         String key = db.child(COLLECTION_ORDERS_PATH).child(userId).push().getKey();
         order.setId(key);
         Map<String, Object> childUpdates = new HashMap<>();
@@ -65,9 +62,9 @@ public class DatabaseHelper {
     }
 
     // Get methods
-    // get user by email
-    public void getUser(String email, final Consumer<User> consumer) {
-        db.child(COLLECTION_USERS_PATH).child(email).get().addOnCompleteListener(task->{
+    // get user by id
+    public void getUser(String id, final Consumer<User> consumer) {
+        db.child(COLLECTION_USERS_PATH).child(id).get().addOnCompleteListener(task->{
             if (!task.isSuccessful()) {
                 Log.e(TAG, "Error getting user", task.getException());
             } else {
@@ -93,8 +90,8 @@ public class DatabaseHelper {
     }
 
     // get product by key
-    public void getProduct(String key, final Consumer<Product> consumer) {
-        db.child(COLLECTION_PRODUCTS_PATH).child(key).get().addOnCompleteListener(task->{
+    public void getProduct(String productId, final Consumer<Product> consumer) {
+        db.child(COLLECTION_PRODUCTS_PATH).child(productId).get().addOnCompleteListener(task->{
             if (!task.isSuccessful()) {
                 Log.e(TAG, "Error getting product", task.getException());
             } else {
@@ -114,7 +111,8 @@ public class DatabaseHelper {
             } else {
                 ArrayList<Product> products = new ArrayList<>();
                 for (DataSnapshot snapshot:Objects.requireNonNull(task.getResult()).getChildren()) {
-                    products.add(snapshot.getValue(Product.class));
+                    String type = snapshot.child("type").getValue().toString();
+                    products.add(ProductFactory.createProduct(type,snapshot));
                 }
                 consumer.accept(products);
             }
@@ -122,8 +120,8 @@ public class DatabaseHelper {
     }
 
     // get order by user id and key
-    public void getOrder(String userId, String key, final Consumer<Order> consumer) {
-        db.child(COLLECTION_ORDERS_PATH).child(userId).child(key).get().addOnCompleteListener(task->{
+    public void getOrder(String userId, String orderId, final Consumer<Order> consumer) {
+        db.child(COLLECTION_ORDERS_PATH).child(userId).child(orderId).get().addOnCompleteListener(task->{
             if (!task.isSuccessful()) {
                 Log.e(TAG, "Error getting order", task.getException());
             } else {
