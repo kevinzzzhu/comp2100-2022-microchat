@@ -8,10 +8,9 @@ import com.example.android._data.model.Product;
 import java.util.Map;
 
 public class ProductFactory {
-    private final static String DELI = "\t";
 
-    public static Product createProduct(String type, String productInfo){
-        String[] pl = productInfo.split(DELI);
+    public static Product createProduct(String type, String productInfo, String deli){
+        String[] pl = productInfo.split(deli);
         if (type == null || type.isEmpty()) {
             return null;
         } else if ("iphone".equalsIgnoreCase(type)) {

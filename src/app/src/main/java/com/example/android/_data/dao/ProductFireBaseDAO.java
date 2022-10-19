@@ -63,7 +63,7 @@ public class ProductFireBaseDAO implements ProductDAOInterface {
                         System.out.println(entry.getValue());
                         Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
                         for (Map.Entry<String,Object> e:m.entrySet()) {
-                            products.add(ProductFactory.createProduct(type,(Map<String, Object>)e.getValue()));
+                            products.add(ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue())));
                         }
                     }
                 }

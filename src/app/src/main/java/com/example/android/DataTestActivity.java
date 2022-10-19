@@ -35,12 +35,14 @@ public class DataTestActivity extends AppCompatActivity {
 
         dataTestView = findViewById(R.id.dataTextView);
 
+        String fileName = "comp2100data.csv";
+
         try {
-            InputStreamReader inputStream = new InputStreamReader(getAssets().open("_data.csv"), StandardCharsets.UTF_8);
+            InputStreamReader inputStream = new InputStreamReader(getAssets().open(fileName), StandardCharsets.UTF_8);
             ProductCSVFileDAO fileDAO = new ProductCSVFileDAO(inputStream);
             products = fileDAO.findAllProducts();
 
-            res = "read " + products.size() + " products from _data.csv";
+            res = "read " + products.size() + " products from "+fileName;
 
             DatabaseReference mDatabase = FirebaseDatabase.getInstance().getReference();
             ProductFireBaseDAO fireBaseDAO = new ProductFireBaseDAO(mDatabase);
@@ -68,12 +70,12 @@ public class DataTestActivity extends AppCompatActivity {
                         System.out.println(entry.getValue());
                         Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
                         for (Map.Entry<String,Object> e:m.entrySet()) {
-                            Product p = ProductFactory.createProduct(type,(Map<String, Object>)e.getValue());
+                            Product p = ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue()));
                             res+=("\n\n"+p.toString()); // for test
                         }
                     }
 
-                    dataTestView.setText(res); // for test
+//                    dataTestView.setText(res); // for test
                 }
 
                 @Override

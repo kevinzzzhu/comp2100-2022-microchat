@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductCSVFileDAO implements ProductDAOInterface{
+    private final static String DELI = "\t|,";
     private InputStreamReader inputStream;
 
     public ProductCSVFileDAO(InputStreamReader inputStream){
@@ -28,9 +29,9 @@ public class ProductCSVFileDAO implements ProductDAOInterface{
             String line;
             reader.readLine();
             while ((line = reader.readLine()) != null) {
-                String[] list = line.split("\t",2);
+                String[] list = line.split(DELI,2);
 
-                products.add(ProductFactory.createProduct(list[0], list[1]));
+                products.add(ProductFactory.createProduct(list[0], list[1], DELI));
             }
         } catch (IOException e) {
             e.printStackTrace();
