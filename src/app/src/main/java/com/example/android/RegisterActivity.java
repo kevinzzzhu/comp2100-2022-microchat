@@ -41,8 +41,8 @@ public class RegisterActivity extends AppCompatActivity {
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String emailStr=email.getText().toString();
-                String passwordStr=password.getText().toString();
+                String emailStr = email.getText().toString();
+                String passwordStr = password.getText().toString();
 
                 if (!checkEmail(emailStr)) {
                     Toast.makeText(RegisterActivity.this, "Email is invalid", Toast.LENGTH_LONG).show();
@@ -57,16 +57,22 @@ public class RegisterActivity extends AppCompatActivity {
                 UserAuth userAuth = UserAuth.getInstance();
 
                 userAuth.register(emailStr,passwordStr, (user) -> {
-                    if (user == null) {
-                        // TODO 注册失败
-                    }else{
-                        // TODO 注册成功
+//                    if (user == null) {
+//                        Toast.makeText(RegisterActivity.this, "Email or password is invalid", Toast.LENGTH_LONG).show();
+//                    }else{
                         // user.getIdToken(true);
                         String id = user.getUid();
                         String e = user.getEmail();
                         DatabaseHelper dbHelper = DatabaseHelper.getInstance();
                         dbHelper.AddUser(new User(id,e));
-                    }
+
+                        Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
+
+                        intent.putExtra("EMAIL", emailStr);
+                        intent.putExtra("PASSWORD", passwordStr);
+
+                        startActivity(intent);
+//                    }
                 });
             }
         });
@@ -104,10 +110,10 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     public boolean checkEmail(String email) {
-        return email!=null&&!email.isEmpty();
+        return email != null && !email.isEmpty();
     }
 
     public boolean checkPassword(String password) {
-        return password!=null&&!password.isEmpty();
+        return password != null && !password.isEmpty();
     }
 }

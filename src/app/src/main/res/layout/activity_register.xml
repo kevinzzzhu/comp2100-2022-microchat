@@ -14,7 +14,6 @@
         android:fontFamily="@font/bariol_bold"
         android:textColor="@android:color/black"
         android:textSize="30sp"
-
         app:layout_constraintBottom_toTopOf="@id/username_lable"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
@@ -97,6 +96,7 @@
         android:background="@drawable/gray_rounded_shape"
         android:padding="12dp"
         android:textSize="16sp"
+        android:inputType="textPassword"
         app:layout_constraintBottom_toTopOf="@+id/registerButton"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
