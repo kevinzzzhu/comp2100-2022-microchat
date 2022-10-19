@@ -142,8 +142,8 @@ public class DataTestActivity extends AppCompatActivity {
             res+="\n\n"+p.toString();
         });
 
-        System.out.println(res);
-        dataTestView.setText(res);
+//        System.out.println(res);
+//        dataTestView.setText(res);
 
         return filteredProducts;
     }
