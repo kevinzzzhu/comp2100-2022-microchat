@@ -42,6 +42,11 @@ public class DatePair extends Pair {
         }
     }
 
+    public DatePair(Date date) {
+        super();
+        this.date = date;
+    }
+
     @Override
     public int compareTo(Pair o) {
         DatePair dp = (DatePair) o;
