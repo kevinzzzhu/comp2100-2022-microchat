@@ -148,4 +148,39 @@ public abstract class Tree<T extends Comparable<T>> {
 
 		return list;
 	}
+
+    public List<T> inOrderWithRange(T l, T r) {
+        return this.dfsWithRange(this,l,r);
+    }
+
+    private List<T> dfsWithRange(Tree<T> tree, T l, T r) {
+        List<T> list = new LinkedList<>();
+
+        // Recurse through left subtree.
+        if (tree.leftNode != null) {
+            if (tree.leftNode.value != null) {
+                if (l.compareTo(tree.value)<0) {
+                    list.addAll(dfsWithRange(tree.leftNode,l,r));
+                }
+            }
+        }
+
+        // Add current node's value
+        if (tree.value != null) {
+            if (l.compareTo(tree.value)<=0&&r.compareTo(tree.value)>=0) {
+                list.add(tree.value);
+            }
+        }
+
+        // Recurse through left subtree.
+        if (tree.rightNode != null) {
+            if (tree.rightNode.value != null) {
+                if (r.compareTo(tree.value)>0) {
+                    list.addAll(dfsWithRange(tree.rightNode,l,r));
+                }
+            }
+        }
+
+        return list;
+    }
 }
