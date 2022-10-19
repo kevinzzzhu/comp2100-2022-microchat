@@ -8,11 +8,13 @@ import android.widget.TextView;
 import com.example.android._data.dao.ProductCSVFileDAO;
 import com.example.android._data.dao.ProductFactory;
 import com.example.android._data.dao.ProductFireBaseDAO;
+import com.example.android._data.dao.RunListener;
 import com.example.android._data.model.Product;
+import com.example.android._data.structure.AVLTree;
+import com.example.android._data.structure.Pair;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.io.IOException;
@@ -24,10 +26,10 @@ import java.util.Map;
 
 public class DataTestActivity extends AppCompatActivity {
     private List<Product> products;
-    private String res;
+    private String res = "";
     private TextView dataTestView;
-    private DatabaseReference mDatabase;
     private ProductFireBaseDAO fireBaseDAO;
+    private AVLTree<Pair> dateT;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,15 +38,19 @@ public class DataTestActivity extends AppCompatActivity {
 
         dataTestView = findViewById(R.id.dataTextView);
 
-        mDatabase = FirebaseDatabase.getInstance().getReference();
-        fireBaseDAO = new ProductFireBaseDAO(mDatabase);
+        fireBaseDAO = new ProductFireBaseDAO();
 
-        readFromFile();
-        deleteAllProductsFireBase();
+//        readFromFile();
+//        deleteAllProductsFireBase();
 //        saveAllProductsFireBase();
-        addAllProductsFireBase();
-        bindAllProductsFireBase();
+//        addAllProductsFireBase();
+//        bindAllProductsFireBase();
+        findAllProductsFireBase();
+
+//        dataTestView.setText(res); // for test
     }
+
+
 
     public void readFromFile() {
         try {
@@ -70,8 +76,30 @@ public class DataTestActivity extends AppCompatActivity {
     }
 
     public void findAllProductsFireBase() {
-        products = fireBaseDAO.findAllProducts();
-        res+="\n\nfind all products from firebase completed.";
+        RunListener listener = new RunListener() {
+            @Override
+            public void run(Task<DataSnapshot> task) {
+                if (!task.isSuccessful()) {
+                } else {
+                    Map<String, Object> map = (Map<String, Object>)(task.getResult().getValue());
+
+                    for (Map.Entry<String,Object> entry:map.entrySet()) {
+                        String type = entry.getKey();
+                        Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
+                        for (Map.Entry<String,Object> e:m.entrySet()) {
+                            products.add(ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue())));
+                        }
+                    }
+                }
+                res+="\n\nfind all products from firebase completed. "+products.size();
+                dataTestView.setText(res);
+            }
+        };
+
+        products = fireBaseDAO.findAllProducts(listener);
+        res+="\n\nfind all products from firebase completed. "+products.size();
+        dataTestView.setText(res);
+
     }
 
     public void addAllProductsFireBase() {
@@ -97,8 +125,6 @@ public class DataTestActivity extends AppCompatActivity {
                         res+=("\n\n"+p.toString()); // for test
                     }
                 }
-
-                dataTestView.setText(res); // for test
             }
 
             @Override
