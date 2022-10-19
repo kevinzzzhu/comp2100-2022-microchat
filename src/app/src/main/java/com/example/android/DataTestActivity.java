@@ -11,7 +11,9 @@ import com.example.android._data.dao.ProductFireBaseDAO;
 import com.example.android._data.dao.RunListener;
 import com.example.android._data.model.Product;
 import com.example.android._data.structure.AVLTree;
+import com.example.android._data.structure.DatePair;
 import com.example.android._data.structure.Pair;
+import com.example.android._data.structure.PricePair;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -29,7 +31,8 @@ public class DataTestActivity extends AppCompatActivity {
     private String res = "";
     private TextView dataTestView;
     private ProductFireBaseDAO fireBaseDAO;
-    private AVLTree<Pair> dateT;
+    private AVLTree<Pair> dateTree = null;
+    private AVLTree<Pair> priceTree = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,11 +90,47 @@ public class DataTestActivity extends AppCompatActivity {
                         String type = entry.getKey();
                         Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
                         for (Map.Entry<String,Object> e:m.entrySet()) {
-                            products.add(ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue())));
+                            Product p = ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue()));
+                            products.add(p);
+                            if (dateTree == null) {
+                                dateTree = new AVLTree<>(new DatePair(p));
+                            }else{
+                                dateTree = dateTree.insert(new DatePair(p));
+                            }
+
+                            if (priceTree == null) {
+                                priceTree = new AVLTree<>(new PricePair(p));
+                            }else{
+                                priceTree = priceTree.insert(new PricePair(p));
+                            }
+
                         }
                     }
                 }
+
                 res+="\n\nfind all products from firebase completed. "+products.size();
+//                dateTree.inOrder().forEach(p->{
+//                    res+="\n"+p+": \n";
+//                    DatePair.getProducts(p).forEach(product -> res+=product.getId()+"  ");
+//                });
+//
+//                priceTree.inOrder().forEach(p->{
+//                    res+="\n"+p+": \n";
+//                    PricePair.getProducts(p).forEach(product -> res+=product.getId()+"  ");
+//                });
+
+                dateTree.inOrderWithRange(new DatePair("15/08/22"),new DatePair("19/08/22")).forEach(p->{
+                    res+="\n"+p+": \n";
+                    DatePair.getProducts(p).forEach(product -> res+=product.getId()+"  ");
+                });
+
+                priceTree.inOrderWithRange(new PricePair(750.0),new PricePair(759.0)).forEach(p->{
+                    res+="\n"+p+": \n";
+                    PricePair.getProducts(p).forEach(product -> res+=product.getId()+"  ");
+                });
+
+//                res+="\n\n"+dateTree.display();
+                System.out.println(res);
                 dataTestView.setText(res);
             }
         };
