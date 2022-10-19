@@ -11,6 +11,7 @@ import com.example.android._data.dao.ProductFireBaseDAO;
 import com.example.android._data.dao.RunListener;
 import com.example.android._data.model.Product;
 import com.example.android._data.structure.AVLTree;
+import com.example.android._data.structure.DatePair;
 import com.example.android._data.structure.Pair;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
@@ -29,7 +30,7 @@ public class DataTestActivity extends AppCompatActivity {
     private String res = "";
     private TextView dataTestView;
     private ProductFireBaseDAO fireBaseDAO;
-    private AVLTree<Pair> dateT;
+    private AVLTree<Pair> dateTree = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,11 +88,18 @@ public class DataTestActivity extends AppCompatActivity {
                         String type = entry.getKey();
                         Map<String, Object> m = (HashMap<String, Object>)(entry.getValue());
                         for (Map.Entry<String,Object> e:m.entrySet()) {
-                            products.add(ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue())));
+                            Product p = ProductFactory.createProduct(type,(Map<String, Object>)(e.getValue()));
+                            products.add(p);
+                            if (dateTree == null) {
+                                dateTree = new AVLTree<>(new DatePair(p));
+                            }
+                            dateTree = dateTree.insert(new DatePair(p));
                         }
                     }
                 }
+
                 res+="\n\nfind all products from firebase completed. "+products.size();
+                res+="\n\n"+dateTree.display();
                 dataTestView.setText(res);
             }
         };

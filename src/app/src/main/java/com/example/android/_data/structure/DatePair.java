@@ -8,17 +8,26 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class DatePair extends Pair {
-    private static SimpleDateFormat format = new SimpleDateFormat("yyyy/MM/dd");
+    private static SimpleDateFormat format = new SimpleDateFormat("dd/MM/yy");
     private Date date;
 
-    public DatePair(Product product) throws ParseException {
+    public DatePair(Product product) {
         super(product);
-        this.date = format.parse(((AppleProduct)product).getPublishDate());
+        try {
+            this.date = format.parse(((AppleProduct)product).getPublishDate());
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
     public int compareTo(Pair o) {
         DatePair dp = (DatePair) o;
         return this.date.compareTo(dp.date);
+    }
+
+    @Override
+    public String toString() {
+        return format.format(date);
     }
 }
