@@ -12,6 +12,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.android.Adapters.Home_RecyclerViewAdapter;
@@ -31,7 +32,7 @@ public class HomeFragment extends Fragment {
 
     TextView search;
 
-    ImageButton findFilter;
+    ImageView findFilter;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -46,7 +47,7 @@ public class HomeFragment extends Fragment {
         // Search functionality
 
 
-        findFilter = view.findViewById(R.id.filter_image);
+        findFilter = view.findViewById(R.id.home_filter);
         findFilter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
