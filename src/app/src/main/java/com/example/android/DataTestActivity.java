@@ -5,20 +5,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.widget.TextView;
 
-import com.example.android._data.dao.Listener;
 import com.example.android._data.dao.ProductCSVFileDAO;
 import com.example.android._data.dao.ProductFactory;
 import com.example.android._data.dao.ProductFireBaseDAO;
 import com.example.android._data.dao.RunListener;
 import com.example.android._data.model.Product;
 import com.example.android._data.structure.AVLTree;
-import com.example.android._data.structure.DatePair;
 import com.example.android._data.structure.Pair;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.io.IOException;
