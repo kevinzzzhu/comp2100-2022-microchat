@@ -15,7 +15,7 @@
         android:theme="@style/Theme.Android"
         tools:targetApi="31">
         <activity
-            android:name=".MessageActivity"
+            android:name=".MainActivity"
             android:exported="false" />
         <activity
             android:name=".ChooseActivity"
@@ -63,7 +63,7 @@
             android:name=".LoginActivity"
             android:exported="true" />
         <activity
-            android:name=".MainActivity"
+            android:name=".MessageActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

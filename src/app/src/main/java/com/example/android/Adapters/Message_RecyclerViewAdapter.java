@@ -1,7 +1,6 @@
 package com.example.android.Adapters;
 
 import android.content.Context;
-import android.os.Message;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +9,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.android.Models.MessageModel;
 import com.example.android.R;
 
 import java.util.ArrayList;
@@ -17,8 +17,18 @@ import java.util.ArrayList;
 public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_RecyclerViewAdapter.MyViewHolder> {
 
     private Context context;
-    private ArrayList<Message> list;
 
+    public Message_RecyclerViewAdapter(Context context, ArrayList<MessageModel> list) {
+        this.context = context;
+        this.list = list;
+    }
+
+    private ArrayList<MessageModel> list;
+
+    public void addMessage(MessageModel massage){
+        list.add(massage);
+        notifyDataSetChanged();
+    }
     @NonNull
     @Override
     public Message_RecyclerViewAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -28,7 +38,9 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
 
     @Override
     public void onBindViewHolder(@NonNull Message_RecyclerViewAdapter.MyViewHolder holder, int position) {
-        holder.username.setText(list.get(position).getUserEmail);
+        holder.userEmail.setText(list.get(position).getEmail());
+        holder.dateTime.setText(list.get(position).getTime());
+        holder.message.setText(list.get(position).getMessage());
     }
 
     @Override
@@ -37,11 +49,12 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
-        TextView username,message,dateTime;
+        TextView userEmail,message,dateTime;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
-            username = itemView.findViewById(R.id.lg_email_input);
-            message = itemView.findViewById(R.id.message);
+            userEmail = itemView.findViewById(R.id.user_email);
+            message = itemView.findViewById(R.id.user_message);
+            dateTime = itemView.findViewById(R.id.user_date);
         }
     }
 }
