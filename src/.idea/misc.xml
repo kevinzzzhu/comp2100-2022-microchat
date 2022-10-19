@@ -26,8 +26,10 @@
         <entry key="app/src/main/res/drawable/ic_baseline_person_24.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/ic_baseline_shopping_cart_24.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/ic_baseline_shopping_wishlist_24.xml" value="0.1595" />
+        <entry key="app/src/main/res/drawable/ic_call_24dp.xml" value="0.164" />
         <entry key="app/src/main/res/drawable/ic_check.xml" value="0.135" />
         <entry key="app/src/main/res/drawable/ic_checked.xml" value="0.135" />
+        <entry key="app/src/main/res/drawable/ic_email_24dp.xml" value="0.164" />
         <entry key="app/src/main/res/drawable/ic_facebook.xml" value="0.161" />
         <entry key="app/src/main/res/drawable/ic_google_plus.xml" value="0.161" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.135" />
@@ -59,8 +61,9 @@
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_order_success.xml" value="0.2096934000651042" />
-        <entry key="app/src/main/res/layout/activity_ordered_item.xml" value="0.5911458333333334" />
-        <entry key="app/src/main/res/layout/activity_profile.xml" value="0.37912190755208336" />
+        <entry key="app/src/main/res/layout/activity_ordered_item.xml" value="0.2679906209309896" />
+        <entry key="app/src/main/res/layout/activity_private_profile.xml" value="0.21163482666015623" />
+        <entry key="app/src/main/res/layout/activity_profile.xml" value="0.20055694580078132" />
         <entry key="app/src/main/res/layout/activity_read_only_profile.xml" value="0.28608449300130206" />
         <entry key="app/src/main/res/layout/activity_register.xml" value="0.30772705078125" />
         <entry key="app/src/main/res/layout/activity_search.xml" value="0.32666015625000006" />
@@ -99,7 +102,7 @@
   <component name="VisualizationToolProject">
     <option name="state">
       <ProjectState>
-        <option name="scale" value="0.1" />
+        <option name="scale" value="0.28608449300130206" />
       </ProjectState>
     </option>
   </component>
