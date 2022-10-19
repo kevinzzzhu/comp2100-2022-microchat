@@ -1,5 +1,6 @@
 package com.example.android.Fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 
 import androidx.fragment.app.Fragment;
@@ -13,6 +14,7 @@ import android.widget.ImageButton;
 
 import com.example.android.Adapters.Purchase_RecyclerViewAdapter;
 import com.example.android.Models.PurchaseModel;
+import com.example.android.ProfileActivity;
 import com.example.android.R;
 
 import java.util.ArrayList;
@@ -26,7 +28,8 @@ public class MyFragment extends Fragment {
 
     View.OnClickListener imgButtonHandler = new View.OnClickListener() {
         public void onClick(View v) {
-            button.setImageResource(R.drawable.twitter_logo);
+            Intent intent = new Intent(getActivity().getApplicationContext(), ProfileActivity.class);
+            startActivity(intent);
         }
     };
 

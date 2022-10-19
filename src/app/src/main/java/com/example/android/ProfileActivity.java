@@ -2,13 +2,148 @@ package com.example.android;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+
+import java.io.InputStream;
 
 public class ProfileActivity extends AppCompatActivity {
+
+    EditText aboutMe, contact1, contact2, details1, details2;
+    TextView aboutMeEdit, contactEdit, detailsEdit;
+    Boolean aboutMeState = false, contactState = false, detailsState = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+        // Set up about me
+        aboutMe = findViewById(R.id.about_me);
+        aboutMe.setFocusable(false);
+        aboutMe.setEnabled(false);
+        aboutMe.setClickable(false);
+        aboutMe.setFocusableInTouchMode(false);
+        aboutMeEdit = findViewById(R.id.about_me_edit);
+        aboutMeEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (aboutMeState){
+                    aboutMeEdit.setText("Edit");
+                    aboutMeState = false;
+                    aboutMe.setFocusable(false);
+                    aboutMe.setEnabled(false);
+                    aboutMe.setClickable(false);
+                    aboutMe.setFocusableInTouchMode(false);
+                    aboutMe.setBackgroundResource(android.R.color.transparent);
+                }
+                else {
+                    aboutMeEdit.setText("Save");
+                    aboutMeState = true;
+                    aboutMe.setFocusable(true);
+                    aboutMe.setEnabled(true);
+                    aboutMe.setClickable(true);
+                    aboutMe.setFocusableInTouchMode(true);
+                    aboutMe.setBackgroundResource(android.R.color.darker_gray);
+                }
+            }
+        });
+        // Set up contact method
+        contact1 = findViewById(R.id.contact_method1);
+        contact1.setFocusable(false);
+        contact1.setEnabled(false);
+        contact1.setClickable(false);
+        contact1.setFocusableInTouchMode(false);
+        contact2 = findViewById(R.id.contact_method2);
+        contact2.setFocusable(false);
+        contact2.setEnabled(false);
+        contact2.setClickable(false);
+        contact2.setFocusableInTouchMode(false);
+        contactEdit = findViewById(R.id.contact_method_edit);
+        contactEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (contactState){
+                    contactEdit.setText("Edit");
+                    contactState = false;
+                    contact1.setFocusable(false);
+                    contact1.setEnabled(false);
+                    contact1.setClickable(false);
+                    contact1.setFocusableInTouchMode(false);
+                    contact2.setFocusable(false);
+                    contact2.setEnabled(false);
+                    contact2.setClickable(false);
+                    contact2.setFocusableInTouchMode(false);
+                    contact1.setBackgroundResource(android.R.color.transparent);
+                    contact2.setBackgroundResource(android.R.color.transparent);
+                }
+                else {
+                    contactEdit.setText("Save");
+                    contactState = true;
+                    contact1.setFocusable(true);
+                    contact1.setEnabled(true);
+                    contact1.setClickable(true);
+                    contact1.setFocusableInTouchMode(true);
+                    contact2.setFocusable(true);
+                    contact2.setEnabled(true);
+                    contact2.setClickable(true);
+                    contact2.setFocusableInTouchMode(true);
+                    contact1.setBackgroundResource(android.R.color.darker_gray);
+                    contact2.setBackgroundResource(android.R.color.darker_gray);
+                }
+            }
+        });
+        // Set up Details
+        details1 = findViewById(R.id.details1);
+        details1.setFocusable(false);
+        details1.setEnabled(false);
+        details1.setClickable(false);
+        details1.setFocusableInTouchMode(false);
+        details2 = findViewById(R.id.details2);
+        details2.setFocusable(false);
+        details2.setEnabled(false);
+        details2.setClickable(false);
+        details1.setFocusableInTouchMode(false);
+        detailsEdit = findViewById(R.id.details_edit);
+        detailsEdit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (detailsState){
+                    detailsEdit.setText("Edit");
+                    detailsState = false;
+                    details1.setFocusable(false);
+                    details1.setEnabled(false);
+                    details1.setClickable(false);
+                    details1.setFocusableInTouchMode(false);
+                    details2.setFocusable(false);
+                    details2.setEnabled(false);
+                    details2.setClickable(false);
+                    details2.setFocusableInTouchMode(false);
+                    details1.setBackgroundResource(android.R.color.transparent);
+                    details2.setBackgroundResource(android.R.color.transparent);
+                }
+                else {
+                    detailsEdit.setText("Save");
+                    detailsState = true;
+                    details1.setFocusable(true);
+                    details1.setEnabled(true);
+                    details1.setClickable(true);
+                    details1.setFocusableInTouchMode(true);
+                    details2.setFocusable(true);
+                    details2.setEnabled(true);
+                    details2.setClickable(true);
+                    details2.setFocusableInTouchMode(true);
+                    details1.setBackgroundResource(android.R.color.darker_gray);
+                    details2.setBackgroundResource(android.R.color.darker_gray);
+                }
+            }
+        });
     }
 }
