@@ -1,16 +1,25 @@
 package com.example.android;
 
+import static android.content.ContentValues.TAG;
+
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Parcelable;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -19,30 +28,11 @@ import java.nio.charset.StandardCharsets;
 
 public class LoginActivity extends AppCompatActivity {
 
-//
-//    final Database DB = Database.getInstance();
-//
-//    private void BuildTree(){
-//        DB.DeleteTree();
-//        DB.getUsers(DBUsers -> {
-//            AVLTree buildTree = new AVLTree(DBUsers.get(0));
-//            for(int i=1;i<DBUsers.size();i++){
-//                buildTree = buildTree.insertNode(DBUsers.get(i),buildTree);
-//            }
-//            DB.AddAVL(buildTree);
-//        });
-//    }
-
-
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
-
-
-
 
         EditText findUserEmail = findViewById(R.id.lg_email_input);
         EditText findPassword = findViewById(R.id.lg_password_input);
@@ -89,49 +79,39 @@ public class LoginActivity extends AppCompatActivity {
 
 
 
-
-
         Button LoginButton = findViewById(R.id.loginButton);
-        LoginButton.setOnClickListener(new View.OnClickListener() {
+        EditText email = findViewById(R.id.lg_email_input);
+        EditText password = findViewById(R.id.lg_password_input);
+
+        register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String username = findUserEmail.getText().toString();
-                String password = findPassword.getText().toString();
-                if (username.isEmpty()) {
-                    Toast.makeText(getApplicationContext(), "Invalid username or password", Toast.LENGTH_SHORT).show();
-                } else {
-                    BufferedReader bufferedReader;
-                    boolean isValid = false;
-//                    User user = null;
-                    try {
-                        bufferedReader = new BufferedReader(new InputStreamReader(getAssets().open("loginDetails.csv"), StandardCharsets.UTF_8));
-                        String line;
-                        while ((line = bufferedReader.readLine()) != null) {
-                            String[] tokens = line.split(", ");
-                            if (username.equals(tokens[1])){
-                                if(password.equals(tokens[2])) {
-//                                    user = new User(Integer.parseInt(tokens[0]), tokens[1], tokens[2]);
-                                    isValid = true;
-                                }
-                            }
-                        }
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } finally {
-                        if(isValid) {
-                            Intent intent = new Intent(getApplicationContext(), MainActivity.class);
-//                            intent.putExtra("USER", user);
-                            startActivity(intent);
-                        } else {
-                            Toast.makeText(getApplicationContext(), "Please Check Username or Password", Toast.LENGTH_SHORT).show();
-                        }
-                    }
+                FirebaseAuth mAuth = FirebaseAuth.getInstance();
+                String emailStr = email.getText().toString();
+                String passwordStr = password.getText().toString();
+
+                if (!checkEmail(emailStr)) {
+                    Toast.makeText(LoginActivity.this, "Email is invalid", Toast.LENGTH_LONG).show();
+                    return;
                 }
+
+                if (!checkPassword(passwordStr)) {
+                    Toast.makeText(LoginActivity.this, "Password is invalid", Toast.LENGTH_LONG).show();
+                    return;
+                }
+
             }
         });
     }
 
+    public boolean checkEmail(String email) {
+        //TODO
+        return true;
+    }
 
-
+    public boolean checkPassword(String password) {
+        //TODO
+        return true;
+    }
 
 }
