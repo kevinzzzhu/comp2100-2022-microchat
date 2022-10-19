@@ -15,6 +15,18 @@
         android:theme="@style/Theme.Android"
         tools:targetApi="31">
         <activity
+            android:name=".ChooseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MacbookFilterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".IphoneFilterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".IpadFilterActivity"
+            android:exported="false" />
+        <activity
             android:name=".PrivateProfileActivity"
             android:exported="false" />
         <activity
