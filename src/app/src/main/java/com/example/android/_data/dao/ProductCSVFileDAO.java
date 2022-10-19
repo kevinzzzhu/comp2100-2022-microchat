@@ -8,16 +8,12 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductCSVFileDAO implements ProductDAOInterface{
+public class ProductCSVFileDAO{
     private final static String DELI = "\t|,";
     private InputStreamReader inputStream;
 
     public ProductCSVFileDAO(InputStreamReader inputStream){
         this.inputStream = inputStream;
-    }
-
-    public void saveProducts(List<Product> products) {
-
     }
 
     public List<Product> findAllProducts() {
@@ -39,9 +35,5 @@ public class ProductCSVFileDAO implements ProductDAOInterface{
 
         }
         return products;
-    }
-
-    public void deleteAllProducts() {
-
     }
 }
