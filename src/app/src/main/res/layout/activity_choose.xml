@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ChooseActivity">
+
+    <ImageView
+        android:id="@+id/iphone"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginTop="40dp"
+        android:padding="5dp"
+        android:clickable="true"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/what_you_need"
+        app:srcCompat="@drawable/iphone" />
+
+    <ImageView
+        android:id="@+id/ipad"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginBottom="56dp"
+        android:clickable="true"
+        android:padding="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="@+id/macbook"
+        app:srcCompat="@drawable/ipad" />
+
+    <ImageView
+        android:id="@+id/macbook"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:clickable="true"
+        android:padding="5dp"
+        app:layout_constraintBottom_toTopOf="@+id/ipad"
+        app:layout_constraintStart_toStartOf="@+id/iphone"
+        app:layout_constraintTop_toBottomOf="@+id/iphone"
+        app:srcCompat="@drawable/macbook" />
+
+    <TextView
+        android:id="@+id/what_you_need"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:fontFamily="@font/bariol_bold"
+        android:text="What do you want?"
+        android:textSize="30dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>
