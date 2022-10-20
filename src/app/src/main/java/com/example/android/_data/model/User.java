@@ -22,6 +22,7 @@ public class User {
     private String detail2;
     private List<String> wishList;
     private List<String> orderList;
+    private int balance;
 
     public User() {
     }
@@ -38,6 +39,7 @@ public class User {
         this.detail2 = "Not set yet";
         this.wishList = new ArrayList<>(0);
         this.orderList = new ArrayList<>(0);
+        this.balance = 10000;
     }
 
     public User(String id, String email, List<String> wishList, List<String> orderList) {
@@ -48,6 +50,14 @@ public class User {
     }
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+
+    public void setBalance(int balance) {
+        this.balance = balance;
     }
 
     public void setPhoneNumber(String phoneNumber) {
@@ -166,6 +176,7 @@ public class User {
         result.put("detail1", detail1);
         result.put("detail2", detail2);
         result.put("phoneNumber", phoneNumber);
+        result.put("balance", balance);
         return result;
     }
 
@@ -184,6 +195,7 @@ public class User {
                 ", detail2='" + detail2 + '\'' +
                 ", wishList=" + wishList +
                 ", orderList=" + orderList +
+                ", balance=" + balance +
                 '}';
     }
 }

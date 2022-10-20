@@ -34,6 +34,12 @@ public class ItemActivity extends AppCompatActivity {
         detail1 = findViewById(R.id.item_detail1);
         detail2 = findViewById(R.id.item_detail2);
         detail3 = findViewById(R.id.item_detail3);
+        Intent intent = getIntent();
+        String productID = intent.getStringExtra("PRODUCTID");
+
+        db.getProduct(productID, product -> {
+
+        });
         // Set up buy button
         buy.setOnClickListener(new View.OnClickListener() {
             @Override
