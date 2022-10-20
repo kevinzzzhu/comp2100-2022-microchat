@@ -48,11 +48,6 @@ public class MessageActivity extends AppCompatActivity {
         send = findViewById(R.id.sendIcon);
         message = findViewById(R.id.message);
 
-//        db.getUser(auth.getUid(), user -> {
-//
-//        });
-
-
         list = new ArrayList<>();
 
         auth = FirebaseAuth.getInstance();
