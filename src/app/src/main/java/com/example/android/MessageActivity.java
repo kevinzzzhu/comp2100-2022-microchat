@@ -59,10 +59,7 @@ public class MessageActivity extends AppCompatActivity {
         user = auth.getCurrentUser();
 
         uid = user.getUid();
-        uid = "AAAAAAAAAAAAAAAAAA";
-
         email = user.getEmail();
-        email = "AAAAAAAAAAAAAAAAA";
         String time = new SimpleDateFormat("DD-MM-YY HH:MM").format(Calendar.getInstance().getTime());
 
 
