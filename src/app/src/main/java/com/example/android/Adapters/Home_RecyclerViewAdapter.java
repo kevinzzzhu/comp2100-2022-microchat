@@ -19,6 +19,7 @@ import com.example.android.Models.HomeSearchModel;
 import com.example.android.Models.WishListModel;
 import com.example.android.R;
 import com.example.android.RegisterActivity;
+import com.example.android._data.model.Product;
 
 import java.util.ArrayList;
 
@@ -26,10 +27,15 @@ public class Home_RecyclerViewAdapter extends RecyclerView.Adapter<Home_Recycler
 
     Context context;
     ArrayList<HomeSearchModel> homeSearchModels;
+    Product[] products;
 
     public Home_RecyclerViewAdapter(Context context, ArrayList<HomeSearchModel> homeSearchModels){
         this.context = context;
         this.homeSearchModels = homeSearchModels;
+    }
+
+    public Home_RecyclerViewAdapter(Product[] products){
+        this.products = products;
     }
 
     @NonNull

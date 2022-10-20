@@ -11,7 +11,6 @@ import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,19 +19,36 @@ import com.example.android.ChooseActivity;
 import com.example.android.Models.HomeSearchModel;
 import com.example.android.R;
 import com.example.android.SearchActivity;
-import com.example.android.SelectPaymentMethodActivity;
+import com.example.android._data.dao.DatabaseHelper;
+import com.example.android._data.model.AppleProduct;
+import com.example.android._data.model.Product;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class HomeFragment extends Fragment {
 
     ArrayList<HomeSearchModel> homeSearchModels = new ArrayList<>();
     int[] homeSearchModelsImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
             R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad};
-
+    static Map<String,Integer> map;
     TextView search;
-
+    RecyclerView recyclerView;
     ImageView findFilter;
+
+    static {
+        map = new HashMap<>();
+        map.put("iphone",R.drawable.iphone);
+        map.put("ipad",R.drawable.ipad);
+        map.put("macbook",R.drawable.iphone);
+    }
+
+    DatabaseHelper db;
+    List<Product> productList;
+    int productCount;
+    int productIndex;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -48,6 +64,38 @@ public class HomeFragment extends Fragment {
 
 
         findFilter = view.findViewById(R.id.home_filter);
+        recyclerView = view.findViewById(R.id.explore_recycler_view);
+
+        db = DatabaseHelper.getInstance();
+        productIndex = 0;
+        db.getProducts(products -> {
+            productList=products;
+            productCount =0;
+            for (int i=productIndex;i<products.size();++i) {
+                productCount++;
+                AppleProduct ap = (AppleProduct) products.get(i);
+                homeSearchModels.add(
+                        new HomeSearchModel(
+                                ap.getModelName(),
+                                ap.getColor()+", "+ap.getCondition(),
+                                "AU $"+ap.getPrice(),
+                                map.get(ap.getType())));
+                if (productCount>=6) {
+                    break;
+                }
+            }
+            productIndex=productCount;
+            Home_RecyclerViewAdapter adapter = new Home_RecyclerViewAdapter(view.getContext(),
+                    homeSearchModels);
+            recyclerView.setAdapter(adapter);
+            recyclerView.setLayoutManager(new GridLayoutManager(view.getContext(), 2));
+
+            recyclerView.addOnScrollListener();
+        });
+
+
+
+
         findFilter.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -72,23 +120,23 @@ public class HomeFragment extends Fragment {
             }
         });
         // Part for recycler view
-        RecyclerView recyclerView = view.findViewById(R.id.explore_recycler_view);
-        setHomeSearchModels();
-        Home_RecyclerViewAdapter adapter = new Home_RecyclerViewAdapter(view.getContext(),
-                homeSearchModels);
-        recyclerView.setAdapter(adapter);
-        recyclerView.setLayoutManager(new GridLayoutManager(view.getContext(), 2));
+//        RecyclerView recyclerView = view.findViewById(R.id.explore_recycler_view);
+//        setHomeSearchModels();
+//        Home_RecyclerViewAdapter adapter = new Home_RecyclerViewAdapter(view.getContext(),
+//                homeSearchModels);
+//        recyclerView.setAdapter(adapter);
+//        recyclerView.setLayoutManager(new GridLayoutManager(view.getContext(), 2));
         return view;
     }
 
-    private void setHomeSearchModels(){
-        String[] homeTitles = getResources().getStringArray(R.array.sample_home_titles);
-        String[] homeDetails = getResources().getStringArray(R.array.sample_home_details);
-        String[] homePrices = getResources().getStringArray(R.array.sample_home_price);
-
-        for (int i = 0; i < homeTitles.length; i++){
-            homeSearchModels.add(new HomeSearchModel(homeTitles[i],
-                    homeDetails[i], homePrices[i], homeSearchModelsImages[i]));
-        }
-    }
+//    private void setHomeSearchModels(){
+//        String[] homeTitles = getResources().getStringArray(R.array.sample_home_titles);
+//        String[] homeDetails = getResources().getStringArray(R.array.sample_home_details);
+//        String[] homePrices = getResources().getStringArray(R.array.sample_home_price);
+//
+//        for (int i = 0; i < homeTitles.length; i++){
+//            homeSearchModels.add(new HomeSearchModel(homeTitles[i],
+//                    homeDetails[i], homePrices[i], homeSearchModelsImages[i]));
+//        }
+//    }
 }
