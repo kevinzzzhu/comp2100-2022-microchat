@@ -15,17 +15,31 @@ import android.widget.TextView;
 import com.example.android.Adapters.WishList_RecyclerViewAdapter;
 import com.example.android.Models.WishListModel;
 import com.example.android.R;
+import com.example.android._data.dao.DatabaseHelper;
+import com.example.android._data.model.AppleProduct;
+import com.example.android._data.model.Product;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class WishListFragment extends Fragment {
 
-    ArrayList<WishListModel> wishListModels = new ArrayList<>();
-    int[] wishListModelImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
-            R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
+    ArrayList<WishListModel> wishListModels;
+//    int[] wishListModelImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
+//            R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
     ImageView tickBox;
     Boolean selectAll = false;
     TextView delete;
+    View view;
+    RecyclerView recyclerView;
+    boolean loading;
+    WishList_RecyclerViewAdapter adapter;
+
+    DatabaseHelper db;
+    List<Product> productList;
+    FirebaseAuth auth = FirebaseAuth.getInstance();
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -36,8 +50,9 @@ public class WishListFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_wishlist, container, false);
+        view = inflater.inflate(R.layout.fragment_wishlist, container, false);
         // Select all tick box
+        recyclerView = view.findViewById(R.id.wishlist_recycler_view);
         tickBox = view.findViewById(R.id.iv_checked_all);
         tickBox.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -53,23 +68,49 @@ public class WishListFragment extends Fragment {
             }
         });
 
-        // Part for recycler view
-        RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
-        setWishListModels();
+        wishListModels = new ArrayList<>();
+        loading = false;
+
+
+        db = DatabaseHelper.getInstance();
+        db.getProducts(products -> {
+            productList=products;
+
+            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+                    super.onScrollStateChanged(recyclerView, newState);
+                    if (!loading&&!recyclerView.canScrollVertically (-1)) {
+                        loading = true;
+                        Collections.shuffle(productList);
+                        setWishListModels();
+                    } else if (!loading&&!recyclerView.canScrollVertically (1)) {
+                        loading = true;
+                        setWishListModels();
+                    }
+                }
+            });
+
+            loading = true;
+            setWishListModels();
+            });
         // Set up Delete button
         delete = view.findViewById(R.id.delete_button);
         delete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (selectAll){
-//                    wishListModels.clear();
                     tickBox.setImageResource(R.drawable.ic_check);
                     selectAll = false;
-                    System.out.println("remove");
+                    db.getUser(auth.getUid(), user -> {
+                        for (var str : user.getWishList()){
+                            user.removeFromWishList(str);
+                        }
+                    });
                 }
             }
         });
-        WishList_RecyclerViewAdapter adapter = new WishList_RecyclerViewAdapter(view.getContext(),
+        adapter = new WishList_RecyclerViewAdapter(view.getContext(),
                 wishListModels);
         recyclerView.setAdapter(adapter);
         recyclerView.setLayoutManager(new LinearLayoutManager(view.getContext()));
@@ -77,12 +118,21 @@ public class WishListFragment extends Fragment {
     }
 
     private void setWishListModels(){
-        String[] wishListTitles = getResources().getStringArray(R.array.sample_wishlist_title);
-        String[] wishListPrice = getResources().getStringArray(R.array.sample_wishlist_price);
+        ArrayList<AppleProduct> products = new ArrayList<>();
 
-        for (int i = 0; i < wishListTitles.length; i++){
-            wishListModels.add(new WishListModel(wishListTitles[i],
-                    wishListPrice[i], wishListModelImages[i]));
+        db.onUserDataChange(auth.getUid(), user -> {
+            for (var item : user.getWishList()){
+                db.getProduct(item, product -> {
+                    products.add((AppleProduct) product);
+                });
+            }
+        });
+
+        DatabaseHelper.getInstance();
+
+        for (int i = 0; i < products.size(); i++){
+            wishListModels.add(new WishListModel(products.get(i)));
         }
+
     }
 }
