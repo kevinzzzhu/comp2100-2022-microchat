@@ -118,6 +118,7 @@ The following is a report template to help your team successfully provide all th
 * Map
 
 *[UI Design. Specify what design did the involved member propose? What tools were used for the design?]*
+
 *[Hongzhe Zhu]*
 * ...
 
@@ -125,6 +126,7 @@ The following is a report template to help your team successfully provide all th
 * ...
 
 *[Report Writing. Which part of the report did the involved member write?]*
+
 *[Hongzhe Zhu]*
 * Team Members and Roles
 * Summary of Individual Contributions
@@ -149,6 +151,7 @@ Participating team members:
 [Rui Wang]
 
 *[Miscellaneous contributions]*
+
 *[Hongzhe Zhu]*
 * ...
 
@@ -314,7 +317,7 @@ Feature Category: Firebase Integration <br>
 as the remote database is updated without restarting the application. E.g. User A makes a transfer,
 user B on a separate instance of the application sees user A’s transfer appear on their app instance
 without restarting their application. (very hard)**
-  * RegisterActivity.java, DataTestActivity.java: lines of code: whole file
+   * RegisterActivity.java, DataTestActivity.java: lines of code: whole file
 
 
 
