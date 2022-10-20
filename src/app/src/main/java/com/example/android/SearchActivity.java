@@ -13,8 +13,10 @@ import android.widget.TextView;
 
 import com.example.android.Adapters.Search_RecyclerViewAdapter;
 import com.example.android.Models.HomeSearchModel;
+import com.example.android._data.model.Product;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class SearchActivity extends AppCompatActivity {
     ArrayList<HomeSearchModel> homeSearchModels = new ArrayList<>();
@@ -23,6 +25,9 @@ public class SearchActivity extends AppCompatActivity {
 
     TextView search;
     ImageView findFilter;
+
+    List<Product> results;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
