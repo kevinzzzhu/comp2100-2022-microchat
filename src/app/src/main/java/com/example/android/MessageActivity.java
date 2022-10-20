@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import com.example.android.Adapters.Message_RecyclerViewAdapter;
 import com.example.android.Models.MessageModel;
+import com.example.android._data.model.Product;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -24,6 +25,8 @@ import com.google.firebase.database.ValueEventListener;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class MessageActivity extends AppCompatActivity {
     Message_RecyclerViewAdapter adapter;
