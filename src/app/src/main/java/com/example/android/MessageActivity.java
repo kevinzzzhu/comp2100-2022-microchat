@@ -61,21 +61,29 @@ public class MessageActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 String msg = message.getEditText().getText().toString();
-                db.child("messages").push().setValue(new MessageModel(email,msg,time)).addOnCompleteListener(new OnCompleteListener<Void>() {
+                db.child("messages").push().setValue(new MessageModel(email, msg, time)).addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
-                        message.getEditText().setText("");
+                        if (!"".equals(msg)) {
+                            MessageModel wholeMessage = new MessageModel(email,msg,time);
+                            list.add(wholeMessage);
+                            adapter.notifyItemInserted(list.size() - 1);
+                            recyclerView.scrollToPosition(list.size() - 1);
+                            message.getEditText().setText("");
+                        }
                     }
                 });
             }
+
         });
 
         LinearLayoutManager layoutManager = new LinearLayoutManager(this,RecyclerView.VERTICAL,false);
         adapter = new Message_RecyclerViewAdapter(this,list);
         recyclerView.setLayoutManager(layoutManager);
         recyclerView.setAdapter(adapter);
-
     }
+
+
 
     @Override
     protected void onStart() {
