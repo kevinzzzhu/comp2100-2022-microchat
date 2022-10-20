@@ -101,6 +101,10 @@ public class IphoneFilterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SearchActivity.class);
+                intent.putExtra("type","iphone");
+                intent.putExtra("filter","price");
+                intent.putExtra("min","0");
+                intent.putExtra("max","500");
                 startActivity(intent);
             }
         });
@@ -109,6 +113,10 @@ public class IphoneFilterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SearchActivity.class);
+                intent.putExtra("type","iphone");
+                intent.putExtra("filter","price");
+                intent.putExtra("min","500");
+                intent.putExtra("max","1000");
                 startActivity(intent);
             }
         });
@@ -116,6 +124,10 @@ public class IphoneFilterActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(getApplicationContext(), SearchActivity.class);
+                intent.putExtra("type","iphone");
+                intent.putExtra("filter","price");
+                intent.putExtra("min","1000");
+                intent.putExtra("max","2000");
                 startActivity(intent);
             }
         });
