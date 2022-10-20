@@ -14,7 +14,7 @@
 | [3]    |     [Decided to choose to do all the features] |
 
 ## Meeting Minutes
-- 1:00pm - 5:00am
+- 1:00pm - 5:00pm
 
 ## TODO Items
 | Task                                                                         |   Assignee |
