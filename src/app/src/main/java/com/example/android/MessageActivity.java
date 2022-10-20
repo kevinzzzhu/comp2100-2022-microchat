@@ -44,6 +44,24 @@ public class MessageActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recycler_view_message);
         send = findViewById(R.id.sendIcon);
         message = findViewById(R.id.message);
+
+//        db.getUser(auth.getUid(), user -> {
+//
+//        });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
         list = new ArrayList<>();
 
         auth = FirebaseAuth.getInstance();
@@ -64,13 +82,7 @@ public class MessageActivity extends AppCompatActivity {
                 db.child("messages").push().setValue(new MessageModel(email, msg, time)).addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
                     public void onComplete(@NonNull Task<Void> task) {
-                        if (!"".equals(msg)) {
-                            MessageModel wholeMessage = new MessageModel(email,msg,time);
-                            list.add(wholeMessage);
-                            adapter.notifyItemInserted(list.size() - 1);
-                            recyclerView.scrollToPosition(list.size() - 1);
                             message.getEditText().setText("");
-                        }
                     }
                 });
             }

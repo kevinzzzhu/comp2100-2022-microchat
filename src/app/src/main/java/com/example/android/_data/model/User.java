@@ -16,10 +16,13 @@ public class User {
     private String username;
     private String description;
     private String phoneNumber;
+    private String contact1;
+    private String contact2;
     private String detail1;
     private String detail2;
     private List<String> wishList;
     private List<String> orderList;
+    private int balance;
 
     public User() {
     }
@@ -30,20 +33,31 @@ public class User {
         this.profileStatus = false;
         this.description = "Fill in something about you!";
         this.phoneNumber = "Not created yet";
+        this.contact1 = "Not set yet";
+        this.contact2 = email;
         this.detail1 = "Love Apple";
         this.detail2 = "Not set yet";
-        this.wishList = new ArrayList<>(0);
-        this.orderList = new ArrayList<>(0);
+        this.wishList = new ArrayList<>(1);
+        this.orderList = new ArrayList<>(1);
+        this.balance = 10000;
     }
 
-    public User(String id, String email, List<String> wishList, List<String> orderList) {
-        this.id = id;
-        this.email = email;
-        this.wishList = wishList;
-        this.orderList = orderList;
-    }
+//    public User(String id, String email, List<String> wishList, List<String> orderList) {
+//        this.id = id;
+//        this.email = email;
+//        this.wishList = wishList;
+//        this.orderList = orderList;
+//    }
     public String getPhoneNumber() {
         return phoneNumber;
+    }
+
+    public int getBalance() {
+        return balance;
+    }
+
+    public void setBalance(int balance) {
+        this.balance = balance;
     }
 
     public void setPhoneNumber(String phoneNumber) {
@@ -68,6 +82,22 @@ public class User {
 
     public String getDetail2() {
         return detail2;
+    }
+
+    public String getContact1() {
+        return contact1;
+    }
+
+    public String getContact2() {
+        return contact2;
+    }
+
+    public void setContact1(String contact1) {
+        this.contact1 = contact1;
+    }
+
+    public void setContact2(String contact2) {
+        this.contact2 = contact2;
     }
 
     public String getUsername() {
@@ -99,6 +129,9 @@ public class User {
     }
 
     public List<String> getWishList() {
+        if (this.wishList == null){
+            this.wishList = new ArrayList<>();
+        }
         return wishList;
     }
 
@@ -106,7 +139,18 @@ public class User {
         this.wishList = wishList;
     }
 
+    public void removeFromWishList(String productID) {
+        for (var str : wishList){
+            if (str.equals(productID)){
+                wishList.remove(str);
+            }
+        }
+    }
+
     public List<String> getOrderList() {
+        if (this.orderList == null){
+            this.orderList = new ArrayList<>();
+        }
         return orderList;
     }
 
@@ -122,11 +166,17 @@ public class User {
         this.email = email;
     }
 
-    public void addWishProduct(Product product) {
-        this.wishList.add(product.getId());
+    public void addWishProduct(String productID) {
+        if (this.wishList == null){
+            this.wishList = new ArrayList<>();
+        }
+        this.wishList.add(productID);
     }
 
     public void addOrder(Order order) {
+        if (this.orderList == null){
+            this.orderList = new ArrayList<>();
+        }
         order.setUserId(this.id);
         this.orderList.add(order.getId());
     }
@@ -141,7 +191,12 @@ public class User {
         result.put("profileStatus", profileStatus);
         result.put("username", username);
         result.put("description", description);
+        result.put("contact1", contact1);
+        result.put("contact2", contact2);
+        result.put("detail1", detail1);
+        result.put("detail2", detail2);
         result.put("phoneNumber", phoneNumber);
+        result.put("balance", balance);
         return result;
     }
 
@@ -154,8 +209,13 @@ public class User {
                 ", username='" + username + '\'' +
                 ", description='" + description + '\'' +
                 ", phoneNumber='" + phoneNumber + '\'' +
+                ", contact1='" + contact1 + '\'' +
+                ", contact2='" + contact2 + '\'' +
+                ", detail1='" + detail1 + '\'' +
+                ", detail2='" + detail2 + '\'' +
                 ", wishList=" + wishList +
                 ", orderList=" + orderList +
+                ", balance=" + balance +
                 '}';
     }
 }

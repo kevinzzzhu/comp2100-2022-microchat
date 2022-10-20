@@ -63,7 +63,7 @@ public class Home_RecyclerViewAdapter extends RecyclerView.Adapter<Home_Recycler
                 //implement onClick
                 Intent intent = new Intent(context.getApplicationContext(), ItemActivity.class);
                 // put extra details for the item
-                intent.putExtra("productId",ap.getId());
+                intent.putExtra("PRODUCTID",ap.getId());
                 context.startActivity(intent);
             }
         });

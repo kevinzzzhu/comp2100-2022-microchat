@@ -67,6 +67,15 @@ public class ProfileActivity extends AppCompatActivity {
             if (user.getProfileStatus())
                 privateOrpublic.setChecked(false);
             else privateOrpublic.setChecked(true);
+            pop = user.getProfileStatus();
+            if (!pop){
+                privateOrpublic.setText(" Public");
+                privateOrpublic.setChecked(true);
+            }
+            else {
+                privateOrpublic.setText("Private");
+                privateOrpublic.setChecked(false);
+            }
         });
         // Set up message
         message.setOnClickListener(new View.OnClickListener() {
@@ -87,6 +96,10 @@ public class ProfileActivity extends AppCompatActivity {
                     pop = true;
                     privateOrpublic.setText("Private");
                 }
+                db.getUser(auth.getUid(), user -> {
+                    user.setProfileStatus(pop);
+                    db.updateUser(user);
+                });
             }
         });
         // Set up about me
@@ -105,6 +118,10 @@ public class ProfileActivity extends AppCompatActivity {
                     aboutMe.setClickable(false);
                     aboutMe.setFocusableInTouchMode(false);
                     aboutMe.setBackgroundResource(android.R.color.transparent);
+                    db.getUser(auth.getUid(), user -> {
+                        user.setDescription(aboutMe.getText().toString());
+                        db.updateUser(user);
+                    });
                 }
                 else {
                     aboutMeEdit.setText("Save");
@@ -142,6 +159,11 @@ public class ProfileActivity extends AppCompatActivity {
                     contact2.setFocusableInTouchMode(false);
                     contact1.setBackgroundResource(android.R.color.transparent);
                     contact2.setBackgroundResource(android.R.color.transparent);
+                    db.getUser(auth.getUid(), user -> {
+                        user.setContact1(contact1.getText().toString());
+                        user.setContact2(contact2.getText().toString());
+                        db.updateUser(user);
+                    });
                 }
                 else {
                     contactEdit.setText("Save");
@@ -184,6 +206,11 @@ public class ProfileActivity extends AppCompatActivity {
                     details2.setFocusableInTouchMode(false);
                     details1.setBackgroundResource(android.R.color.transparent);
                     details2.setBackgroundResource(android.R.color.transparent);
+                    db.getUser(auth.getUid(), user -> {
+                        user.setDetail1(details1.getText().toString());
+                        user.setDetail2(details2.getText().toString());
+                        db.updateUser(user);
+                    });
                 }
                 else {
                     detailsEdit.setText("Save");

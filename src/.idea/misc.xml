@@ -54,20 +54,16 @@
         <entry key="app/src/main/res/layout-w936dp/activity_login2.xml" value="0.18203125" />
         <entry key="app/src/main/res/layout/activity_checkout.xml" value="0.19213104248046883" />
         <entry key="app/src/main/res/layout/activity_home.xml" value="0.1" />
-        <entry key="app/src/main/res/layout/activity_ipad_filter.xml" value="0.3098958333333333" />
-        <entry key="app/src/main/res/layout/activity_iphone_filter.xml" value="0.3098958333333333" />
-        <entry key="app/src/main/res/layout/activity_item.xml" value="0.44905395507812496" />
+        <entry key="app/src/main/res/layout/activity_item.xml" value="0.32598876953124994" />
         <entry key="app/src/main/res/layout/activity_login.xml" value="0.29690093994140626" />
         <entry key="app/src/main/res/layout/activity_login2.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/activity_login_actvitiy.xml" value="0.3333333333333333" />
-        <entry key="app/src/main/res/layout/activity_macbook_filter.xml" value="0.3098958333333333" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_main2.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/activity_message.xml" value="0.3098958333333333" />
         <entry key="app/src/main/res/layout/activity_order_success.xml" value="0.2096934000651042" />
         <entry key="app/src/main/res/layout/activity_ordered_item.xml" value="0.2679906209309896" />
         <entry key="app/src/main/res/layout/activity_private_profile.xml" value="0.21163482666015623" />
-        <entry key="app/src/main/res/layout/activity_profile.xml" value="0.28608449300130206" />
+        <entry key="app/src/main/res/layout/activity_profile.xml" value="0.247906494140625" />
         <entry key="app/src/main/res/layout/activity_read_only_profile.xml" value="0.28608449300130206" />
         <entry key="app/src/main/res/layout/activity_register.xml" value="0.30772705078125" />
         <entry key="app/src/main/res/layout/activity_search.xml" value="0.32666015625000006" />
@@ -76,20 +72,19 @@
         <entry key="app/src/main/res/layout/content_main.xml" value="1.0" />
         <entry key="app/src/main/res/layout/fragment_cart.xml" value="0.3550262451171875" />
         <entry key="app/src/main/res/layout/fragment_first.xml" value="0.24270833333333333" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.28608449300130206" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.28095644748078563" />
         <entry key="app/src/main/res/layout/fragment_list.xml" value="0.288458251953125" />
-        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/fragment_my.xml" value="0.22020417989787056" />
         <entry key="app/src/main/res/layout/fragment_second.xml" value="0.24270833333333333" />
         <entry key="app/src/main/res/layout/fragment_wishlist.xml" value="0.4798538208007813" />
         <entry key="app/src/main/res/layout/fragment_wishlist2.xml" value="0.22336730957031253" />
         <entry key="app/src/main/res/layout/item_good.xml" value="0.47086944580078127" />
-        <entry key="app/src/main/res/layout/item_home.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/item_home.xml" value="0.335" />
         <entry key="app/src/main/res/layout/item_purchase.xml" value="0.26666666666666666" />
         <entry key="app/src/main/res/layout/item_search.xml" value="0.31927490234375" />
         <entry key="app/src/main/res/layout/item_store.xml" value="0.2671875" />
         <entry key="app/src/main/res/layout/item_wishlist.xml" value="0.4138755980861244" />
         <entry key="app/src/main/res/layout/login_fragment.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/message_window.xml" value="0.5122519644844842" />
         <entry key="app/src/main/res/layout/my_purchase.xml" value="0.2942708333333333" />
         <entry key="app/src/main/res/layout/r.xml" value="0.265625" />
         <entry key="app/src/main/res/menu/bottom_nav_menu.xml" value="0.24270833333333333" />

@@ -249,7 +249,7 @@
 
                         <EditText
                             android:id="@+id/about_me"
-                            android:layout_width="312dp"
+                            android:layout_width="300dp"
                             android:layout_height="wrap_content"
                             android:background="@android:color/transparent"
                             android:text="Buy my things!"
@@ -315,7 +315,7 @@
 
                             <EditText
                                 android:id="@+id/contact_method1"
-                                android:layout_width="wrap_content"
+                                android:layout_width="150dp"
                                 android:layout_height="wrap_content"
                                 android:background="@android:color/transparent"
                                 android:layout_marginLeft="20dp"
@@ -339,7 +339,7 @@
 
                             <EditText
                                 android:id="@+id/contact_method2"
-                                android:layout_width="wrap_content"
+                                android:layout_width="150dp"
                                 android:layout_height="wrap_content"
                                 android:background="@android:color/transparent"
                                 android:layout_marginLeft="20dp"
@@ -408,7 +408,7 @@
 
                             <EditText
                                 android:id="@+id/details1"
-                                android:layout_width="wrap_content"
+                                android:layout_width="150dp"
                                 android:background="@android:color/transparent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="20dp"
@@ -440,7 +440,7 @@
 
                             <EditText
                                 android:id="@+id/details2"
-                                android:layout_width="wrap_content"
+                                android:layout_width="150dp"
                                 android:background="@android:color/transparent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="20dp"
