@@ -9,18 +9,32 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
+import com.example.android._data.dao.DatabaseHelper;
+import com.example.android._data.model.User;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
+
 public class ItemActivity extends AppCompatActivity {
     Button buy;
     ImageButton like;
-    TextView seller;
+    TextView seller, title, price, detail1, detail2, detail3;
     Boolean clicked = false;
+    User u;
+    DatabaseHelper db = DatabaseHelper.getInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_item);
-        // Set up buy button
         buy = findViewById(R.id.item_buy_button);
+        like = findViewById(R.id.item_like);
+        seller = findViewById(R.id.item_seller);
+        title = findViewById(R.id.item_title);
+        price = findViewById(R.id.item_price);
+        detail1 = findViewById(R.id.item_detail1);
+        detail2 = findViewById(R.id.item_detail2);
+        detail3 = findViewById(R.id.item_detail3);
+        // Set up buy button
         buy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -31,7 +45,6 @@ public class ItemActivity extends AppCompatActivity {
             }
         });
         // Activate like button
-        like = findViewById(R.id.item_like);
         like.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -46,7 +59,6 @@ public class ItemActivity extends AppCompatActivity {
             }
         });
         // Set up seller
-        seller = findViewById(R.id.item_seller);
         seller.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

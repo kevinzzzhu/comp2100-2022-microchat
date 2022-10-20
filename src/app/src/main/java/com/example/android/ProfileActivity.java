@@ -17,27 +17,58 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.example.android._data.dao.DatabaseHelper;
+import com.example.android._data.model.User;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.io.FileNotFoundException;
 import java.io.InputStream;
+import java.util.Objects;
 
 public class ProfileActivity extends AppCompatActivity {
 
     EditText aboutMe, contact1, contact2, details1, details2;
-    TextView aboutMeEdit, contactEdit, detailsEdit;
+    TextView aboutMeEdit, contactEdit, detailsEdit, username;
     Boolean aboutMeState = false, contactState = false, detailsState = false, pop = false;
     ImageView avatar;
     Switch privateOrpublic;
     Button message;
+    DatabaseHelper db = DatabaseHelper.getInstance();
+    FirebaseAuth auth = FirebaseAuth.getInstance();
+
+
     private static int RESULT_LOAD_IMAGE = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
-        // Set up message
+        privateOrpublic = findViewById(R.id.popSwitch);
         message = findViewById(R.id.my_profile_message);
+        avatar = findViewById(R.id.profile_image);
+        username = findViewById(R.id.profile_username);
+        contact1 = findViewById(R.id.contact_method1);
+        aboutMe = findViewById(R.id.about_me);
+        contact2 = findViewById(R.id.contact_method2);
+        details1 = findViewById(R.id.details1);
+        contactEdit = findViewById(R.id.contact_method_edit);
+        aboutMeEdit = findViewById(R.id.about_me_edit);
+        details2 = findViewById(R.id.details2);
+        detailsEdit = findViewById(R.id.details_edit);
+
+        db.getUser(auth.getUid(), user -> {
+            username.setText(user.getUsername());
+            aboutMe.setText(user.getDescription());
+            contact1.setText(user.getPhoneNumber());
+            contact2.setText(user.getEmail());
+            details1.setText(user.getDetail1());
+            details2.setText(user.getDetail2());
+            if (user.getProfileStatus())
+                privateOrpublic.setChecked(false);
+            else privateOrpublic.setChecked(true);
+        });
+        // Set up message
         message.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -45,7 +76,6 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
         // Set up switch
-        privateOrpublic = findViewById(R.id.popSwitch);
         privateOrpublic.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -60,12 +90,10 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
         // Set up about me
-        aboutMe = findViewById(R.id.about_me);
         aboutMe.setFocusable(false);
         aboutMe.setEnabled(false);
         aboutMe.setClickable(false);
         aboutMe.setFocusableInTouchMode(false);
-        aboutMeEdit = findViewById(R.id.about_me_edit);
         aboutMeEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -90,17 +118,14 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
         // Set up contact method
-        contact1 = findViewById(R.id.contact_method1);
         contact1.setFocusable(false);
         contact1.setEnabled(false);
         contact1.setClickable(false);
         contact1.setFocusableInTouchMode(false);
-        contact2 = findViewById(R.id.contact_method2);
         contact2.setFocusable(false);
         contact2.setEnabled(false);
         contact2.setClickable(false);
         contact2.setFocusableInTouchMode(false);
-        contactEdit = findViewById(R.id.contact_method_edit);
         contactEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -135,17 +160,14 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
         // Set up Details
-        details1 = findViewById(R.id.details1);
         details1.setFocusable(false);
         details1.setEnabled(false);
         details1.setClickable(false);
         details1.setFocusableInTouchMode(false);
-        details2 = findViewById(R.id.details2);
         details2.setFocusable(false);
         details2.setEnabled(false);
         details2.setClickable(false);
         details1.setFocusableInTouchMode(false);
-        detailsEdit = findViewById(R.id.details_edit);
         detailsEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -180,7 +202,6 @@ public class ProfileActivity extends AppCompatActivity {
             }
         });
         // Change avatar
-        avatar = findViewById(R.id.profile_image);
         avatar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
