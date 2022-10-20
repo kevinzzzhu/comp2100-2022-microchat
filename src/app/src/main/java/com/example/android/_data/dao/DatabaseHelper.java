@@ -1,10 +1,13 @@
 package com.example.android._data.dao;
 
+import android.content.Context;
 import android.net.Uri;
 import android.util.Log;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 
+import com.bumptech.glide.Glide;
 import com.example.android._data.model.Order;
 import com.example.android._data.model.Product;
 import com.example.android._data.model.User;
@@ -73,7 +76,7 @@ public class DatabaseHelper {
         return db.updateChildren(childUpdates);
     }
 
-    // Add image
+    // Add avatar
     public void AddAvatar(String userId, Uri file, Consumer<Exception> onFailure, Consumer<UploadTask.TaskSnapshot> onSuccess){
         StorageReference riversRef = storage.getReference().child(COLLECTION_AVATARS_PATH).child(userId);
         UploadTask uploadTask = riversRef.putFile(file);
@@ -179,6 +182,14 @@ public class DatabaseHelper {
                 consumer.accept(orders);
             }
         });
+    }
+
+    // get avatar
+    public void getAvatar(String userId, Context context, ImageView avatarView, Consumer<Exception> onFailure, Consumer<UploadTask.TaskSnapshot> onSuccess){
+        StorageReference riversRef = storage.getReference().child(COLLECTION_AVATARS_PATH).child(userId);
+        Glide.with(context)
+                .load(riversRef)
+                .into(avatarView);
     }
 
     // Update methods
