@@ -32,7 +32,7 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
     @NonNull
     @Override
     public Message_RecyclerViewAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(context).inflate(R.layout.activity_message,parent,false);
+        View view = LayoutInflater.from(context).inflate(R.layout.message_window,parent,false);
         return new MyViewHolder(view);
     }
 

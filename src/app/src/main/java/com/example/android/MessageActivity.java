@@ -34,6 +34,9 @@ public class MessageActivity extends AppCompatActivity {
     DatabaseReference db;
     FirebaseAuth auth;
     FirebaseUser user;
+    String uid;
+
+    String email;
 
 
     @Override
@@ -50,25 +53,16 @@ public class MessageActivity extends AppCompatActivity {
 //        });
 
 
-
-
-
-
-
-
-
-
-
-
-
-
         list = new ArrayList<>();
 
         auth = FirebaseAuth.getInstance();
         user = auth.getCurrentUser();
 
-        String uid = user.getUid();
-        String email = user.getEmail();
+        uid = user.getUid();
+        uid = "AAAAAAAAAAAAAAAAAA";
+
+        email = user.getEmail();
+        email = "AAAAAAAAAAAAAAAAA";
         String time = new SimpleDateFormat("DD-MM-YY HH:MM").format(Calendar.getInstance().getTime());
 
 
@@ -104,7 +98,7 @@ public class MessageActivity extends AppCompatActivity {
     }
 
     private void receiveMessage(){
-        db.child("Message").addValueEventListener(new ValueEventListener() {
+        db.child("messages").addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 list.clear();

@@ -5,6 +5,8 @@ public class MessageModel {
     private String message;
     private String time;
 
+    public MessageModel() {
+    }
 
     public MessageModel(String email, String message, String time) {
         this.email = email;
