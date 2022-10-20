@@ -25,26 +25,28 @@ import com.example.android._data.model.AppleProduct;
 import com.example.android._data.model.Product;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class HomeFragment extends Fragment {
 
-    ArrayList<HomeSearchModel> homeSearchModels = new ArrayList<>();
-    int[] homeSearchModelsImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
-            R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad};
-    static Map<String,Integer> map;
+    ArrayList<HomeSearchModel> homeSearchModels;
+//    int[] homeSearchModelsImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
+//            R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad};
+
+    static final int limit = 10;
+
+    View view;
     TextView search;
     RecyclerView recyclerView;
     ImageView findFilter;
+    Home_RecyclerViewAdapter adapter;
+    GridLayoutManager mGridLayoutManager;
+    boolean loading;
 
-    static {
-        map = new HashMap<>();
-        map.put("iphone",R.drawable.iphone);
-        map.put("ipad",R.drawable.ipad);
-        map.put("macbook",R.drawable.iphone);
-    }
 
     DatabaseHelper db;
     List<Product> productList;
@@ -60,50 +62,40 @@ public class HomeFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        View view = inflater.inflate(R.layout.fragment_home, container, false);
+        view = inflater.inflate(R.layout.fragment_home, container, false);
         // Search functionality
 
 
         findFilter = view.findViewById(R.id.home_filter);
         recyclerView = view.findViewById(R.id.explore_recycler_view);
+        mGridLayoutManager = new GridLayoutManager(view.getContext(), 2);
+
+        homeSearchModels = new ArrayList<>();
+        loading = false;
+
+
 
         db = DatabaseHelper.getInstance();
-        productIndex = 0;
         db.getProducts(products -> {
             productList=products;
-            productCount =0;
-            for (int i=productIndex;i<products.size();++i) {
-                productCount++;
-                AppleProduct ap = (AppleProduct) products.get(i);
-                homeSearchModels.add(
-                        new HomeSearchModel(
-                                ap.getModelName(),
-                                ap.getColor()+", "+ap.getCondition(),
-                                "AU $"+ap.getPrice(),
-                                map.get(ap.getType())));
-                if (productCount>=6) {
-                    break;
-                }
-            }
-            productIndex=productCount;
-            Home_RecyclerViewAdapter adapter = new Home_RecyclerViewAdapter(view.getContext(),
-                    homeSearchModels);
-            recyclerView.setAdapter(adapter);
-            recyclerView.setLayoutManager(new GridLayoutManager(view.getContext(), 2));
 
             recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
                 @Override
-                public void onScrollStateChanged(@NonNull RecyclerView recyclerView, int newState) {
+                public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
                     super.onScrollStateChanged(recyclerView, newState);
+                    if (!loading&&!recyclerView.canScrollVertically (-1)) {
+                        loading = true;
+                        Collections.shuffle(productList);
+                        setHomeSearchModels();
+                    } else if (!loading&&!recyclerView.canScrollVertically (1)) {
+                        loading = true;
+                        addHomeSearchModels();
+                    }
                 }
             });
 
-            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                    super.onScrolled(recyclerView, dx, dy);
-                }
-            });
+            loading = true;
+            setHomeSearchModels();
         });
 
 
@@ -152,4 +144,44 @@ public class HomeFragment extends Fragment {
 //                    homeDetails[i], homePrices[i], homeSearchModelsImages[i]));
 //        }
 //    }
+
+    private void setHomeSearchModels(){
+        homeSearchModels.clear();
+        productIndex = 0;
+        productCount=0;
+        for (int i=productIndex;i<productList.size();++i) {
+            productCount++;
+            AppleProduct ap = (AppleProduct) productList.get(i);
+            homeSearchModels.add(new HomeSearchModel(ap));
+            if (productCount>=limit) {
+                break;
+            }
+        }
+        productIndex+=productCount;
+        adapter = new Home_RecyclerViewAdapter(view.getContext(),homeSearchModels);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(mGridLayoutManager);
+
+        adapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override
+            public void onChanged() {
+                loading = false;
+            }
+        });
+        adapter.notifyDataSetChanged();
+    }
+
+    private void addHomeSearchModels(){
+        productCount=0;
+        for (int i=productIndex;i<productList.size();++i) {
+            productCount++;
+            AppleProduct ap = (AppleProduct) productList.get(i);
+            homeSearchModels.add(new HomeSearchModel(ap));
+            if (productCount>=limit) {
+                break;
+            }
+        }
+        productIndex+=productCount;
+        adapter.notifyDataSetChanged();
+    }
 }

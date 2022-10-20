@@ -19,6 +19,7 @@ import com.example.android.Models.HomeSearchModel;
 import com.example.android.Models.WishListModel;
 import com.example.android.R;
 import com.example.android.RegisterActivity;
+import com.example.android._data.model.AppleProduct;
 import com.example.android._data.model.Product;
 
 import java.util.ArrayList;
@@ -27,16 +28,16 @@ public class Home_RecyclerViewAdapter extends RecyclerView.Adapter<Home_Recycler
 
     Context context;
     ArrayList<HomeSearchModel> homeSearchModels;
-    Product[] products;
+//    Product[] products;
 
     public Home_RecyclerViewAdapter(Context context, ArrayList<HomeSearchModel> homeSearchModels){
         this.context = context;
         this.homeSearchModels = homeSearchModels;
     }
 
-    public Home_RecyclerViewAdapter(Product[] products){
-        this.products = products;
-    }
+//    public Home_RecyclerViewAdapter(Product[] products){
+//        this.products = products;
+//    }
 
     @NonNull
     @Override
@@ -53,6 +54,8 @@ public class Home_RecyclerViewAdapter extends RecyclerView.Adapter<Home_Recycler
         holder.textViewPrice.setText(homeSearchModels.get(position).getPrice());
         holder.imageView.setImageResource(homeSearchModels.get(position).getImage());
 
+        AppleProduct ap = homeSearchModels.get(position).getProduct();
+
         // Click item go to item page
         holder.cardView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -60,7 +63,7 @@ public class Home_RecyclerViewAdapter extends RecyclerView.Adapter<Home_Recycler
                 //implement onClick
                 Intent intent = new Intent(context.getApplicationContext(), ItemActivity.class);
                 // put extra details for the item
-                intent.putExtra("ITEM", 1);
+                intent.putExtra("productId",ap.getId());
                 context.startActivity(intent);
             }
         });
