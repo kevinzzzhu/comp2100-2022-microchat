@@ -69,6 +69,7 @@ public class MessageActivity extends AppCompatActivity {
                 });
             }
         });
+
         LinearLayoutManager layoutManager = new LinearLayoutManager(this,RecyclerView.VERTICAL,false);
         adapter = new Message_RecyclerViewAdapter(this,list);
         recyclerView.setLayoutManager(layoutManager);

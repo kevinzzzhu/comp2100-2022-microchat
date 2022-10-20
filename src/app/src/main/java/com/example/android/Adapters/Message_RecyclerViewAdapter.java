@@ -26,7 +26,7 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
     private ArrayList<MessageModel> list;
 
     public void addMessage(MessageModel massage){
-        list.add(0,massage);
+        list.add(massage);
         notifyDataSetChanged();
     }
     @NonNull
