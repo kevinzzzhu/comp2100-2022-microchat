@@ -346,6 +346,8 @@ without restarting their application. (very hard)**
 
 - *[Team Meeting 6](./Meetings/meeting6.md)*
 
+- *[Team Meeting 7](./Meetings/meeting7.md)*
+
 * Link to the minutes of your meetings as above. There must be at least 4 team meetings. 
 Note that you must commit your minute meetings shortly after your meeting has taken place (e.g., within 24h), otherwise your meeting minute will not be accepted.
 Uour meetings should also have a reasonable date span across Week 6 to 11.*
