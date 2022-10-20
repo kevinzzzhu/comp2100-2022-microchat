@@ -9,15 +9,24 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.Toast;
 
+import com.example.android._data.dao.DatabaseHelper;
+import com.google.firebase.auth.FirebaseAuth;
+
 public class CheckoutActivity extends AppCompatActivity {
 
     ImageButton selectPayment;
     Button buy;
 
+    DatabaseHelper db = DatabaseHelper.getInstance();
+    FirebaseAuth auth = FirebaseAuth.getInstance();
+
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_checkout);
+
         // Change method image
         Intent intent = getIntent();
         String selected = intent.getStringExtra("SELECTED");
