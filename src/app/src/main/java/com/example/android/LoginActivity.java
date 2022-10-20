@@ -41,6 +41,14 @@ public class LoginActivity extends AppCompatActivity {
         findGoogle = findViewById(R.id.google);
         findTwitter = findViewById(R.id.twitter);
 
+        Intent intent = getIntent();
+        String email = intent.getStringExtra("EMAIL");
+        String password = intent.getStringExtra("PASSWORD");
+        if (email != null && password != null){
+            findUserEmail.setText(email);
+            findPassword.setText(password);
+        }
+
         register.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -103,26 +111,12 @@ public class LoginActivity extends AppCompatActivity {
                        Toast.makeText(LoginActivity.this, "Login success", Toast.LENGTH_SHORT).show();
                        intent.putExtra("userEMAIL", e);
                        startActivity(intent);
-                       // user.getIdToken(true);
                    }
                 });
 
             }
         });
     }
-
-//    @Override
-//    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-//        super.onActivityResult(requestCode, resultCode, data);
-//        if (requestCode == Sign) {
-//            if (requestCode == RESULT_OK) {
-//                String email = data.getStringExtra("EMAIL");
-//                String password = data.getStringExtra("PASSWORD");
-//                findUserEmail.setText(email);
-//                findPassword.setText(password);
-//            }
-//        }
-//    }
 
 
 

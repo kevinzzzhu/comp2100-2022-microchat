@@ -38,7 +38,6 @@ public class RegisterActivity extends AppCompatActivity {
         EditText username = findViewById(R.id.rg_username_input);
         EditText password = findViewById(R.id.rg_password_input);
         Button register = findViewById(R.id.registerButton);
-        User user = new User();
 
         register.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,13 +67,12 @@ public class RegisterActivity extends AppCompatActivity {
                         String e = user.getEmail();
                         DatabaseHelper dbHelper = DatabaseHelper.getInstance();
                         dbHelper.AddUser(new User(id,e));
+                        Toast.makeText(RegisterActivity.this, "Register success", Toast.LENGTH_SHORT).show();
 
-                        Intent intent = new Intent();
+                        Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
                         intent.putExtra("EMAIL", emailStr);
                         intent.putExtra("PASSWORD", passwordStr);
-//                        setResult(RESULT_OK,intent);
-//                        finish();
-//                        startActivity(intent);
+                        startActivity(intent);
                     }
                 });
             }
