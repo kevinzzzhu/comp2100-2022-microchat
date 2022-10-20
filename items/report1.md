@@ -102,6 +102,7 @@ The following is a report template to help your team successfully provide all th
 
 *[Code Design]*
 *Design Patterns* 
+
 *[Rui Wang]*
 * DAO (use)
 * Factory Method (use)
@@ -113,6 +114,7 @@ The following is a report template to help your team successfully provide all th
 
 
 *Data Structures* 
+
 *[Rui Wang]*
 * AVLtree
 * Map
