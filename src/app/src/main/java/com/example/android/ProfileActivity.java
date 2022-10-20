@@ -10,6 +10,7 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Switch;
@@ -28,12 +29,21 @@ public class ProfileActivity extends AppCompatActivity {
     Boolean aboutMeState = false, contactState = false, detailsState = false, pop = false;
     ImageView avatar;
     Switch privateOrpublic;
+    Button message;
     private static int RESULT_LOAD_IMAGE = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
+        // Set up message
+        message = findViewById(R.id.my_profile_message);
+        message.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Toast.makeText(ProfileActivity.this, "You cannot message yourself!", Toast.LENGTH_LONG).show();
+            }
+        });
         // Set up switch
         privateOrpublic = findViewById(R.id.popSwitch);
         privateOrpublic.setOnClickListener(new View.OnClickListener() {

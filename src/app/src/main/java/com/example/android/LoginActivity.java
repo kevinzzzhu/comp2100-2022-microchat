@@ -25,8 +25,6 @@ public class LoginActivity extends AppCompatActivity {
     TextView register;
     Button LoginButton;
     ImageView findFacebook, findGoogle, findTwitter;
-//    int Sign = 1 ;
-
 
 
     @Override
