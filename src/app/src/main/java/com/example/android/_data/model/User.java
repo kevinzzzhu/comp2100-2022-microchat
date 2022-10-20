@@ -37,17 +37,17 @@ public class User {
         this.contact2 = email;
         this.detail1 = "Love Apple";
         this.detail2 = "Not set yet";
-        this.wishList = new ArrayList<>(0);
-        this.orderList = new ArrayList<>(0);
+        this.wishList = new ArrayList<>(1);
+        this.orderList = new ArrayList<>(1);
         this.balance = 10000;
     }
 
-    public User(String id, String email, List<String> wishList, List<String> orderList) {
-        this.id = id;
-        this.email = email;
-        this.wishList = wishList;
-        this.orderList = orderList;
-    }
+//    public User(String id, String email, List<String> wishList, List<String> orderList) {
+//        this.id = id;
+//        this.email = email;
+//        this.wishList = wishList;
+//        this.orderList = orderList;
+//    }
     public String getPhoneNumber() {
         return phoneNumber;
     }
@@ -129,6 +129,9 @@ public class User {
     }
 
     public List<String> getWishList() {
+        if (this.wishList == null){
+            this.wishList = new ArrayList<>();
+        }
         return wishList;
     }
 
@@ -136,7 +139,18 @@ public class User {
         this.wishList = wishList;
     }
 
+    public void removeFromWishList(String productID) {
+        for (var str : wishList){
+            if (str.equals(productID)){
+                wishList.remove(str);
+            }
+        }
+    }
+
     public List<String> getOrderList() {
+        if (this.orderList == null){
+            this.orderList = new ArrayList<>();
+        }
         return orderList;
     }
 
@@ -152,11 +166,17 @@ public class User {
         this.email = email;
     }
 
-    public void addWishProduct(Product product) {
-        this.wishList.add(product.getId());
+    public void addWishProduct(String productID) {
+        if (this.wishList == null){
+            this.wishList = new ArrayList<>();
+        }
+        this.wishList.add(productID);
     }
 
     public void addOrder(Order order) {
+        if (this.orderList == null){
+            this.orderList = new ArrayList<>();
+        }
         order.setUserId(this.id);
         this.orderList.add(order.getId());
     }
