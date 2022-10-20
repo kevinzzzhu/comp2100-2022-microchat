@@ -13,7 +13,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.example.android.Adapters.WishList_RecyclerViewAdapter;
-import com.example.android.Models.PurchaseModel;
 import com.example.android.Models.WishListModel;
 import com.example.android.R;
 import com.example.android._data.dao.DatabaseHelper;
@@ -101,10 +100,13 @@ public class WishListFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 if (selectAll){
-//                    wishListModels.clear();
                     tickBox.setImageResource(R.drawable.ic_check);
                     selectAll = false;
-                    System.out.println("remove");
+                    db.getUser(auth.getUid(), user -> {
+                        for (var str : user.getWishList()){
+                            user.removeFromWishList(str);
+                        }
+                    });
                 }
             }
         });
