@@ -13,7 +13,7 @@ public class HomeSearchModel {
         map = new HashMap<>();
         map.put("iphone", R.drawable.iphone);
         map.put("ipad",R.drawable.ipad);
-        map.put("macbook",R.drawable.iphone);
+        map.put("macbook",R.drawable.macbook);
     }
     private String title;
     private String details;

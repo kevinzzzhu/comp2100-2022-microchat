@@ -36,7 +36,10 @@
                     android:fontFamily="@font/calibri"
                     android:hint="@string/search_hint"
                     android:padding="12dp"
-                    android:textColorHint="#9ea1b0" />
+                    android:textColorHint="#9ea1b0"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:singleLine="true"/>
 
                 <ImageView
                     android:id="@+id/filter_image"
