@@ -1,14 +1,22 @@
 package com.example.android._data.dao;
 
+import android.net.Uri;
 import android.util.Log;
+
+import androidx.annotation.NonNull;
 
 import com.example.android._data.model.Order;
 import com.example.android._data.model.Product;
 import com.example.android._data.model.User;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,14 +28,17 @@ import java.util.function.Consumer;
 public class DatabaseHelper {
     private static DatabaseHelper instance = null;
     private final DatabaseReference db;
+    private final FirebaseStorage storage;
     public static final String TAG = "DatabaseHelper";
     public static final String COLLECTION_USERS_PATH = "users";
     public static final String COLLECTION_PRODUCTS_PATH = "products";
     public static final String COLLECTION_ORDERS_PATH = "orders";
+    public static final String COLLECTION_AVATARS_PATH = "avatars";
     private boolean isEmpty;
 
     private DatabaseHelper() {
         db = FirebaseDatabase.getInstance().getReference();
+        storage = FirebaseStorage.getInstance();
     }
 
     public static DatabaseHelper getInstance() {
@@ -36,6 +47,7 @@ public class DatabaseHelper {
         }
         return instance;
     }
+
 
     // Add methods
     public Task<Void> AddUser(User user) {
@@ -60,6 +72,29 @@ public class DatabaseHelper {
         childUpdates.put(path, order.toMap());
         return db.updateChildren(childUpdates);
     }
+
+    // Add image
+    public void AddAvatar(String userId, Uri file, Consumer<Exception> onFailure, Consumer<UploadTask.TaskSnapshot> onSuccess){
+        StorageReference riversRef = storage.getReference().child(COLLECTION_AVATARS_PATH).child(userId);
+        UploadTask uploadTask = riversRef.putFile(file);
+
+        // Register observers to listen for when the download is done or if it fails
+        uploadTask.addOnFailureListener(new OnFailureListener() {
+            @Override
+            public void onFailure(@NonNull Exception exception) {
+                // Handle unsuccessful uploads
+                onFailure.accept(exception);
+            }
+        }).addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+            @Override
+            public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                // taskSnapshot.getMetadata() contains file metadata such as size, content-type, etc.
+                onSuccess.accept(taskSnapshot);
+            }
+        });
+    }
+
+
 
     // Get methods
     // get user by id
