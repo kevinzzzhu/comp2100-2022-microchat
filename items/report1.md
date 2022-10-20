@@ -102,7 +102,7 @@ The following is a report template to help your team successfully provide all th
 
 *[Code Design]*
 *Design Patterns* 
-[Rui Wang]
+*[Rui Wang]*
 * DAO (use)
 * Factory Method (use)
 * MVC (use)
@@ -113,29 +113,29 @@ The following is a report template to help your team successfully provide all th
 
 
 *Data Structures* 
-[Rui Wang]
+*[Rui Wang]*
 * AVLtree
 * Map
 
 *[UI Design. Specify what design did the involved member propose? What tools were used for the design?]*
-[Hongzhe Zhu]
+*[Hongzhe Zhu]*
 * ...
 
-[Yuan Cheng]
+*[Yuan Cheng]*
 * ...
 
 *[Report Writing. Which part of the report did the involved member write?]*
-[Hongzhe Zhu]
+*[Hongzhe Zhu]*
 * Team Members and Roles
 * Summary of Individual Contributions
 * ...
 
-[Yuan Cheng]
+*[Yuan Cheng]*
 * Team Members and Roles
 * Summary of Individual Contributions
 * ...
 
-[Rui Wang]
+*[Rui Wang]*
 * Team Members and Roles
 * Summary of Individual Contributions
 * Design Patterns
@@ -149,13 +149,13 @@ Participating team members:
 [Rui Wang]
 
 *[Miscellaneous contributions]*
-[Hongzhe Zhu]
+*[Hongzhe Zhu]*
 * ...
 
-[Yuan Cheng]
+*[Yuan Cheng]*
 * ...
 
-[Rui Wang]
+*[Rui Wang]*
 * Created firebase data.
 [https://console.firebase.google.com/u/2/project/my-marketplace-app-database/overview]
 * Provided the UML design for the team.
@@ -190,7 +190,6 @@ Participating team members:
 ## Application UML
 
 ![UML](./images/UML.jpg) <br>
-*[Replace the above with a class diagram. You can look at how we have linked an image here as an example of how you can do it too.]*
 
 ## Application Design and Decisions
 
@@ -307,16 +306,16 @@ Feature Category: Firebase Integration <br>
 1. **Use Firebase to implement user Authentication/Authorisation. (easy)**
    * DataTestActivity.java: lines of code: whole file
    * …
-<br>
+
 2. **Use Firebase to persist all data used in your app. (medium)**
    * DataTestActivity.java: lines of code: whole file
-<br>
+
 3. **Using Firebase or another remote database to store user information and having the app updated
 as the remote database is updated without restarting the application. E.g. User A makes a transfer,
 user B on a separate instance of the application sees user A’s transfer appear on their app instance
 without restarting their application. (very hard)**
   * RegisterActivity.java, DataTestActivity.java: lines of code: whole file
-<br>
+
 
 
 *List all features you have completed in their separate categories with their difficulty classification. If they are features that are suggested and approved, please state this somewhere as well.*
