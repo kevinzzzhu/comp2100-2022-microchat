@@ -90,12 +90,9 @@ public class MessageActivity extends AppCompatActivity {
                 list.clear();
                 for (DataSnapshot snap:snapshot.getChildren()){
                     MessageModel message = snap.getValue(MessageModel.class);
-                    list.add(message);
-                    adapter.notifyDataSetChanged();
+                    adapter.addMessage(message);
                 }
-
             }
-
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
 
