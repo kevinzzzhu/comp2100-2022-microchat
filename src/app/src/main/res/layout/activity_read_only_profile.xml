@@ -284,7 +284,7 @@
                                 android:textColor="#5a79ba"
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="20dp"
-                                android:text="+61 123321123321"
+                                android:text="133-622"
                                 android:textSize="15sp" />
                         </LinearLayout>
 
@@ -306,7 +306,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="20dp"
                                 android:textColor="#5a79ba"
-                                android:text="blabla@gmail.com"
+                                android:text="steve@apple.com"
 
                                 android:textSize="15sp" />
                         </LinearLayout>
@@ -394,7 +394,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginLeft="20dp"
                                 android:textColor="#5a79ba"
-                                android:text="Canberra, Australia"
+                                android:text="San Francisco, California"
                                 android:textSize="15sp" />
                         </LinearLayout>
 

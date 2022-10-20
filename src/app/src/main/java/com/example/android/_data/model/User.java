@@ -22,7 +22,7 @@ public class User {
     private String detail2;
     private List<String> wishList;
     private List<String> orderList;
-    private int balance;
+    private double balance;
 
     public User() {
     }
@@ -52,11 +52,11 @@ public class User {
         return phoneNumber;
     }
 
-    public int getBalance() {
+    public double getBalance() {
         return balance;
     }
 
-    public void setBalance(int balance) {
+    public void setBalance(double balance) {
         this.balance = balance;
     }
 
