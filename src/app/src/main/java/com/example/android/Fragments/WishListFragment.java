@@ -99,9 +99,8 @@ public class WishListFragment extends Fragment {
                     tickBox.setImageResource(R.drawable.ic_check);
                     selectAll = false;
                     db.getUser(auth.getUid(), user -> {
-                        for (var str : user.getWishList()){
-                            user.removeFromWishList(str);
-                        }
+                        user.removeAllFromWishList();
+                        db.updateUser(user);
                     });
                 }
             }
