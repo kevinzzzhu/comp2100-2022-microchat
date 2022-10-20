@@ -150,7 +150,7 @@ public class DatabaseHelper {
     // update user
     public Task<Void> updateUser(User user) {
         Map<String, Object> childUpdates = new HashMap<>();
-        String path = "/"+COLLECTION_USERS_PATH+"/"+user.getEmail();
+        String path = "/"+COLLECTION_USERS_PATH+"/"+user.getId();
         childUpdates.put(path, user.toMap());
         return db.updateChildren(childUpdates);
     }
