@@ -76,20 +76,16 @@ public class WishListFragment extends Fragment {
         db.getProducts(products -> {
             productList=products;
 
-            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                @Override
-                public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
-                    super.onScrollStateChanged(recyclerView, newState);
-                    if (!loading&&!recyclerView.canScrollVertically (-1)) {
-                        loading = true;
-                        Collections.shuffle(productList);
-                        setWishListModels();
-                    } else if (!loading&&!recyclerView.canScrollVertically (1)) {
-                        loading = true;
-                        setWishListModels();
-                    }
-                }
-            });
+//            recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+//                @Override
+//                public void onScrollStateChanged(RecyclerView recyclerView, int newState) {
+//                    super.onScrollStateChanged(recyclerView, newState);
+//                    if (!loading&&!recyclerView.canScrollVertically (-1)) {
+//                        loading = true;
+//                        setWishListModels();
+//                    }
+//                }
+//            });
 
             loading = true;
             setWishListModels();
@@ -117,21 +113,33 @@ public class WishListFragment extends Fragment {
     }
 
     private void setWishListModels(){
-        ArrayList<AppleProduct> products = new ArrayList<>();
+        String uid = "YdloJRptiFbeKOeRNZZclQfHVOp2";
 
-        db.onUserDataChange(auth.getUid(), user -> {
+        db.getUser(uid, user -> {
+            wishListModels.clear();
             for (var item : user.getWishList()){
                 db.getProduct(item, product -> {
-                    products.add((AppleProduct) product);
+                    System.out.println(product);
+                    wishListModels.add(new WishListModel((AppleProduct) product));
                 });
             }
         });
+        loading=false;
+//        db.onUserDataChange(uid, user -> {
+//            for (var item : user.getWishList()){
+//                db.getProduct(item, product -> {
+//                    products.add((AppleProduct) product);
+//                });
+//            }
+//            wishListModels = new ArrayList<>();
+//            for (int i = 0; i < products.size(); i++){
+//                wishListModels.add(new WishListModel(products.get(i)));
+//            }
+//        });
 
-        DatabaseHelper.getInstance();
 
-        for (int i = 0; i < products.size(); i++){
-            wishListModels.add(new WishListModel(products.get(i)));
-        }
+
+
 
     }
 }
