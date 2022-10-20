@@ -145,6 +145,11 @@ The following is a report template to help your team successfully provide all th
 * Design Patterns
 * Data Structures
 * Application UML
+* Application Description
+* Application Design and Decisions
+* Summary of Known Errors and Bugs
+* Implemented Features
+* Team Meetings
 
 *[Slide preparation]*
 Participating team members:
