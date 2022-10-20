@@ -18,6 +18,7 @@ import com.example.android.ItemActivity;
 import com.example.android.Models.WishListModel;
 import com.example.android.R;
 import com.example.android.RegisterActivity;
+import com.example.android._data.model.AppleProduct;
 
 import java.util.ArrayList;
 
@@ -46,6 +47,8 @@ public class WishList_RecyclerViewAdapter extends RecyclerView.Adapter<WishList_
         holder.textViewPrice.setText(wishListModels.get(position).getPrice());
         holder.imageView.setImageResource(wishListModels.get(position).getImage());
 
+        AppleProduct ap = wishListModels.get(position).getProduct();
+
         // Click item go to item page
         holder.cardView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -53,7 +56,7 @@ public class WishList_RecyclerViewAdapter extends RecyclerView.Adapter<WishList_
                 //implement onClick
                 Intent intent = new Intent(context.getApplicationContext(), ItemActivity.class);
                 // put extra details for the item
-                intent.putExtra("ITEM", 1);
+                intent.putExtra("PRODUCTID",ap.getId());
                 context.startActivity(intent);
             }
         });
