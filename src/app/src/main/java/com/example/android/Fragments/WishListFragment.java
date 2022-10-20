@@ -118,13 +118,16 @@ public class WishListFragment extends Fragment {
     private void setWishListModels(){
         ArrayList<AppleProduct> products = new ArrayList<>();
 
-        db.getUser(auth.getUid(), user -> {
+        db.onUserDataChange(auth.getUid(), user -> {
             for (var item : user.getWishList()){
                 db.getProduct(item, product -> {
                     products.add((AppleProduct) product);
                 });
             }
         });
+
+        DatabaseHelper.getInstance();
+
         for (int i = 0; i < products.size(); i++){
             wishListModels.add(new WishListModel(products.get(i)));
         }
