@@ -15,7 +15,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.android.ItemActivity;
 import com.example.android.Models.PurchaseModel;
-import com.example.android.OrderedItemActivity;
 import com.example.android.R;
 
 import java.util.ArrayList;
@@ -48,9 +47,9 @@ public class Purchase_RecyclerViewAdapter extends RecyclerView.Adapter<Purchase_
             @Override
             public void onClick(View v) {
                 //implement onClick
-                Intent intent = new Intent(context.getApplicationContext(), OrderedItemActivity.class);
+                Intent intent = new Intent(context.getApplicationContext(), ItemActivity.class);
                 // put extra details for the item
-                intent.putExtra("ITEM", 1);
+                intent.putExtra("PURCHASED", "true");
                 context.startActivity(intent);
             }
         });

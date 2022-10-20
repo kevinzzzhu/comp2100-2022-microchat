@@ -10,6 +10,7 @@ import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.android._data.dao.DatabaseHelper;
 import com.example.android._data.model.AppleProduct;
@@ -25,7 +26,7 @@ public class ItemActivity extends AppCompatActivity {
     Button buy;
     ImageButton like;
     TextView seller, title, price, detail1, detail2, detail3;
-    Boolean clicked = false;
+    Boolean clicked = false, ordered = false;
     DatabaseHelper db = DatabaseHelper.getInstance();
     FirebaseAuth auth = FirebaseAuth.getInstance();
 
@@ -42,8 +43,19 @@ public class ItemActivity extends AppCompatActivity {
         detail2 = findViewById(R.id.item_detail2);
         detail3 = findViewById(R.id.item_detail3);
         image = findViewById(R.id.item_image);
+
         Intent intent = getIntent();
         String productID = intent.getStringExtra("PRODUCTID");
+        String purchased = intent.getStringExtra("PURCHASED");
+        if (purchased != null){
+            if (purchased.equals("true")){
+                ordered = true;
+                buy.setText("Sold out!");
+            }
+        }
+        if (productID == null){
+            return;
+        }
         db.getProduct(productID, product -> {
             title.setText(((AppleProduct) product).getModelName());
             price.setText("AU$ " + Double.toString(((AppleProduct) product).getPrice()));
@@ -68,31 +80,39 @@ public class ItemActivity extends AppCompatActivity {
         buy.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getApplicationContext(), CheckoutActivity.class);
-                // put extra details for the item
-                intent.putExtra("PRICE", 1);
-                startActivity(intent);
+                if (ordered){
+                    Toast.makeText(getApplicationContext(), "Item already sold out!",
+                            Toast.LENGTH_SHORT).show();
+                }
+                else {
+                    Intent intent = new Intent(getApplicationContext(), CheckoutActivity.class);
+                    // put extra details for the item
+                    intent.putExtra("PRODUCTID", productID);
+                    startActivity(intent);
+                }
             }
         });
         // Activate like button
         like.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (clicked){
-                    like.setImageResource(R.drawable.ic_baseline_add_wishlist_unclicked_24);
-                    db.getUser(auth.getUid(), user -> {
-                        user.removeFromWishList(productID);
-                        db.updateUser(user);
-                    });
-                    clicked = false;
-                }
-                else{
-                    like.setImageResource(R.drawable.ic_baseline_add_wishlist_clicked_24);
-                    db.getUser(auth.getUid(), user -> {
-                        user.addWishProduct(productID);
-                        db.updateUser(user);
-                    });
-                    clicked = true;
+                if (!ordered) {
+                    if (clicked){
+                        like.setImageResource(R.drawable.ic_baseline_add_wishlist_unclicked_24);
+                        db.getUser(auth.getUid(), user -> {
+                            user.removeFromWishList(productID);
+                            db.updateUser(user);
+                        });
+                        clicked = false;
+                    }
+                    else{
+                        like.setImageResource(R.drawable.ic_baseline_add_wishlist_clicked_24);
+                        db.getUser(auth.getUid(), user -> {
+                            user.addWishProduct(productID);
+                            db.updateUser(user);
+                        });
+                        clicked = true;
+                    }
                 }
             }
         });
@@ -104,11 +124,11 @@ public class ItemActivity extends AppCompatActivity {
                     for (var us : users){
                         if (us.getEmail().equals("apple@icloud.com")){
                             if (us.getProfileStatus()){
-                                Intent in = new Intent(getApplicationContext(), ReadOnlyProfileActivity.class);
+                                Intent in = new Intent(getApplicationContext(), PrivateProfileActivity.class);
                                 startActivity(in);
                             }
                             else {
-                                Intent in = new Intent(getApplicationContext(), PrivateProfileActivity.class);
+                                Intent in = new Intent(getApplicationContext(), ReadOnlyProfileActivity.class);
                                 startActivity(in);
                             }
                         }
