@@ -16,14 +16,22 @@ public class User {
     private String username;
     private String description;
     private String phoneNumber;
+    private String detail1;
+    private String detail2;
     private List<String> wishList;
     private List<String> orderList;
 
     public User() {
     }
-    public User(String id, String email) {
+    public User(String id, String email, String username) {
         this.id = id;
         this.email = email;
+        this.username = username;
+        this.profileStatus = false;
+        this.description = "Fill in something about you!";
+        this.phoneNumber = "Not created yet";
+        this.detail1 = "Love Apple";
+        this.detail2 = "Not set yet";
         this.wishList = new ArrayList<>(0);
         this.orderList = new ArrayList<>(0);
     }
@@ -44,6 +52,22 @@ public class User {
 
     public Boolean getProfileStatus() {
         return profileStatus;
+    }
+
+    public void setDetail1(String detail1) {
+        this.detail1 = detail1;
+    }
+
+    public void setDetail2(String detail2) {
+        this.detail2 = detail2;
+    }
+
+    public String getDetail1() {
+        return detail1;
+    }
+
+    public String getDetail2() {
+        return detail2;
     }
 
     public String getUsername() {

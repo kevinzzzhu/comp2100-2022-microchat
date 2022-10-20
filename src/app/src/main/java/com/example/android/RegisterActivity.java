@@ -66,7 +66,7 @@ public class RegisterActivity extends AppCompatActivity {
                         String id = user.getUid();
                         String e = user.getEmail();
                         DatabaseHelper dbHelper = DatabaseHelper.getInstance();
-                        dbHelper.AddUser(new User(id,e));
+                        dbHelper.AddUser(new User(id, e, usernameStr));
                         Toast.makeText(RegisterActivity.this, "Register success", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(getApplicationContext(), LoginActivity.class);
                         intent.putExtra("EMAIL", emailStr);

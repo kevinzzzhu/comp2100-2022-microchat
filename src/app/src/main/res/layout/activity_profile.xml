@@ -97,6 +97,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/profile_username"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
@@ -453,7 +454,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/experience"
+                android:id="@+id/recent_deals"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">

@@ -11,11 +11,15 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.TextView;
 
 import com.example.android.Adapters.Purchase_RecyclerViewAdapter;
 import com.example.android.Models.PurchaseModel;
 import com.example.android.ProfileActivity;
 import com.example.android.R;
+import com.example.android._data.dao.DatabaseHelper;
+import com.example.android._data.model.User;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 
@@ -25,6 +29,10 @@ public class MyFragment extends Fragment {
     int[] purchaseModelImages = {R.drawable.iphone, R.drawable.macbook, R.drawable.ipad, R.drawable.ipad,
             R.drawable.iphone, R.drawable.ipad, R.drawable.iphone_old};
     ImageButton button;
+    TextView username;
+    User u;
+    DatabaseHelper db = DatabaseHelper.getInstance();
+    FirebaseAuth auth = FirebaseAuth.getInstance();
 
     View.OnClickListener imgButtonHandler = new View.OnClickListener() {
         public void onClick(View v) {
@@ -43,11 +51,15 @@ public class MyFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_my, container, false);
-        // Part for change avatar
+        RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
         button = (ImageButton)view.findViewById(R.id.image_user);
+        username = view.findViewById(R.id.text_user_name);
+        db.getUser(auth.getUid(), user -> {
+            username.setText(user.getUsername());
+        });
+        // Part for change avatar
         button.setOnClickListener(imgButtonHandler);
         // Part for recycler view
-        RecyclerView recyclerView = view.findViewById(R.id.recycler_view);
         setUpPurchaseModels();
         Purchase_RecyclerViewAdapter adapter = new Purchase_RecyclerViewAdapter(view.getContext(),
                 purchaseModels);
