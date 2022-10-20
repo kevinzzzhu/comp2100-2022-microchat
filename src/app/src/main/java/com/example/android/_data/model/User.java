@@ -15,6 +15,7 @@ public class User {
     private Boolean profileStatus;
     private String username;
     private String description;
+    private String phoneNumber;
     private List<String> wishList;
     private List<String> orderList;
 
@@ -32,6 +33,13 @@ public class User {
         this.email = email;
         this.wishList = wishList;
         this.orderList = orderList;
+    }
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public Boolean getProfileStatus() {
@@ -103,9 +111,13 @@ public class User {
     public Map<String, Object> toMap() {
         HashMap<String, Object> result = new HashMap<>();
         result.put("id", id);
-        result.put("name", email);
+        result.put("email", email);
         result.put("wishList", wishList);
         result.put("orderList", orderList);
+        result.put("profileStatus", profileStatus);
+        result.put("username", username);
+        result.put("description", description);
+        result.put("phoneNumber", phoneNumber);
         return result;
     }
 
@@ -114,6 +126,10 @@ public class User {
         return "User{" +
                 "id='" + id + '\'' +
                 ", email='" + email + '\'' +
+                ", profileStatus=" + profileStatus +
+                ", username='" + username + '\'' +
+                ", description='" + description + '\'' +
+                ", phoneNumber='" + phoneNumber + '\'' +
                 ", wishList=" + wishList +
                 ", orderList=" + orderList +
                 '}';

@@ -26,14 +26,14 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
     private ArrayList<MessageModel> list;
 
     public void addMessage(MessageModel massage){
-        list.add(0,massage);
+        list.add(massage);
         notifyDataSetChanged();
     }
     @NonNull
     @Override
     public Message_RecyclerViewAdapter.MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = LayoutInflater.from(context).inflate(R.layout.activity_message,parent,false);
-        return new Message_RecyclerViewAdapter.MyViewHolder(view);
+        return new MyViewHolder(view);
     }
 
     @Override
@@ -44,12 +44,13 @@ public class Message_RecyclerViewAdapter extends RecyclerView.Adapter<Message_Re
     }
 
     @Override
-    public int getItemCount() {
-        return 0;
+    public int getItemCount()  {
+        return list.size();
     }
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView userEmail,message,dateTime;
+
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             userEmail = itemView.findViewById(R.id.user_email);
