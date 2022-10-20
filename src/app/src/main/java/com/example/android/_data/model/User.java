@@ -147,6 +147,10 @@ public class User {
         }
     }
 
+    public void removeAllFromWishList() {
+        wishList.clear();
+    }
+
     public List<String> getOrderList() {
         if (this.orderList == null){
             this.orderList = new ArrayList<>();
