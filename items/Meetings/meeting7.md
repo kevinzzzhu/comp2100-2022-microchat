@@ -1,0 +1,32 @@
+# [Spy x Android]
+
+## Team Meeting [6] - Week [11] - [20/10/2022] (9pm-12am)
+**Absent:** None
+<br> 
+**Lead/scribe:** Rui Wang
+
+
+## Agenda Items
+| Number |                                           Item |
+|:-------|-----------------------------------------------:|
+| [1]    |           [Final debug and summary of the app] |
+
+
+## Meeting Minutes
+- 9:00pm - 12:00am
+
+## TODO Items
+| Task                                                                         |   Assignee |
+|:-----------------------------------------------------------------------------|-----------:|
+| [Design UI]                                                              | [HongZhe Yuan] |
+| [Login]                                 | [Rui Wang] |
+| [FireBase]                                                                        | [Rui Wang] |
+
+## Scribe Rotation
+The following dictates who will be scribe in this and the next meeting.
+
+|     Name      |
+|:-------------:|
+| [Yuan Cheng]  |
+| [Hongzhe Zhu] |
+| [Rui Wang]    |
