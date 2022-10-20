@@ -17,10 +17,13 @@ collaboration:
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external code)
 code:
-  - comment: "Google Firebase"
+  - comment: "Add Firebase to your Android project"
     url: https://firebase.google.com/docs/android/setup?authuser=2
-    licence: Add Firebase to your Android project
+    licence: Google Firebase
 
+  - comment: "Authenticate with Firebase"
+    url: https://firebase.google.com/docs/auth/android/email-link-auth?authuser=2
+    licence: Google Firebase
 
 # add as many "url+licence+comment" entries as necessary
 # (or remove it altogether if you haven't used any external assets)
